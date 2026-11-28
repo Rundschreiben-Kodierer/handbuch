@@ -1,0 +1,32 @@
+{{- /* Übersicht «Medizinisches Kodierungshandbuch»: listet die Jahresversionen (Unterordner, neueste zuerst).
+       Aufruf auf der Übersichtsseite: {{< kodierungshandbuch-versionen weiterleitung="2027" >}}
+       weiterleitung: Alte Links der Form …/kodierungshandbuch/#Regel führten bis zur Einführung der
+       Jahresordner auf das Handbuch 2027. Solche Links werden mit Sprungziel dorthin weitergeleitet. */ -}}
+{{- $ziel := .Get "weiterleitung" -}}
+<ul class="khb-versionen">
+  {{- range .Page.Sections.ByWeight }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- with .Params.gueltig }}<span class="khb-versionen-gueltig"> – {{ . }}</span>{{ end }}
+  </li>
+  {{- end }}
+</ul>
+{{- with $ziel }}
+<script>
+  (function () {
+    function weiter() {
+      var h = location.hash;
+      if (h && h.length > 1) location.replace('{{ . }}/' + h);
+    }
+    weiter();
+    window.addEventListener('hashchange', weiter);
+  })();
+</script>
+{{- end }}
+<style>
+  .khb-versionen { list-style: none; padding-left: 0; margin: 1.5rem 0; }
+  .khb-versionen li { margin: 0 0 .6rem; padding: .7rem 1rem; background: #DCE9F6; border-left: 4px solid #4F8FD0; }
+  .khb-versionen a { font-weight: 500; text-decoration: none; }
+  .khb-versionen a:hover { text-decoration: underline; }
+  .khb-versionen-gueltig { color: #444; }
+</style>
