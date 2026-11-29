@@ -1,6 +1,9 @@
-{{- /* Bettet das Kodierungshandbuch in die Seite ein; die Handbuch-Navigation wandert in die Sidebar */ -}}
+{{- /* Bettet das Kodierungshandbuch in die Seite ein; die Handbuch-Navigation wandert in die Sidebar.
+       Aufruf: {{< kodierungshandbuch jahr="2027" >}}  →  static/kdh27/<sprache>/Kodierungshandbuch_2027aktuell.html
+       Ohne Angabe gilt 2027. */ -}}
 {{- $lang := .Page.Language.Name -}}
-{{- $datei := printf "static/kdh27/%s/Kodierungshandbuch_2027aktuell.html" $lang -}}
+{{- $jahr := .Get "jahr" | default "2027" | string -}}
+{{- $datei := printf "static/kdh%s/%s/Kodierungshandbuch_%saktuell.html" (substr $jahr 2 2) $lang $jahr -}}
 {{- if fileExists $datei -}}
   {{- $html := readFile $datei -}}
   {{- with findRE `(?s)<style>.*?</style>` $html 1 }}{{ index . 0 | safeHTML }}{{ end -}}
