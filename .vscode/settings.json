@@ -7,7 +7,16 @@
         "source.fixAll.stylelint": "always"
     },
     "[markdown]": {
-        "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+        "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",
+        "editor.quickSuggestions": {
+            "other": "on",
+            "comments": "off",
+            "strings": "off"
+        },
+        "editor.wordBasedSuggestions": "off",
+        "editor.snippetSuggestions": "top",
+        "editor.tabCompletion": "on",
+        "editor.wordWrap": "on"
     },
     "markdownlint.run": "onSave",
     "[scss]": {
