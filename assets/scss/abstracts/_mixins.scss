@@ -12,7 +12,7 @@
   border: none;
   background-color: unset;
   text-align: left;
-  color: blue;
+  color: $link-color;
 
   @include hover-effect;
 }

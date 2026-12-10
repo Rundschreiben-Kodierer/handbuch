@@ -8,7 +8,7 @@
         "stern": true,
         "line_length": 99999,
         "code_block_line_length": 80,
-        "heading_line_length": 120
+        "heading_line_length": 300
     },
     "MD024": {
         "siblings_only": true
@@ -41,7 +41,30 @@
             "printButton",
             "codeEntry",
             "contactBlock",
-            "font"
+            "font",
+            "ins",
+            "del",
+            "a",
+            "ul",
+            "ol",
+            "li",
+            "p",
+            "i",
+            "b",
+            "em",
+            "u",
+            "sup",
+            "sub",
+            "details",
+            "summary",
+            "colgroup",
+            "col",
+            "thead",
+            "tbody",
+            "style",
+            "caption"
         ]
-    }
+    },
+    "MD034": false,
+    "MD036": false
 }

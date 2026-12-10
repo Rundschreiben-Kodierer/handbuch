@@ -1,16 +1,16 @@
 ---
-title: "ICD-10-GM 2024"
+title: "ICD-10-GM 2024 (gültig 2025–2026)"
 slug: FAQ
 description: ""
-weight: 1
+weight: -2024
 type: docs
 keywords: []
 ---
 
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
   
 <p style="text-align: left;">
 
-Bitte klicken Sie links das Register mit dem gewünschten Datum an. 
+Bitte wählen Sie unten das Register mit dem gewünschten Datum.
 

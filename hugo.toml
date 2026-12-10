@@ -15,7 +15,7 @@ enableRobotsTXT = true
 enableGitInfo = true
 
 # Comment out to enable taxonomies in Docsy
-# disableKinds = ["taxonomy", "taxonomyTerm"]
+disableKinds = ["taxonomy", "term"]
 
 # You can add your own taxonomies
 [taxonomies]
@@ -62,6 +62,8 @@ anchor = "smart"
   description = "Anleitungen und Informationen zur Rundschreiben Kodierer"
 
  [languages.fr]
+  # Name der Website im Seitentitel mit dem Kürzel des Logos (Entscheid 7.8 A vom 10.12.2026)
+  title = 'Medical Classifications – OFS'
   label = "Français"
   locale = "fr"
   contentDir = "content/fr"
@@ -71,7 +73,8 @@ anchor = "smart"
   description = "Instructions et informations sur Rundschreiben Kodierer"
 
 [languages.it]
-label = "Italian"
+title = 'Medical Classifications – UST'
+label = "Italiano"
 locale = "it"
 contentDir = "content/it"
 weight = 3

@@ -7,18 +7,18 @@ type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
   
-Die nachfolgenden Aktualisierungen **«Kodierungshandbuch»** sind ab dem 01.07.2026 gültig. 
+Die nachfolgenden Aktualisierungen **«Kodierungshandbuch»** sind ab dem 01.07.2026 gültig. (Register zum Kodierungshandbuch 2026, gültig bis 31.12.2026)
   
-{{<markdown>}}Legende: <font color="green">Neuerungen in grün</font>, <font color="red">~~Löschungen in rot~~</font>
+{{<markdown>}}{{< legende >}}
   
   
-<font color="green">Die Zusatzinformationen zum Kodierungshandbuch 2026, aus den Aktualisierungen zum Kodierungshandbuch 2026 Nr.1, sind weiterhin gültig.</font>
+<ins class="neu">Die Aktualisierungen zum Kodierungshandbuch 2026 vom 01.01.2026 sind weiterhin gültig.</ins>
 
     		
-**1.1	SD1804o	Diagnostics traitements de la douleur**
+<strong>SD1804o Schmerzdiagnosen und Schmerzbehandlungsverfahren</strong>
   
-Betrifft nur die französische Sprachversion
+Betrifft nur die französische Sprachversion – Inhalt siehe [französische Seite]({{< relref path="/Neuerungen/Kodierungshandbuch/2026/01.07.2026" lang="fr" >}}).
 
 {{</markdown>}}

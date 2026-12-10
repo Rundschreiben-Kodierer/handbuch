@@ -1,17 +1,37 @@
 ---
 title: "Aggiornamenti sulle pubblicazioni"
 slug: Neuerungen
-description: ""
+description: "Aggiornamenti semestrali dell’UST relativi al Manuale di codifica medica, alla CHOP e all’ICD-10-GM, ordinati per versione e data di entrata in vigore."
 weight: 1
 type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
 
 {{<markdown>}}
-**Informazioni relative alla modifica della forma di pubblicazione della circolare per codificatori e codificatrici**<br>
-Il settore Classificazioni mediche dell'Ufficio federale di statistica (UST) sospenderà la pubblicazione della circolare nella sua forma attuale a partire dal **1° gennaio 2026**. A partire da tale data, tutti **gli aggiornamenti** alla versione pubblicata del <i>Manuale di codifica medica</i>, della <i>Classificazione svizzera delle operazioni (CHOP)</i> e dell'<i>ICD-10-GM</i> saranno disponibili esclusivamente sul sito Internet: <a href="https://rundschreiben-kodierer.github.io/handbuch/it/"
+Gli aggiornamenti sulle pubblicazioni contengono tutte le novità, le precisazioni e le correzioni apportate nel corso dell’anno al Manuale di codifica medica, alla Classificazione svizzera degli interventi chirurgici (CHOP) e all’ICD-10-GM. Sono pubblicati due volte all’anno – a fine giugno e a fine dicembre – e si applicano a partire dalla data indicata (01.01 o 01.07).
+
+<strong>Struttura</strong>
+
+- Nozioni generali
+- Aggiornamenti del manuale di codifica
+- Aggiornamenti della CHOP
+- Aggiornamenti dell’ICD-10-GM
+- FAQ/Chiarimenti
+
+In ogni capitolo i contenuti sono ordinati per versione (anno) e per registro (data di entrata in vigore). I registri con l’indicazione «Ø» non contengono aggiornamenti. I registri delle versioni non più in vigore restano consultabili e riportano il rispettivo periodo di validità.
+
+**Ricerca ed esportazione**<br>
+Il campo di ricerca in alto a destra consente di cercare in tutte le pagine; Ctrl + F (Mac: Cmd + F) cerca all’interno della pagina aperta. Ogni pagina può essere salvata in PDF tramite «Stampa».
+
+**Archivio**<br>
+Le circolari dal 2009 al 2025 sono disponibili nell’[archivio]({{< relref "/Rundschreiben" >}}) e in formato PDF sul <a href="https://statistik.admin.ch/it/capire-statistiche-dati/nomenclature/medkk" target="_blank" rel="noopener noreferrer">sito dell’UST</a>.
+
+<details class="bund-details">
+<summary>Informazioni relative alla modifica della forma di pubblicazione della circolare per codificatori e codificatrici (gennaio 2026)</summary>
+
+Il settore Classificazioni mediche dell'Ufficio federale di statistica (UST) ha sospeso la pubblicazione della circolare nella sua forma precedente a partire dal **1° gennaio 2026**. A partire da tale data, tutti **gli aggiornamenti** alla versione pubblicata del <i>Manuale di codifica medica</i>, della <i>Classificazione svizzera delle operazioni (CHOP)</i> e dell'<i>ICD-10-GM</i> sono disponibili esclusivamente sul sito Internet: <a href="https://www.medical-classifications.bfs.admin.ch/it/"
    target="_blank"
    rel="noopener noreferrer">Aggiornamenti sulle pubblicazioni delle classificazioni mediche</a>.
 <br><br>
@@ -41,7 +61,7 @@ I noti **cicli di pubblicazione** semestrali **delle precedenti circolari n. 1 e
   
 Sotto ogni capitolo sono indicati **l’anno di pubblicazione e la data di inizio della validità** dei contenuti in esso riportati, in modo che sia sempre possibile ricostruire chiaramente la cronologia delle modifiche e delle integrazioni.
   
-I registri con l'indicazione "Ø None" non contengono aggiornamenti.
+I registri con l'indicazione «Ø» non contengono aggiornamenti.
   
   
 **Capitolo «Aggiornamenti della CHOP»**<br>
@@ -64,11 +84,11 @@ La versione online offre funzioni aggiuntive:
 
 **Archivio**<br>
 Tutte le circolari dal 2009 al 2025 compreso sono ancora disponibili in formato PDF sul sito web dell'Ufficio federale di statistica, settore Classificazioni mediche.  
-<a href="https://www.bfs.admin.ch/bfs/it/home/statistiken/gesundheit/nomenklaturen/medkk/instrumente-medizinische-kodierung.html"
+<a href="https://statistik.admin.ch/it/capire-statistiche-dati/nomenclature/medkk"
    target="_blank"
-   rel="noopener noreferrer">Strumenti di codifica medica | Ufficio federale di statistica - UST</a>
+   rel="noopener noreferrer">Codifica medica e classificazioni | UST</a>
   
-Con questo sviluppo digitale, gli **aggiornamenti** sulle pubblicazioni sono non solo moderni e di facile utilizzo, ma offrono anche funzioni aggiuntive che facilitano il lavoro quotidiano dei codificatori e codificatrici aumentano la chiarezza dei contenuti.
+Con questo sviluppo digitale, gli **aggiornamenti** sulle pubblicazioni sono non solo moderni e di facile utilizzo, ma offrono anche funzioni aggiuntive che facilitano il lavoro quotidiano dei codificatori e codificatrici e aumentano la chiarezza dei contenuti.
 
-
+</details>
 {{</markdown>}}

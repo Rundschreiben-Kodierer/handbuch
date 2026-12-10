@@ -1,0 +1,140 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Vorschau starten",
+            "detail": "Zeigt die Website lokal unter http://localhost:1313/de/ und öffnet den Browser. Beenden: Terminal › Aufgabe beenden.",
+            "type": "npm",
+            "script": "vorschau",
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "hugo",
+                "source": "Hugo",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^ERROR .*?\"(.+?):(\\d+):(\\d+)\": (.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "message": 4
+                },
+                "background": {
+                    "activesBegin": "^(Start building sites|Change detected)",
+                    "endsPattern": "^(Web Server is available|Total in|Rebuilt in)"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "Vorschau im Browser öffnen",
+            "detail": "Öffnet http://localhost:1313/de/ (die Vorschau muss laufen).",
+            "type": "shell",
+            "command": "start",
+            "args": ["http://localhost:1313/de/"],
+            "osx": {
+                "command": "open"
+            },
+            "linux": {
+                "command": "xdg-open"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        },
+        {
+            "label": "Website prüfen",
+            "detail": "Vor dem Weitergeben: Inhalte (Markierungen, drei Sprachen), Bau der Website und interne Links.",
+            "type": "npm",
+            "script": "pruefen",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                {
+                    "owner": "inhalte",
+                    "source": "Inhaltsprüfung",
+                    "severity": "error",
+                    "fileLocation": ["relative", "${workspaceFolder}"],
+                    "pattern": {
+                        "regexp": "^(content/.+?):(\\d+): Fehler: (.*)$",
+                        "file": 1,
+                        "line": 2,
+                        "message": 3
+                    }
+                },
+                {
+                    "owner": "inhalte",
+                    "source": "Inhaltsprüfung",
+                    "severity": "warning",
+                    "fileLocation": ["relative", "${workspaceFolder}"],
+                    "pattern": {
+                        "regexp": "^(content/.+?):(\\d+): Warnung: (.*)$",
+                        "file": 1,
+                        "line": 2,
+                        "message": 3
+                    }
+                },
+                {
+                    "owner": "hugo",
+                    "source": "Hugo",
+                    "fileLocation": "absolute",
+                    "pattern": {
+                        "regexp": "^ERROR .*?\"(.+?):(\\d+):(\\d+)\": (.*)$",
+                        "file": 1,
+                        "line": 2,
+                        "column": 3,
+                        "message": 4
+                    }
+                }
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "Inhalte prüfen (schnell)",
+            "detail": "Nur Markierungen, Seitenkopf und drei Sprachen – ohne Bau der Website (unter 1 Sekunde).",
+            "type": "npm",
+            "script": "pruefen:inhalte",
+            "problemMatcher": [
+                {
+                    "owner": "inhalte",
+                    "source": "Inhaltsprüfung",
+                    "severity": "error",
+                    "fileLocation": ["relative", "${workspaceFolder}"],
+                    "pattern": {
+                        "regexp": "^(content/.+?):(\\d+): Fehler: (.*)$",
+                        "file": 1,
+                        "line": 2,
+                        "message": 3
+                    }
+                },
+                {
+                    "owner": "inhalte",
+                    "source": "Inhaltsprüfung",
+                    "severity": "warning",
+                    "fileLocation": ["relative", "${workspaceFolder}"],
+                    "pattern": {
+                        "regexp": "^(content/.+?):(\\d+): Warnung: (.*)$",
+                        "file": 1,
+                        "line": 2,
+                        "message": 3
+                    }
+                }
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        }
+    ]
+}

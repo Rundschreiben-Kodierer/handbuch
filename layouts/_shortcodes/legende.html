@@ -1,0 +1,12 @@
+{{- /*
+  Legende der Markierungen in Registern und FAQ, in der Sprache der Seite (Text: i18n, Schlüssel «legende»).
+  Aufruf: {{< legende >}} auf einer eigenen Zeile (ergibt einen Absatz) oder innerhalb von
+  {{<markdown>}} … {{</markdown>}} (ergibt Text ohne eigenen Absatz).
+  Neuerungen im Text: <ins class="neu">…</ins>, Löschungen: <del>…</del>
+*/ -}}
+{{- /* bund-legende: ohne unsichtbaren Vorlesetext «neu:»/«gestrichen:» (die Legende erklärt die Markierungen selbst) */ -}}
+{{- if .Parent -}}
+<span class="bund-legende">{{- T "legende" | safeHTML -}}</span>
+{{- else -}}
+<p class="bund-legende">{{ T "legende" | safeHTML }}</p>
+{{- end -}}

@@ -1,16 +1,16 @@
 ---
-title: "ICD-10-GM 2024"
+title: "ICD-10-GM 2024 (valida 2025–2026)"
 slug: FAQ
 description: ""
-weight: 1
+weight: -2024
 type: docs
 keywords: []
 ---
 
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
   
 <p style="text-align: left;">
 
-Clicca sulla scheda a sinistra con la data desiderata.
+Clicca qui sotto sulla scheda con la data desiderata.
 

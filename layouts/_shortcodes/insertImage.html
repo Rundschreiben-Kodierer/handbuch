@@ -1,4 +1,8 @@
+{{- /* Bild aus static/img. description = Alternativtext; ohne description «no description available».
+  Ein ausdrücklich leeres description="" ergibt alt="" (Bild ohne eigenen Text, z. B. die Zeichnungen der
+  Kodierbeispiele in FAQ 0003, deren Titel und Kodierung daneben als Text stehen; Entscheid K1 vom 10.12.2026). */ -}}
 {{ $class := .Get "class" | default ""}}
 {{ $image := .Get "image"}}
 {{ $description := .Get "description" | default "no description available"}}
+{{ if and (isset .Params "description") (eq (.Get "description") "") }}{{ $description = "" }}{{ end }}
 <img class="{{$class}}" src="{{ printf "img/%s" $image | relURL }}" alt="{{ $description}}" /> 

@@ -1,9 +1,10 @@
-import { initializeCollapsibles, initializeClickDisabler, printAllArticles } from './modules';
+import { initializeCollapsibles, initializeClickDisabler, initializeScrollableTables, printAllArticles } from './modules';
 
 // Listen for the DOMContentLoaded event to ensure the DOM is fully loaded before executing the script.
 document.addEventListener('DOMContentLoaded', function () {
   initializeCollapsibles();
   initializeClickDisabler();
+  initializeScrollableTables();
 
 });
 

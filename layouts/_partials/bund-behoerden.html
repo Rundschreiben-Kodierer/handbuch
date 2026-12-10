@@ -1,0 +1,43 @@
+{{/* Aufklapptafel «Alle Schweizer Bundesbehörden» unter der Top-Bar, wie www.bfs.admin.ch
+  (Design System der Schweizerischen Eidgenossenschaft). Inhalt: data/bundesbehoerden.yaml.
+  Ohne JavaScript führt der Eintrag in der Top-Bar direkt auf admin.ch. */ -}}
+{{ $lang := site.Language.Lang -}}
+{{ $d := hugo.Data.bundesbehoerden -}}
+{{ with $d -}}
+<div class="bund-behoerden" id="bund-behoerden" hidden>
+  <div class="bund-container">
+    <div class="bund-behoerden__bar">
+      <button type="button" class="bund-behoerden__close">{{ T "menu_close" }}</button>
+    </div>
+    <h2 class="bund-behoerden__title">{{ T "authorities_where" }}</h2>
+    <ol class="bund-behoerden__pfad">
+      {{ range .pfad -}}
+        {{ $kurz := partial "bund-uebersetzt.html" (dict "wert" .kurz "lang" $lang) -}}
+        <li>
+          {{- with .url -}}
+            <a href="{{ partial "bund-uebersetzt.html" (dict "wert" . "lang" $lang) }}" target="_blank" rel="noopener">{{ $kurz }}</a>
+          {{- else -}}
+            <span aria-current="page">{{ $kurz }}</span>
+          {{- end -}}
+        </li>
+      {{ end -}}
+    </ol>
+    <h2 class="bund-behoerden__title">{{ T "authorities_other" }}</h2>
+    <div class="bund-behoerden__grid">
+      <div>
+        <h3 class="bund-behoerden__group">{{ T "authorities_government" }}</h3>
+        <ul class="bund-behoerden__list">
+          {{ range .regierung }}{{ partial "bund-behoerde.html" (dict "eintrag" . "lang" $lang) }}{{ end -}}
+          {{ partial "bund-behoerde.html" (dict "eintrag" (dict "kurz" "admin.ch" "name" (T "authorities_all") "url" (T "topbar_authorities_link")) "lang" $lang) -}}
+        </ul>
+      </div>
+      <div class="bund-behoerden__dep">
+        <h3 class="bund-behoerden__group">{{ T "authorities_departments" }}</h3>
+        <ul class="bund-behoerden__list bund-behoerden__list--2">
+          {{ range .departemente }}{{ partial "bund-behoerde.html" (dict "eintrag" . "lang" $lang) }}{{ end -}}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{{- end }}

@@ -1,47 +1,54 @@
+{{- /* FAQ-Eintrag als Akkordeon des Design Systems (Accordion, github.com/swiss/designsystem 1.0.47; Entscheide
+  6.1–6.3 A vom 10.12.2026). Aufbau für Screenreader: Frage als Überschrift (h2) mit Knopf darin, aria-expanded
+  (offen/geschlossen) und aria-controls auf die Antwort; die Antwort trägt die Sprungmarke #faq-<Nummer>, ein Link
+  dorthin öffnet die Frage (assets/js/modules/collapsibles.js). Im Storybook steht die Überschrift im Knopf
+  (button > h3), das ist kein gültiges HTML.
+  Parameter wie bisher: number, title, numberColor (green = neue FAQ, grüne Nummer), removed, date, groupId,
+  class, headerClass, bodyClass, numberClass. */ -}}
 {{ $class := .Get "class" | default "" }}
 {{ $headerClass := .Get "headerClass" | default "" }}
 {{ $bodyClass := .Get "bodyClass" | default "" }}
-{{ $number := .Get "number" }}
+{{ $number := .Get "number" | strings.TrimSpace }}
 {{ $numberColor := .Get "numberColor" | default "green" }}
 {{ $removed := .Get "removed" | default "false" }}
 {{ $date := .Get "date" | default "" }}
 {{ $title := .Get "title" }}
 {{ $groupId := .Get "groupId" | default "" }}
-{{ $buttonClass := "" }}
 {{ $numberClass := .Get "numberClass" | default "" }}
+{{ $id := printf "faq-%s" (anchorize $number) }}
+{{ $buttonClass := "" }}
 {{ if eq $removed "true" }}
   {{ $buttonClass = "crossed-out-text" }}
   {{ $numberColor = "red" }}
 {{ end }}
-
-
 <div
-  class="article collapsible-block {{ $class }}"
+  class="article bund-akk collapsible-block {{ $class }}"
   group-id="{{ $groupId }}"
   collapsed-text=""
   expanded-text=""
+  data-faq="{{ $number }}"
 >
-  <span class="d-flex justify-content-start article-header {{ $headerClass }}">
-    <i class="collapsible-block__icon fas"></i>
-
+  <h2 class="bund-akk__kopf {{ $headerClass }}">
     <button
       type="button"
-      class="d-flex justify-content-start collapsible-block__button {{ $buttonClass }}"
+      class="bund-akk__knopf collapsible-block__button {{ $buttonClass }}"
+      aria-expanded="false"
+      aria-controls="{{ $id }}"
     >
-      <span class="article-header-group">
-        <span
-          class="article-number {{ $numberClass }}"
-          style="color: {{ $numberColor }};"
-          >{{ $number }}
+      <span class="bund-akk__titel">
+        <span class="bund-akk__nr">
+          <span
+            class="article-number {{ $numberClass }}{{ if eq $numberColor "green" }} bund-faq-neu{{ end }}"
+            {{- if ne $numberColor "black" }} style="color: {{ $numberColor }};"{{ end }}
+          >{{ $number }}</span>
+          {{- with $date }} <span class="article-date">{{ . }}</span>{{ end }}
         </span>
-        {{ with $date }}
-          <span class="article-date">{{ . }}</span>
-        {{ end }}
+        <span class="article-title">{{ $title | safeHTML }}</span>
       </span>
-      <span class="article-title">{{ $title }}</span>
+      <span class="bund-akk__pfeil" aria-hidden="true"></span>
     </button>
-  </span>
-  <div class="article-body collapsible-block__content {{ $bodyClass }}">
+  </h2>
+  <div class="article-body collapsible-block__content bund-akk__inhalt {{ $bodyClass }}" id="{{ $id }}">
     {{ .Inner }}
   </div>
 </div>

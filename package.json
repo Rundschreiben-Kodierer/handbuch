@@ -18,7 +18,12 @@
         "build:ci:production": "npm run _env:prod -- npm run _build:prod -- --baseURL \"${BASE_URL}\"",
         "serve": "npm run _env:dev -- npm run _build:dev -- serve",
         "serve:production": "npm run _env:prod -- npm run _build:prod -- serve",
-        "clean": "rm -Rf public/* resources"
+        "clean": "rm -Rf public/* resources",
+        "vorschau": "npm run _env:dev -- hugo server -e development -DFE --navigateToChanged --openBrowser",
+        "pruefen": "npm run pruefen:inhalte && npm run pruefen:bau && npm run pruefen:links",
+        "pruefen:inhalte": "node .github/scripts/inhalte-pruefen.mjs",
+        "pruefen:bau": "npm run _env:prod -- hugo --gc --minify -e production --cleanDestinationDir",
+        "pruefen:links": "node .github/scripts/interne-links.mjs public http://www.medical-classifications.bfs.admin.ch/"
     },
     "devDependencies": {
         "@docsy/theme": "0.16.0",

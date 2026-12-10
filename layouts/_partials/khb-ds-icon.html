@@ -1,0 +1,13 @@
+{{- /* Icon des Design Systems als einzeilige SVG-Zeichenkette für das eingebettete Kodierungshandbuch.
+       Aufruf: partial "khb-ds-icon.html" (dict "name" "Link" "w" 20) – Datei assets/icons/ds/<name>.svg
+       (unverändert aus github.com/swiss/designsystem, app/assets/icons). Ohne einfache Anführungszeichen und
+       Zeilenumbrüche, damit sie in die Zeichenketten des Handbuchskripts passt. */ -}}
+{{- $svg := "" -}}
+{{- with resources.Get (printf "icons/ds/%s.svg" .name) -}}
+  {{- $kopf := printf `<svg viewBox="0 0 24 24" width="%d" height="%d" aria-hidden="true" focusable="false" class="khb-ds khb-ds--%s" fill="currentColor">` $.w $.w (lower $.name) -}}
+  {{- $svg = .Content | replaceRE `\s*\n\s*` "" | replaceRE `<svg[^>]*>` $kopf -}}
+  {{- $svg = replace $svg "'" "" -}}
+{{- else -}}
+  {{- errorf "khb-ds-icon: Icon %s fehlt" .name -}}
+{{- end -}}
+{{- return $svg -}}

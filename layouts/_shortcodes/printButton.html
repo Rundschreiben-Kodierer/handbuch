@@ -1,5 +1,8 @@
-{{ $buttonText := .Get "text" | default (T "print_button_text") }}
-<button id="print-button" class="btn-primary">
-  <i class="fa fa-print"></i>
-  {{ $buttonText }}
-</button>
+{{/*
+  Druckknopf. Im Design der Bundesverwaltung steht er oben rechts über dem Seitentitel (Share-Bar);
+  das Layout (layouts/docs/list.html) setzt ihn dort ein, sobald eine Seite diesen Shortcode verwendet.
+  An der Stelle des Shortcodes selbst erscheint deshalb nichts mehr.
+
+  Beispiel:
+    {{<printButton>}}
+*/ -}}

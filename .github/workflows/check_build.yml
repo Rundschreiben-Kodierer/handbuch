@@ -162,10 +162,18 @@ jobs:
         run: |
           sed -i "s|\$ob-venetian-red:[[:space:]]*#.*;|\$ob-venetian-red: #004ddc;|" assets/scss/_variables_project.scss
 
+      # Inhalte: offene <ins>/<del>, Seitenkopf, drei Sprachen (Warnungen brechen den Build nicht ab)
+      - name: Check content
+        run: node .github/scripts/inhalte-pruefen.mjs
+
       - name: Build project using npm
         env:
           BASE_URL: ${{ env.DEPLOYED_BASE_URL }}
         run: npm run build:ci:production
+
+      # Interne Links und Sprungmarken: der Build schlägt fehl, wenn ein Link ins Leere führt
+      - name: Check internal links
+        run: node .github/scripts/interne-links.mjs public "${{ env.DEPLOYED_BASE_URL }}"
 
       - name: Copy README.md and LICENSE.md files in public directory
         run: |

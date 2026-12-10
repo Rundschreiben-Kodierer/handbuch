@@ -15,7 +15,7 @@
  *
  * @author Raphaël Capocasale
  * @creationDate 2024-04-11
- * @lastUpdated 2024-05-13
+ * @lastUpdated 2026-12-10 (Akkordeon der FAQ: aria-expanded, Pfeil im Knopf)
  *
  * @notes Example Usage in a Hugo/Docsy Site:
  * ```html
@@ -80,10 +80,9 @@ export class CollapsibleBlock {
       throw new Error('Root Element does not have a valid \'group-id\' attribute.');
     }
 
+    // Das eigene Pfeil-Element gibt es nur noch bei den älteren Aufklappblöcken; im Akkordeon der FAQ ist der
+    // Pfeil Teil des Knopfs (Entscheid 6.1 A vom 10.12.2026).
     this.#iconElement = this.#rootElement.querySelector(CollapsibleBlock.#collapsibleBlockIconSelector);
-    if (this.#iconElement === null) {
-      throw new Error('Root Element parent does not have an Icon element.');
-    }
 
     this.#buttonElement = this.#rootElement.querySelector(CollapsibleBlock.#collapsibleBlockButtonSelector);
     if (this.#buttonElement === null) {
@@ -114,7 +113,9 @@ export class CollapsibleBlock {
    */
   #initialize() {
     this.#buttonElement.addEventListener('click', () => this.toggle());
-    this.#iconElement.addEventListener('click', () => this.toggle());
+    if (this.#iconElement !== null) {
+      this.#iconElement.addEventListener('click', () => this.toggle());
+    }
     this.collapse();
   }
 
@@ -124,6 +125,30 @@ export class CollapsibleBlock {
    */
   get groupId() {
     return this.#groupId;
+  }
+
+  /**
+   * Gets the root element of the collapsible block.
+   * @returns {Element} The root element.
+   */
+  get element() {
+    return this.#rootElement;
+  }
+
+  /**
+   * Gets the button element that toggles the collapsible block.
+   * @returns {Element} The button element.
+   */
+  get button() {
+    return this.#buttonElement;
+  }
+
+  /**
+   * Gets the id of the content element (target of a link like #faq-0005), if it has one.
+   * @returns {string} The id, or an empty string.
+   */
+  get contentId() {
+    return this.#contentElement.id;
   }
 
   /**
@@ -146,8 +171,11 @@ export class CollapsibleBlock {
       this.#buttonElement.textContent  = this.#expandedText;
     }
     this.#contentElement.style.display = CollapsibleBlock.#expandedDisplayClass;
-    this.#iconElement.classList.remove(CollapsibleConstants.collapseIconClass);
-    this.#iconElement.classList.add(CollapsibleConstants.expandIconClass);
+    this.#buttonElement.setAttribute('aria-expanded', 'true');
+    if (this.#iconElement !== null) {
+      this.#iconElement.classList.remove(CollapsibleConstants.collapseIconClass);
+      this.#iconElement.classList.add(CollapsibleConstants.expandIconClass);
+    }
     this.#buttonElement.classList.remove(CollapsibleConstants.paddingBottomClass);
   }
 
@@ -160,8 +188,11 @@ export class CollapsibleBlock {
       this.#buttonElement.textContent  = this.#collapsedText;
     }
     this.#contentElement.style.display = CollapsibleBlock.#collapsedDisplayClass;
-    this.#iconElement.classList.remove(CollapsibleConstants.expandIconClass);
-    this.#iconElement.classList.add(CollapsibleConstants.collapseIconClass);
+    this.#buttonElement.setAttribute('aria-expanded', 'false');
+    if (this.#iconElement !== null) {
+      this.#iconElement.classList.remove(CollapsibleConstants.expandIconClass);
+      this.#iconElement.classList.add(CollapsibleConstants.collapseIconClass);
+    }
     this.#buttonElement.classList.add(CollapsibleConstants.paddingBottomClass);
   }
 }

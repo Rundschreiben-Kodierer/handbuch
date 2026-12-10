@@ -1,16 +1,16 @@
 ---
 title: "CHOP-FAQ"
 slug: CHOPFAQ
-description: ""
+description: "Questions fréquentes et clarifications de l’OFS sur l’application de la classification suisse des interventions chirurgicales (CHOP), avec mot-clé, date de création et actualisations."
 weight: 20
 type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
 
 <p style="text-align: left;">
-{{<markdown>}}Légende: <font color="green">Nouveautés en vert</font>, <font color="red">~~Suppressions en rouge~~</font> {{</markdown>}}
+{{<markdown>}}{{< legende >}} {{</markdown>}}
 
 
 <br>  
@@ -35,7 +35,7 @@ keywords: []
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -72,12 +72,12 @@ Une opération ouverte d'une sténose congénitale de l'isthme aortique est repr
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
-    <td style="border: 1px solid black;">39.75.17/ 00.4B.13 / 00.4F.2-</td>
+    <td style="border: 1px solid black;">39.75.17 / 00.4B.13 / 00.4F.2-</td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Règle de codage</th>
@@ -88,13 +88,11 @@ Une opération ouverte d'une sténose congénitale de l'isthme aortique est repr
 <b>Problème/explication:</b><br>
 Une thrombectomie transluminale percutanée sur des vaisseaux pulmonaires au moyen d’un système de retrait du thrombus peut être enregistrée à l’aide d’un code et de deux codes supplémentaires: 
 <br>
-<body>
-    <ul>
-        <li>39.75.17 <i>Thrombectomie transluminale percutanée, autres vaisseaux</i></li>
-        <li>00.4B.13 <i>ITPC sur des vaisseaux pulmonaires</i></li>
-        <li>les codes supplémentaires pertinents du groupe d’éléments 00.4F.2- <i>Utilisation de systèmes d’extraction de corps étranger et de thrombus guidés par cathéter, selon le nombre de systèmes</i></li>
-    </ul>
-</body>
+<ul>
+<li>39.75.17 <i>Thrombectomie transluminale percutanée, autres vaisseaux</i></li>
+<li>00.4B.13 <i>ITPC sur des vaisseaux pulmonaires</i></li>
+<li>les codes supplémentaires pertinents du groupe d’éléments 00.4F.2- <i>Utilisation de systèmes d’extraction de corps étranger et de thrombus guidés par cathéter, selon le nombre de systèmes</i></li>
+</ul>
 (Selon le cas, d’autres codes CHOP doivent être pris en compte)
 <br>
 <br>
@@ -107,7 +105,7 @@ Une thrombectomie transluminale percutanée sur des vaisseaux pulmonaires au moy
 <table border="1" style="border-collapse: collapse;">
   <tr>
     <th style="border: 1px solid black;">Mot-clé</th>
-    <td style="border: 1px solid black;">Endoprothèses [stents couverts], fin des endoprothèses les plus bas</td>
+    <td style="border: 1px solid black;">Endoprothèses [stents couverts], fin des endoprothèses les plus <del>bas</del> <ins class="neu">basses</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Créé</th>
@@ -118,12 +116,12 @@ Une thrombectomie transluminale percutanée sur des vaisseaux pulmonaires au moy
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
-    <td style="border: 1px solid black;">39.71.- / 39.78.5.- / 39.73.4-</td>
+    <td style="border: 1px solid black;">39.71.- / <del>39.78.5.-</del> <ins class="neu">39.78.5-</ins> / 39.73.4-</td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Règle de codage</th>
@@ -137,17 +135,15 @@ Pour les codes de la sous-catégorie 39.71.- <i>Implantation endovasculaire de s
 <br>
 <br>
 Le groupe d'éléments 39.78.5- comprend trois codes supplémentaires :
-<body>
-    <ul>
-        <li>39.78.51 <i>Extrémité du stent graft [stent couvert] le plus bas, aortique</i></li>
-        <li>39.78.52 <i>Extrémité du stent graft [stent couvert] le plus bas, aorto-mono-iliaque</i></li>
-        <li>39.78.53 <i>Extrémité des stents grafts [stents couverts] les plus bas, aorto-bi-iliaque</i></li>
-    </ul>
-</body>
+<ul>
+<li>39.78.51 <i>Extrémité du stent graft [stent couvert] le plus bas, aortique</i></li>
+<li>39.78.52 <i>Extrémité du stent graft [stent couvert] le plus bas, aorto-mono-iliaque</i></li>
+<li>39.78.53 <i>Extrémité des stents grafts [stents couverts] les plus bas, aorto-bi-iliaque</i></li>
+</ul>
 Le tableau suivant présente graphiquement la signification du code supplémentaire correspondant pour le corps principal (en bleu).
 <br>
 <br>
-{{<insertImage image="FAQCHOP0003Tabelle1FR.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0003Tabelle1FR.png" class="edge max-w-90" description="Schéma des codes supplémentaires 39.78.51, 39.78.52 et 39.78.53 : position des endoprothèses les plus basses">}}
 <br>
 <br>
 Les endoprothèses aorto-mono-iliaques ou aorto-bi-iliaques (corps principal (bleu)) peuvent être prolongées par des endoprothèses dans l'artère iliaque commune gauche et/ou droite (d'autres endoprothèses sont alors modelées, vert). Les codes correspondants de la sous-catégorie 39.7B.- <i>Implantation endovasculaire de stents grafts [stents couverts] dans les artères iliaques commune et externe</i> doivent être codés en plus dans ce cas.<br>
@@ -155,14 +151,33 @@ Les endoprothèses aorto-mono-iliaques ou aorto-bi-iliaques (corps principal (bl
 Le tableau suivant illustre les différentes situations d'une prothèse abdominale principale sans ouvertures (en bleu dans le schéma) :
 <br>
 <br>
-{{<insertImage image="FAQCHOP0003Tabelle2FR.png" class="edge max-w-90">}}
+<div class="bund-faq-beispiele">
+<figure class="bund-faq-beispiel">
+<figcaption class="bund-faq-beispiel__titel">39.78.52 «aorto-mono-iliaque»</figcaption>
+{{<insertImage image="FAQCHOP0003Kodierbeispiel1.png" class="bund-faq-beispiel__bild" description="">}}
+<p>Codage :</p>
+<ul><li>39.71.21<br>Tous les foramens aux extrémités proximale et distales de l’endoprothèse [stent graft] ainsi que les échancrures [scallops] ne font pas partie des ouvertures</li><li>39.78.52</li><li>Un code parmi 39.7B.- (39.7B.11 (sans ouverture), 39.7B.12 (avec ouverture) (ouverture non dessinée))</li></ul>
+</figure>
+<figure class="bund-faq-beispiel">
+<figcaption class="bund-faq-beispiel__titel">39.78.53 «aorto-bi-iliaque»</figcaption>
+{{<insertImage image="FAQCHOP0003Kodierbeispiel2.png" class="bund-faq-beispiel__bild" description="">}}
+<p>Codage :</p>
+<ul><li>39.71.21<br>Tous les foramens aux extrémités proximale et distales de l’endoprothèse [stent graft] ainsi que les échancrures [scallops] ne font pas partie des ouvertures</li><li>39.78.53</li><li>Deux codes de 39.7B.- (39.7B.11 (sans ouverture), 39.7B.12 (avec ouverture) (ouverture non dessinée))</li></ul>
+</figure>
+<figure class="bund-faq-beispiel">
+<figcaption class="bund-faq-beispiel__titel">39.78.53 «aorto-bi-iliaque»</figcaption>
+{{<insertImage image="FAQCHOP0003Kodierbeispiel3.png" class="bund-faq-beispiel__bild" description="">}}
+<p>Codage :</p>
+<ul><li>39.71.21<br>Tous les foramens aux extrémités proximale et distales de l’endoprothèse [stent graft] ainsi que les échancrures [scallops] ne font pas partie des ouvertures</li><li>39.78.53</li><li>Un code de 39.7B.- (39.7B.11 (sans ouverture), 39.7B.12 (avec ouverture) (ouverture non représentée))</li></ul>
+</figure>
+</div>
 <br>
 <br>
 <br>
 {{</article>}}
 
 
-{{<article number="0004"  numberColor="black" title="CHOP - Stents / Prothèses / Non vasculaires" collapsibleClass="d-inline-block" groupId="chopfaq">}}
+{{<article number="0004" numberColor="green" title="CHOP - Saisie du nombre de stents/prothèses non vasculaires" collapsibleClass="d-inline-block" groupId="chopfaq">}}
 
 <table border="1" style="border-collapse: collapse;">
   <tr>
@@ -175,22 +190,86 @@ Le tableau suivant illustre les différentes situations d'une prothèse abdomina
   </tr>
   <tr>
     <th style="border: 1px solid black;">Mise à jour</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027</ins></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
-    <td style="border: 1px solid black;">42.81.-/ 51.87.- / 51.9A / 09.83 / 31.93 / 31.96 / 33.91.2- / 44.99.5- /<br> 46.99.6 / 48.99.- / 52.93.- / 52.95.4- / 52.95.5- / 58.99.- / 60.99.31
-</td>
+    <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Règle de codage</th>
     <td style="border: 1px solid black;"></td>
   </tr>
 </table>
+
+<ins class="neu bund-fassung-neu">
+
+<b>Problème/explication:</b><br>
+Plusieurs méthodes sont utilisées pour saisir des quantités dans la CHOP. En ce qui concerne les stents/prothèses non vasculaires, il y en a deux:
+<ul>
+<li>soit la quantité figure déjà dans le code primaire,</li>
+<li>soit la quantité est indiquée en saisissant le code à plusieurs reprises.</li>
+</ul>
+
+<b>Exemples:</b><br>
+<br>
+<b>La quantité figure déjà dans le code primaire:</b><br>
+Le jour X, <u>deux</u> prothèses auto-expansibles sont insérées dans l’œsophage par endoscopie. Le jour Y, <u>une</u> prothèse auto-expansible est remplacée par endoscopie.
+<br><br>
+{{<grid class="ps-0">}}
+    {{<grid/column>}}
+Jour X:
+    {{</grid/column>}}
+    {{<grid/column>}}
+42.81.41 <i>Insertion et remplacement de <u>deux</u> prothèses auto-expansibles (tubes permanents) dans l’œsophage, par endoscopie</i>
+    {{</grid/column>}}
+{{</grid>}}
+
+{{<grid class="ps-0">}}
+    {{<grid/column>}}
+Jour Y:
+    {{</grid/column>}}
+    {{<grid/column>}}
+42.81.40 <i>Insertion et remplacement <del>de</del> <ins class="neu">d’<u>une</u></ins> prothèse auto-expansible (tube permanent) dans l’œsophage, par endoscopie</i>
+    {{</grid/column>}}
+{{</grid>}}
+<br>
+<b>La quantité est indiquée en saisissant plusieurs fois le code:</b><br>
+Le jour X, <u>deux</u> prothèses non auto-expansibles sont insérées dans l’intestin, par chirurgie ouverte. Le jour Y, ces <u>deux</u> prothèses sont enlevées par chirurgie ouverte et remplacées par <u>une</u> prothèse auto-expansible.
+<br><br>
+{{<grid class="ps-0">}}
+    {{<grid/column>}}
+Jour X:
+    {{</grid/column>}}
+    {{<grid/column>}}
+46.99.51 <i>Insertion ou remplacement de prothèse non auto-expansible dans l’intestin, par chirurgie ouverte</i><br>
+46.99.51 <i>Insertion ou remplacement de prothèse non auto-expansible dans l’intestin, par chirurgie ouverte</i>
+    {{</grid/column>}}
+{{</grid>}}
+
+{{<grid class="ps-0">}}
+    {{<grid/column>}}
+Jour Y:
+    {{</grid/column>}}
+    {{<grid/column>}}
+46.99.71 <i>Enlèvement de prothèse de l’intestin, par chirurgie ouverte</i><br>
+46.99.71 <i>Enlèvement de prothèse de l’intestin, par chirurgie ouverte</i><br>
+46.99.61 <i>Insertion ou remplacement de prothèse auto-expansible dans l’intestin, par chirurgie ouverte</i>
+    {{</grid/column>}}
+{{</grid>}}
+<br>
+À noter en outre que plusieurs dénominations sont utilisées dans la CHOP pour les prothèses tubulaires, et notamment «tube», «stent» et «stent graft».
+
+</ins>
+<br>
+
+<strong>Version valable du 01.01.2026 au 31.12.2026</strong>
+
+<del class="bund-fassung-alt">
 
 <b>Problème/explication:</b><br>
 Les codes suivants présentent une subdivision par nombre de stents/prothèses implanté(e)s.
@@ -315,7 +394,8 @@ Jour Y:
 46.99.61 <i>Insertion ou remplacement de prothèse auto-expansible dans l’intestin, par chirurgie ouverte est saisi </i><b>une fois</b>.
     {{</grid/column>}}
 {{</grid>}}
-<br>  
+
+</del>
 <br>
 {{</article>}}
 
@@ -336,7 +416,7 @@ Jour Y:
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -355,7 +435,22 @@ Le tableau suivant donne un aperçu général de la représentation des stents e
   
 {{</markdown>}}
 <br><br>
-{{<insertImage image="FAQCHOP0005TabelleFR.png" class="edge max-w-90">}}
+<div class="bund-faq-tabelle" role="region" aria-label="Tableau des sections de classification pour stents et endoprothèses (39.71.- et 39.73.-, 39.7B.-, 36.03.- et 36.08.-, 39.B-) : localisation, type de matériel, voie d’abord et codes supplémentaires" tabindex="0">
+<table class="bund-faq-tabelle__tabelle bund-faq-tabelle--0005">
+<thead>
+<tr><th scope="col"><b>Section de la classification</b></th><th scope="col" class="bund-faq-tabelle__blau"><b>39.71.- et 39.73.-</b></th><th scope="col" class="bund-faq-tabelle__hellblau"><b>39.7B.-</b></th><th scope="col" class="bund-faq-tabelle__orange"><b>36.03.- et 36.08.-</b></th><th scope="col" class="bund-faq-tabelle__gelb"><b>39.B-</b></th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><b>Localisation</b></th><td class="bund-faq-tabelle__blau"><b>Aorte</b></td><td class="bund-faq-tabelle__hellblau"><b>Artères iliaques commune et externe</b></td><td class="bund-faq-tabelle__orange"><b>Artères coronaires</b></td><td class="bund-faq-tabelle__gelb"><b>Divers vaisseaux sanguins</b></td></tr>
+<tr><th scope="row">Localisation différenciée dans la sous-catégorie correspondante</th><td class="bund-faq-tabelle__blau">Oui</td><td class="bund-faq-tabelle__hellblau">Non</td><td class="bund-faq-tabelle__orange">Non (Remarque: Différenciation entre une et plusieurs artères coronaires)</td><td class="bund-faq-tabelle__gelb">Oui</td></tr>
+<tr><th scope="row"><b>Type de matériel</b></th><td class="bund-faq-tabelle__blau"><b>Stents grafts [stents couverts]</b></td><td class="bund-faq-tabelle__hellblau"><b>Stents grafts [stents couverts]</b></td><td class="bund-faq-tabelle__orange"><b>Stents et stents grafts [stents couverts]</b></td><td class="bund-faq-tabelle__gelb"><b>Stents et stents grafts [stents couverts]</b></td></tr>
+<tr><th scope="row">Type de matériel différencié dans la sous-catégorie correspondante</th><td class="bund-faq-tabelle__blau">Oui</td><td class="bund-faq-tabelle__hellblau">Oui</td><td class="bund-faq-tabelle__orange">Oui</td><td class="bund-faq-tabelle__gelb">Oui</td></tr>
+<tr><th scope="row"><b>Voie d’abord</b></th><td class="bund-faq-tabelle__blau"><b>Endovasculaire</b></td><td class="bund-faq-tabelle__hellblau"><b>Endovasculaire</b></td><td class="bund-faq-tabelle__orange"><b>par chirurgie ouverte</b> (dans le titre du code au niveau hiérarchique supérieur: à thorax ouvert)<br><b>par voie transluminale percutanée</b></td><td class="bund-faq-tabelle__gelb"><b>Endovasculaire</b></td></tr>
+<tr><th scope="row">Remarque</th><td class="bund-faq-tabelle__blau">39.71.- et 39.73.- ne comprennent pas les:<br>- stents non couverts implantés dans l’aorte ainsi que les stents Cheatham-Platinum couverts <span class="bund-nobr">--&gt;</span> 39.B-<br>- stents pour la modulation du flux lors d’anévrisme implantés dans l’aorte <span class="bund-nobr">--&gt;</span> 39.B-</td><td class="bund-faq-tabelle__hellblau">39.7B.- ne comprend pas les:<br>- stents non couverts implantés dans l’artère iliaque <span class="bund-nobr">--&gt;</span> 39.B-<br>- stents Cheatham-Platinum couverts <span class="bund-nobr">--&gt;</span> 39.B-<br>- stents en nitinol à maillage monobrin implantés dans l’artère iliaque <span class="bund-nobr">--&gt;</span> 39.B-<br>- stents pour la modulation du flux lors d’anévrisme implantés dans l’artère iliaque <span class="bund-nobr">--&gt;</span> 39.B-<br>- stents couverts implantés dans l’artère iliaque interne <span class="bund-nobr">--&gt;</span> 39.B-</td><td class="bund-faq-tabelle__orange"></td><td class="bund-faq-tabelle__gelb">39.B- ne comprend pas les:<br>- stents grafts [stents couverts] implantés dans l’aorte <span class="bund-nobr">--&gt;</span> 39.71.- et 39.73.-<br>- stents grafts [stents couverts] implantés dans les artères iliaques commune et externe <span class="bund-nobr">--&gt;</span> 39.7B.-<br>- stents grafts [stents couverts] implantés dans les artères coronaires <span class="bund-nobr">--&gt;</span> 36.03.- et 36.08.-</td></tr>
+<tr><th scope="row">Codes supplémentaires pour la <b>saisie d’informations complémentaires sur les stents ou les stents grafts [stents couverts] implantés</b></th><td class="bund-faq-tabelle__blau">39.78.5-</td><td class="bund-faq-tabelle__grau">Aucun</td><td class="bund-faq-tabelle__hellgelb">39.C2.- et 39.C3.-</td><td class="bund-faq-tabelle__hellgelb">39.C-</td></tr>
+</tbody>
+</table>
+</div>
 <br><br>
 Afin de refléter le nombre de stents / stents grafts, le code correspondant doit être saisi pour chaque stent / stent graft implanté.
 Les codes supplémentaires qui permettaient de saisir le nombre total de stents/stents grafts vasculaires implantés pendant le séjour ont été supprimés de la CHOP.
@@ -400,7 +495,7 @@ Codage :
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -452,7 +547,7 @@ Les codes 38.7X.11 <i>Insertion d’un système de protection anti-embolie dans 
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -467,16 +562,14 @@ Les codes 38.7X.11 <i>Insertion d’un système de protection anti-embolie dans 
 
 <b>Problème/explication:</b><br>
 Les codes suivants de la sous-catégorie 51.99.- <i>Autres opérations des voies biliaires</i> ne doivent être utilisés que pour les interventions chirurgicales ouvertes ou laparoscopiques :
-<body>
-    <ul>
-        <li>51.99.00 <i>Autre opération des voies biliaires, SAP</i> und 51.99.99 <i>autre</i></li>
-        <li>51.99.11 <i>Destruction aux voies biliaires</i></li>
-        <li>51.99.12 <i>Insertion de drain des voies biliaires</i></li>
-        <li>51.99.13 <i>Hémostase des voies biliaires</i></li>
-        <li>51.99.14 <i>Révision des voies biliaires</i></li>
-        <li>51.99.91 <i>Autre réparation des voies biliaires</i></li>
-    </ul>
-</body>
+<ul>
+<li>51.99.00 <i>Autre opération des voies biliaires, SAP</i> und 51.99.99 <i>autre</i></li>
+<li>51.99.11 <i>Destruction aux voies biliaires</i></li>
+<li>51.99.12 <i>Insertion de drain des voies biliaires</i></li>
+<li>51.99.13 <i>Hémostase des voies biliaires</i></li>
+<li>51.99.14 <i>Révision des voies biliaires</i></li>
+<li>51.99.91 <i>Autre réparation des voies biliaires</i></li>
+</ul>
 Le code 51.99.90 <i>Autre opération endoscopique des voies biliaires</i>, comme indiqué dans le titre, ne doit être utilisé que pour les interventions endoscopiques.
 <br>
 <br>
@@ -502,7 +595,7 @@ Le code 51.99.90 <i>Autre opération endoscopique des voies biliaires</i>, comme
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -544,7 +637,7 @@ Si, lors du remplacement d'une endoprothèse du genou, un remplacement de la fac
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -559,7 +652,34 @@ Si, lors du remplacement d'une endoprothèse du genou, un remplacement de la fac
 
 Le tableau suivant précise, par l’exemple de la main, le codage avec le code d’intervention et le code supplémentaire lors d’interventions multiples en un temps.
 <br><br>
-{{<insertImage image="FAQCHOP0009TabelleFR.png" class="edge max-w-90">}}
+<div class="bund-faq-tabelle" role="region" aria-label="Tableau d’exemples d’interventions sur plusieurs rayons de la main (cas 1 à 9) avec codes, latéralité et code supplémentaire 00.9C.-" tabindex="0">
+<table class="bund-faq-tabelle__tabelle bund-faq-tabelle--0009">
+<caption>Interventions multiples en un temps, main – Exemples</caption>
+<thead>
+<tr><td colspan="2"></td><th scope="colgroup" colspan="2">Intervention</th><th scope="colgroup" colspan="3">00.9C.1- Interventions multiples en un temps sur des rayons métacarpiens et des doigts</th></tr>
+<tr><th scope="col">Cas</th><th scope="col">Description</th><th scope="col">Code d’intervention</th><th scope="col">Latéralité</th><th scope="col">Code supplémentaire</th><th scope="col">Intitulé</th><th scope="col">Latéralité</th></tr>
+</thead>
+<tbody>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="1">Cas 1</th><td rowspan="1"><p>Intervention de type A sur le doigt du 2<sup>e</sup> rayon de la main gauche</p></td><td>Code de l’intervention de type A</td><td>Unilatéral<br>gauche</td><td colspan="3" class="bund-faq-tabelle__kein">Pas de code</td></tr>
+<tr><th scope="rowgroup" rowspan="2">Cas 2</th><td rowspan="2"><p>Intervention de type A sur le doigt du 2<sup>e</sup> rayon de la main gauche</p><p>Intervention de type B sur le doigt du 3<sup>e</sup> rayon de la main droite</p></td><td>Code de l’intervention de type A</td><td>Unilatéral<br>gauche</td><td colspan="3" rowspan="2" class="bund-faq-tabelle__kein">Pas de code</td></tr>
+<tr><td>Code de l’intervention de type B</td><td>Unilatéral<br>droit</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="2">Cas 3</th><td rowspan="2"><p>Intervention de type A sur le doigt du 2<sup>e</sup> rayon de la main gauche</p><p>Intervention de type B sur le métacarpe, 2<sup>e</sup> rayon de la main gauche</p></td><td>Code de l’intervention de type A</td><td>Unilatéral<br>gauche</td><td colspan="3" rowspan="2" class="bund-faq-tabelle__kein">Pas de code</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><td>Code de l’intervention de type B</td><td>Unilatéral<br>gauche</td></tr>
+<tr><th scope="rowgroup" rowspan="2">Cas 4</th><td rowspan="2"><p>Intervention de type A sur les doigts des 2<sup>e</sup> et 3<sup>e</sup> rayons de la main gauche</p><p>Intervention de type B sur le doigt du 3<sup>e</sup> rayon de la main gauche</p></td><td>Code de l’intervention de type A</td><td>Unilatéral<br>gauche</td><td>00.9C.11</td><td>Interventions multiples en un temps sur 2 rayons métacarpiens et des doigts</td><td>Unilatéral<br>gauche</td></tr>
+<tr><td>Code de l’intervention de type B</td><td>Unilatéral<br>gauche</td><td colspan="3" class="bund-faq-tabelle__kein">Pas de code</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="1">Cas 5</th><td rowspan="1"><p>Intervention de type A sur les doigts des 2<sup>e</sup>, 3<sup>e</sup> et 4<sup>e</sup> rayons de la main gauche</p></td><td>Code de l’intervention de type A</td><td>Unilatéral<br>gauche</td><td>00.9C.12</td><td>Interventions multiples en un temps sur 3 rayons métacarpiens et des doigts</td><td>Unilatéral<br>gauche</td></tr>
+<tr><th scope="rowgroup" rowspan="2">Cas 6</th><td rowspan="2"><p>Intervention de type A sur les doigts des 2<sup>e</sup>, 3<sup>e</sup> et 4<sup>e</sup> rayons de la main gauche, ainsi que sur les doigts des 4<sup>e</sup> et 5<sup>e</sup> rayons de la main droite</p></td><td>Code de l’intervention de type A</td><td>Bilatéral</td><td>00.9C.12</td><td>Interventions multiples en un temps sur 3 rayons métacarpiens et des doigts</td><td>Unilatéral<br>gauche</td></tr>
+<tr><td></td><td></td><td>00.9C.11</td><td>Interventions multiples en un temps sur 2 rayons métacarpiens et des doigts</td><td>Unilatéral<br>droit</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="3">Cas 7</th><td rowspan="3"><p>Intervention de type A sur le doigt du 2<sup>e</sup> rayon de la main gauche</p><p>Intervention de type B sur l’os métacarpien du 3<sup>e</sup> rayon de la main gauche</p><p>Intervention de type C sur les doigts des 3<sup>e</sup> et 4<sup>e</sup> rayons de la main gauche</p></td><td>Code de l’intervention de type A</td><td>Unilatéral<br>gauche</td><td colspan="3" class="bund-faq-tabelle__kein">Pas de code</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><td>Code de l’intervention de type B</td><td>Unilatéral<br>gauche</td><td colspan="3" class="bund-faq-tabelle__kein">Pas de code</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><td>Code de l’intervention de type C</td><td>Unilatéral<br>gauche</td><td>00.9C.11</td><td>Interventions multiples en un temps sur 2 rayons métacarpiens et des doigts</td><td>Unilatéral<br>gauche</td></tr>
+<tr><th scope="rowgroup" rowspan="2">Cas 8</th><td rowspan="2"><p>Intervention de type A sur les doigts des 2<sup>e</sup> et 3<sup>e</sup> rayons de la main gauche</p><p>Intervention de type B sur les doigts des 2<sup>e</sup> et 3<sup>e</sup> rayons de la main droite</p></td><td>Code de l’intervention de type A</td><td>Unilatéral<br>gauche</td><td>00.9C.11</td><td>Interventions multiples en un temps sur 2 rayons métacarpiens et des doigts</td><td>Unilatéral<br>gauche</td></tr>
+<tr><td>Code de l’intervention de type B</td><td>Unilatéral<br>droit</td><td>00.9C.11</td><td>Interventions multiples en un temps sur 2 rayons métacarpiens et des doigts</td><td>Unilatéral<br>droit</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="2">Cas 9</th><td rowspan="2"><p>Intervention de type A sur les doigts des 2<sup>e</sup> et 3<sup>e</sup> rayons de la main gauche</p><p>Intervention de type B sur le doigt du 2<sup>e</sup> rayon de la main droite</p></td><td>Code de l’intervention de type A</td><td>Unilatéral<br>gauche</td><td>00.9C.11</td><td>Interventions multiples en un temps sur 2 rayons métacarpiens et des doigts</td><td>Unilatéral<br>gauche</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><td>Code de l’intervention de type B</td><td>Unilatéral<br>droit</td><td colspan="3" class="bund-faq-tabelle__kein">Pas de code</td></tr>
+</tbody>
+</table>
+</div>
 <br>
 <br>
 <br>
@@ -584,7 +704,7 @@ Le tableau suivant précise, par l’exemple de la main, le codage avec le code 
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -623,7 +743,7 @@ L’indication de la latéralité n’est impérative que pour les organes exist
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -638,7 +758,7 @@ L’indication de la latéralité n’est impérative que pour les organes exist
 
 {{<markdown>}}
 **Problème/explication:**  
-Pour une thérapie de groupe, la durée totale des séances de traitement où le patient est présent est prise en compte. Par exemple, si cinq patients ont participé à une heure de thérapie de groupe, une durée de traitement de 60 minutes est prise en compte pour chaque patient. Pour une séance de 50 minutes, 50 minutes sont facturées.  
+Pour une thérapie de groupe, la durée totale des séances de traitement où le patient est présent est prise en compte. Par exemple, si cinq patients ont participé à une heure de thérapie de groupe, une durée de traitement de 60 minutes est prise en compte pour chaque patient. Pour une séance de 50 minutes, 50 minutes sont <del>facturées</del> <ins class="neu">prises en compte</ins>.  
 Si, dans le cadre d’une thérapie de groupe ou individuelle, le même type de thérapie/prestation thérapeutique est fourni par deux thérapeutes/infirmiers ou plus, le temps de thérapie doit être compté une seule fois.
    
 Exception: pour certains codes CHOP, il est indiqué en note que si le même type de thérapie/prestation thérapeutique est fourni par deux thérapeutes/infirmiers ou plus, il faut compter le temps par thérapeute/infirmier.
@@ -665,7 +785,7 @@ Exception: pour certains codes CHOP, il est indiqué en note que si le même typ
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -718,7 +838,7 @@ Cela signifie qu’il n’est pas admis de coder simultanément 93.59.5- et 99.8
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -758,7 +878,7 @@ Pour le calcul des jours de traitement sous les codes du groupe d'éléments CHO
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -799,7 +919,7 @@ Cela signifie que, pour ces codes, les caractéristiques minimales qui se rappor
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -845,7 +965,7 @@ la <b>seule</b> saisie de l'échelle de Glasgow (GCS) n'est pas suffisante pour 
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -904,7 +1024,7 @@ Si un EEG est réalisé à trois reprises sans que deux autres des mesures énum
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -948,7 +1068,7 @@ Exemple 2: une «mesure d’hygiène» pourrait appartenir au groupe de prestati
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -997,7 +1117,7 @@ Lors d’un regroupement de cas avec un traitement complexe de médecine palliat
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -1071,7 +1191,7 @@ Dans le cadre de la «visite interprofessionnelle», le terme «interprofessionn
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -1117,7 +1237,7 @@ La réalisation d’un seul «examen ou test» pour l’évaluation de la dimens
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -1138,9 +1258,9 @@ Les deux exemples ci-dessous illustrent la manière de saisir les codes supplém
 
 {{</markdown>}}
 <br><br>
-{{<insertImage image="FAQCHOP0021Beispiel1FR.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0021Beispiel1FR.png" class="edge max-w-90" description="Exemple 1 : traitement dans une unité spécialisée de soins palliatifs pendant 22 jours avec prestation supplémentaire saisie (semaines de traitement, caractéristiques minimales, codage)">}}
 <br><br>
-{{<insertImage image="FAQCHOP0021Beispiel2FR.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0021Beispiel2FR.png" class="edge max-w-90" description="Exemple 2 : traitement dans une unité spécialisée de soins palliatifs pendant 22 jours sans prestation supplémentaire saisie (semaines de traitement, caractéristiques minimales, codage)">}}
 <br>
 <br>
 <br>
@@ -1164,7 +1284,7 @@ Les deux exemples ci-dessous illustrent la manière de saisir les codes supplém
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -1207,7 +1327,7 @@ Exemple: une spondylodèse des vertèbres L2-L4 préexistante, complétée à pr
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -1251,7 +1371,7 @@ Seuls les segments auxquels le système est fixé sont pris en compte dans le d�
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -1276,7 +1396,7 @@ Dans l’exemple de l’illustration suivante, une spondylodèse a été réalis
   
 {{</markdown>}}
 <br><br>
-{{<insertImage image="FAQCHOP0024TabelleFR.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0024TabelleFR.png" class="edge max-w-90" description="Schéma de la colonne vertébrale avec les vertèbres V1 à V6, les segments 1 à 5 et les voies d’abord ventrale et dorsale ou dorsolatérale">}}
 <br>
 <br>
 <br>
@@ -1303,7 +1423,7 @@ substitut osseux au niveau de la colonne vertébrale / mesures de stabilisation
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -1319,14 +1439,12 @@ substitut osseux au niveau de la colonne vertébrale / mesures de stabilisation
 <b>Problème/explication:</b> <br>
 Le code <b>7A.71.-</b> <i>Fusion de vertèbres avec stabilisation de la colonne vertébrale</i> doit être utilisé lorsqu'une <b>fusion vertébrale / raidissement</b> avec stabilisation est réalisée et qu'elle présente en outre l'une des caractéristiques suivantes :<br>
 
-<body>
-    <ul>
-        <li>Implantation de matériaux stabilisateurs (par exemple, cages, systèmes de vis et de tiges, plaques) ainsi que l'une des mesures suivantes</li>
-        <li>Décorticage des surfaces articulaires ou</li>
-        <li>Ostéotomie ou</li>
-        <li>Application de matériau osseux (de substitution)</li>
-    </ul>
-</body>
+<ul>
+<li>Implantation de matériaux stabilisateurs (par exemple, cages, systèmes de vis et de tiges, plaques) ainsi que l'une des mesures suivantes</li>
+<li>Décorticage des surfaces articulaires ou</li>
+<li>Ostéotomie ou</li>
+<li>Application de matériau osseux (de substitution)</li>
+</ul>
 Il n'y a <b>pas</b> de <b>potentiel de conservation du mouvement</b> dans le segment concerné.
 <br>
 <br>
@@ -1351,7 +1469,7 @@ Il n'y a <b>pas</b> de <b>potentiel de conservation du mouvement</b> dans le seg
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -1395,7 +1513,7 @@ En cas de laminotomie, de laminectomie ou de laminoplastie, cela doit être enre
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -1421,11 +1539,11 @@ Ce code est généralement utilisé pour les **pathologies traumatiques**, en pa
 
 
 
-{{<article number="0028" title="CHOP - Ostéosynthèse de l’acétabulum, prothèse articulaire des extrémités inférieures" collapsibleClass="d-inline-block" groupId="chopfaq">}}
+{{<article number="0028" numberColor="black" title="CHOP - Ostéosynthèse de l’acétabulum, prothèse articulaire des extrémités inférieures" collapsibleClass="d-inline-block" groupId="chopfaq">}}
 
 <table border="1" style="border-collapse: collapse;">
   <tr>
-    <th style="border: 1px solid black;">Mot-clé:</th>
+    <th style="border: 1px solid black;">Mot-clé<del>:</del></th>
     <td style="border: 1px solid black;">Ostéosynthèse de l’acétabulum, prothèse articulaire des extrémités inférieures</td>
   </tr>
   <tr>
@@ -1464,7 +1582,7 @@ Les mesures correspondantes constituent par conséquent des interventions indép
 
 
 
-{{<article number="0029"  title="CHOP – Exemple de codage - Implantation de stents grafts dans l’aorte abdominale et dans les artères iliaques" collapsibleClass="d-inline-block" groupId="chopfaq">}}
+{{<article number="0029"  numberColor="black" title="CHOP – Exemple de codage - Implantation de stents grafts dans l’aorte abdominale et dans les artères iliaques" collapsibleClass="d-inline-block" groupId="chopfaq">}}
 
 <table border="1" style="border-collapse: collapse;">
   <tr>
@@ -1480,7 +1598,7 @@ Les mesures correspondantes constituent par conséquent des interventions indép
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
@@ -1497,7 +1615,7 @@ Les mesures correspondantes constituent par conséquent des interventions indép
 **Problème/explication:**  
 Le schéma ci-dessous présente le résultat d’une intervention vasculaire avec implantation de stents grafts dans l’aorte abdominale et dans les artères iliaques.
 
-{{<insertImage image="FAQCHOP0029IMG.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0029IMG.png" class="edge max-w-90" description="Schéma de l’aorte abdominale et des artères iliaques avec les endoprothèses numérotées 1 à 6">}}
 <br><br>
 La configuration de stents grafts représentée ci-dessus se code de la manière suivante.
 <br><br>
@@ -1513,42 +1631,30 @@ L’extrait de la «Note» figurant dans les sous-catégories 39.73.- et 39.71.-
 «<i>[…] La bifurcation en Y sur la prothèse principale n’est pas codée comme un bras latéral. Seuls les stents grafts [stents couverts] supplémentaires modelés sur les branches de la prothèse en Y doivent être codés en plus. Le fait qu’il s’agit d’une prothèse en Y est indiqué par le code supplémentaire 39.78.53 «Extrémité des stents grafts [stents couverts] les plus bas, aorto-bi-iliaque». […]</i>».<br>
 Conformément à ces indications, il faut donc saisir le code 39.78.53. La prothèse principale permet la revascularisation des deux artères iliaques via les branches distales.  
 <br><br>
-<body>
-    <ul>
-        <li><b><i>39.71.21</i></b><i> «Implantation endovasculaire d’un stent graft [stent couvert] dans l’aorte abdominale, sans ouverture»</i></li>
-        <li><b><i>39.78.53</i></b><i> «Extrémité des stents grafts [stents couverts] les plus bas, aorto-bi-iliaque»</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.71.21</i></b><i> «Implantation endovasculaire d’un stent graft [stent couvert] dans l’aorte abdominale, sans ouverture»</i></li>
+<li><b><i>39.78.53</i></b><i> «Extrémité des stents grafts [stents couverts] les plus bas, aorto-bi-iliaque»</i></li>
+</ul>
 Sur le schéma, l’artère iliaque commune droite est revascularisée par un stent graft (chiffre 2, en vert sur le schéma) qui est modelé sur la prothèse principale. Le stent graft n’a pas d’ouverture. 
-<body>
-    <ul>
-        <li><b><i>39.7B.11</i></b><i> «Implantation endovasculaire d’un stent graft [stent couvert] dans les artères iliaques commune et externe, sans ouverture» - droite</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.7B.11</i></b><i> «Implantation endovasculaire d’un stent graft [stent couvert] dans les artères iliaques commune et externe, sans ouverture» - droite</i></li>
+</ul>
 Sur le schéma, l’artère iliaque commune gauche est revascularisée par un stent graft qui est modelé sur la prothèse principale (chiffre 3, en bleu sur le schéma). 
-<body>
-    <ul>
-        <li><b><i>39.7B.11</i></b><i> «Implantation endovasculaire d’un stent graft [stent couvert] dans les artères iliaques commune et externe, sans ouverture» - gauche</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.7B.11</i></b><i> «Implantation endovasculaire d’un stent graft [stent couvert] dans les artères iliaques commune et externe, sans ouverture» - gauche</i></li>
+</ul>
 Un stent graft avec ouverture est de plus modelé pour la jonction dans l’artère iliaque externe gauche (chiffre 4, en jaune sur le schéma). 
-<body>
-    <ul>
-        <li><b><i>39.7B.12</i></b><i> «Implantation endovasculaire d’un stent graft [stent couvert] dans les artères iliaques commune et externe, avec ouverture» - gauche</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.7B.12</i></b><i> «Implantation endovasculaire d’un stent graft [stent couvert] dans les artères iliaques commune et externe, avec ouverture» - gauche</i></li>
+</ul>
 A partir de ce stent graft, l’artère iliaque interne est revascularisée via un bras latéral (chiffre 5, en vert foncé sur le schéma). 
-<body>
-    <ul>
-        <li><b><i>39.B3.C6</i></b><i> «Implantation endovasculaire d’un stent graft [stent couvert] sans libération de substance médicamenteuse, artère iliaque interne» ou <b>39.B4.C6</b> «Implantation endovasculaire d’un stent graft [stent couvert] avec libération de substance médicamenteuse, artère iliaque interne» - Gauche</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.B3.C6</i></b><i> «Implantation endovasculaire d’un stent graft [stent couvert] sans libération de substance médicamenteuse, artère iliaque interne» ou <b>39.B4.C6</b> «Implantation endovasculaire d’un stent graft [stent couvert] avec libération de substance médicamenteuse, artère iliaque interne» - Gauche</i></li>
+</ul>
 A ce bras latéral est modelé un autre stent graft dans l’artère iliaque interne (chiffre 6, en rose sur le schéma). 
-<body>
-    <ul>
-        <li><b><i>39.B3.C6</i></b><i> «Implantation endovasculaire d’un stent graft [stent couvert] sans libération de substance médicamenteuse, artère iliaque interne» ou <b>39.B4.C6</b> «Implantation endovasculaire d’un stent graft [stent couvert] avec libération de substance médicamenteuse, artère iliaque interne» - gauche</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.B3.C6</i></b><i> «Implantation endovasculaire d’un stent graft [stent couvert] sans libération de substance médicamenteuse, artère iliaque interne» ou <b>39.B4.C6</b> «Implantation endovasculaire d’un stent graft [stent couvert] avec libération de substance médicamenteuse, artère iliaque interne» - gauche</i></li>
+</ul>
 {{</markdown>}}
 <br>
 <br>

@@ -1,0 +1,147 @@
+{{- /*
+  Revisorenliste aus einer Datendatei – dieselbe Datei für DE, FR und IT.
+  Aufruf: {{< revisorenliste liste="swissdrg" >}}   (swissdrg, tarpsy oder st-reha)
+
+  Daten:  assets/revisorenliste/<liste>.csv  – Semikolon als Trennzeichen, UTF-8, erste Zeile = Spaltennamen
+          assets/revisorenliste/stand.toml   – Stand der Daten je Liste
+  Spalten (Reihenfolge frei): name, vorname, adresse, email, telefon, sprachen (de fr it), fachausweis,
+          weiterbildung_spezifisch, berufserfahrung (nur TARPSY/ST Reha), kanton_de, kanton_fr, kanton_it,
+          weiterbildungen, aufnahme. Ja-Spalten: «ja» oder leer. Mehrere Zeilen in einer Zelle (Adresse,
+          mehrere E-Mail-Adressen oder Telefonnummern) mit Zeilenumbruch in der Zelle (Excel: Alt+Enter).
+  Die Website erzeugt daraus Tabelle, Buchstabenleiste, Anzahl, Stand und Quelle; Spaltentitel und Werte
+  kommen aus i18n/<sprache>.toml (Schlüssel rl_…).
+*/ -}}
+{{- $liste := .Get "liste" -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $art := replace $liste "-" "" -}}
+{{- $datei := resources.Get (printf "revisorenliste/%s.csv" $liste) -}}
+{{- if not $datei -}}
+  {{- errorf "revisorenliste: Datei assets/revisorenliste/%s.csv fehlt (%s)" $liste .Position -}}
+{{- end -}}
+{{- $text := $datei.Content | strings.TrimPrefix "﻿" | replaceRE "\r\n?" "\n" -}}
+{{- if strings.Contains $text "�" -}}
+  {{- warnf "revisorenliste: %s.csv enthält ungültige Zeichen – bitte als «CSV UTF-8» speichern" $liste -}}
+{{- end -}}
+{{- $daten := resources.FromString (printf "revisorenliste/_%s.csv" $liste) $text | transform.Unmarshal (dict "delimiter" ";") -}}
+
+{{- /* Spaltennamen → Position */ -}}
+{{- $sp := dict -}}
+{{- range $i, $k := index $daten 0 -}}
+  {{- $sp = merge $sp (dict (lower (trim $k " \t")) $i) -}}
+{{- end -}}
+{{- range slice "name" "vorname" "adresse" "email" "telefon" "sprachen" "aufnahme" -}}
+  {{- if not (isset $sp .) -}}{{- errorf "revisorenliste: Spalte «%s» fehlt in %s.csv" . $liste -}}{{- end -}}
+{{- end -}}
+{{- $hatSpez := isset $sp "weiterbildung_spezifisch" -}}
+{{- $hatBeruf := isset $sp "berufserfahrung" -}}
+
+{{- /* Zeilen einlesen */ -}}
+{{- $zeilen := slice -}}
+{{- range after 1 $daten -}}
+  {{- $r := . -}}
+  {{- $z := dict -}}
+  {{- range $k, $i := $sp -}}
+    {{- if lt $i (len $r) -}}{{- $z = merge $z (dict $k (trim (index $r $i) " \t\n")) -}}{{- end -}}
+  {{- end -}}
+  {{- if $z.name -}}{{- $zeilen = $zeilen | append $z -}}{{- end -}}
+{{- end -}}
+
+{{- $stand := "" -}}
+{{- with resources.Get "revisorenliste/stand.toml" -}}{{- $stand = index (. | transform.Unmarshal) $liste | default "" -}}{{- end -}}
+{{- $jahr := cond (ne $stand "") (index (split $stand ".") 2 | default "") (now.Format "2006") -}}
+{{- $jaWerte := slice "ja" "x" "yes" "oui" "sì" "si" "bestätigt" "confirmé" "confermato" "1" -}}
+{{- $umlaut := dict "Ä" "A" "Ö" "O" "Ü" "U" "À" "A" "Â" "A" "É" "E" "È" "E" "Ê" "E" "Î" "I" "Ô" "O" -}}
+{{- $sprachwort := dict "deutsch" "de" "französisch" "fr" "italienisch" "it" "de" "de" "fr" "fr" "it" "it" -}}
+
+{{- /* Buchstaben */ -}}
+{{- $buchstaben := slice -}}
+{{- range $zeilen -}}
+  {{- $b := upper (substr .name 0 1) -}}
+  {{- $b = index $umlaut $b | default $b -}}
+  {{- if not (in $buchstaben $b) -}}{{- $buchstaben = $buchstaben | append $b -}}{{- end -}}
+{{- end -}}
+{{- $buchstaben = sort $buchstaben -}}
+
+<div class="bund-rl" data-bund-rl>
+<h2 class="bund-rl__titel">{{ T "rl_titel" }} – {{ .Page.Title }}</h2>
+<p class="bund-alphabet">{{ range $i, $b := $buchstaben }}{{ if $i }} · {{ end }}<a href="#{{ lower $b }}">{{ $b }}</a>{{ end }}</p>
+<div class="bund-rl__filter d-print-none" hidden>
+  <label class="bund-rl__feld">{{ T "rl_suchen" }}
+    <input type="search" class="bund-rl__suche" placeholder="{{ T "rl_suchen_hinweis" }}" autocomplete="off">
+  </label>
+  <label class="bund-rl__feld">{{ T "rl_sprachfilter" }}
+    <select class="bund-rl__sprache">
+      <option value="">{{ T "rl_alle" }}</option>
+      {{- range slice "de" "fr" "it" }}
+      <option value="{{ . }}">{{ T (printf "rl_sprache_%s" .) }}</option>
+      {{- end }}
+    </select>
+  </label>
+</div>
+<p class="bund-rl__anzahl"><span data-bund-rl-anzahl data-total="{{ len $zeilen }}" data-eintraege="{{ T "rl_anzahl" }}" data-von="{{ T "rl_von" }}" data-eintraege-von="{{ T "rl_anzahl_von" }}" aria-live="polite">{{ len $zeilen }} {{ T "rl_anzahl" }}</span>{{ with $stand }} · {{ T "rl_stand" }} {{ . }}{{ end }}</p>
+<details class="bund-details bund-rl__erl">
+  <summary>{{ T "rl_erl_titel" }}</summary>
+  <dl>
+    <dt>{{ T "rl_sp_kanton" }}</dt><dd>{{ T "rl_erl_kanton" }}</dd>
+    <dt>{{ T "rl_sp_fach_wb" }}</dt><dd>{{ T "rl_erl_fach" }} / {{ T "rl_erl_wb" }}</dd>
+    {{- if $hatSpez }}
+    <dt>{{ T (printf "rl_sp_spez_%s" $art) }}</dt><dd>{{ T (printf "rl_erl_spez_%s" $art) }}</dd>
+    {{- end }}
+    {{- if $hatBeruf }}
+    <dt>{{ T (printf "rl_sp_beruf_%s" $art) }}</dt><dd>{{ T (printf "rl_erl_beruf_%s" $art) }}</dd>
+    {{- end }}
+    <dt>{{ T "rl_sp_aufnahme" }}</dt><dd>{{ T "rl_erl_aufnahme" }}</dd>
+  </dl>
+</details>
+<table class="bund-rl__tabelle">
+<thead><tr>
+  <th scope="col">{{ T "rl_sp_name" }}</th>
+  <th scope="col">{{ T "rl_sp_kontakt" }}</th>
+  <th scope="col">{{ T "rl_sp_sprachen" }}</th>
+  <th scope="col">{{ T "rl_sp_kanton" }}</th>
+  <th scope="col">{{ T "rl_sp_fach_wb" }}</th>
+  {{- if $hatSpez }}<th scope="col">{{ T (printf "rl_sp_spez_%s" $art) }}</th>{{ end }}
+  {{- if $hatBeruf }}<th scope="col">{{ T (printf "rl_sp_beruf_%s" $art) }}</th>{{ end }}
+  <th scope="col">{{ T "rl_sp_aufnahme" }}</th>
+</tr></thead>
+<tbody>
+{{- $gesehen := slice -}}
+{{- range $zeilen -}}
+  {{- $z := . -}}
+  {{- $b := upper (substr $z.name 0 1) -}}
+  {{- $b = index $umlaut $b | default $b -}}
+  {{- $codes := slice -}}
+  {{- range split (replaceRE `[,;/\s]+` " " (lower $z.sprachen)) " " -}}
+    {{- with index $sprachwort . -}}{{- $codes = $codes | append . -}}{{- end -}}
+  {{- end -}}
+  {{- $kanton := index $z (printf "kanton_%s" $lang) | default $z.kanton_de | default "" -}}
+  {{- $fach := in $jaWerte (lower ($z.fachausweis | default "")) -}}
+  {{- $wb := in $jaWerte (lower ($z.weiterbildungen | default "")) }}
+<tr{{ if not (in $gesehen $b) }} id="{{ lower $b }}"{{ $gesehen = $gesehen | append $b }}{{ end }} data-sprachen="{{ delimit $codes " " }}">
+  <th scope="row"><span class="bund-rl__name">{{ $z.name }}</span> <span class="bund-rl__vorname">{{ $z.vorname }}</span></th>
+  <td data-label="{{ T "rl_sp_kontakt" }}"><span class="bund-rl__wert">
+    {{- with $z.adresse }}<span class="bund-rl__adresse">{{ delimit (split . "\n") "<br>" | safeHTML }}</span>{{ end }}
+    {{- range split ($z.email | default "") "\n" }}{{ with trim . " " }}<br><a href="mailto:{{ . }}">{{ . }}</a>{{ end }}{{ end }}
+    {{- range split ($z.telefon | default "") "\n" }}{{ with trim . " " }}<br>{{ . }}{{ end }}{{ end -}}
+  </span></td>
+  <td data-label="{{ T "rl_sp_sprachen" }}"><span class="bund-rl__wert">{{ range $i, $c := $codes }}{{ if $i }}, {{ end }}{{ T (printf "rl_sprache_%s" $c) }}{{ end }}</span></td>
+  <td data-label="{{ T "rl_sp_kanton" }}"><span class="bund-rl__wert">{{ with $kanton }}{{ . }}{{ else }}<span aria-hidden="true">–</span><span class="visually-hidden">{{ T "rl_keine_angabe" }}</span>{{ end }}</span></td>
+  <td data-label="{{ T "rl_sp_fach_wb" }}" class="bund-rl__ja"><span class="bund-rl__wert">{{ partial "bund-rl-ja.html" (dict "ja" $fach "text" (T "rl_bestaetigt")) }} / {{ partial "bund-rl-ja.html" (dict "ja" $wb "text" (T "rl_bestaetigt")) }}</span></td>
+  {{- if $hatSpez }}
+  <td data-label="{{ T (printf "rl_sp_spez_%s" $art) }}" class="bund-rl__ja"><span class="bund-rl__wert">{{ partial "bund-rl-ja.html" (dict "ja" (in $jaWerte (lower ($z.weiterbildung_spezifisch | default ""))) "text" (T "rl_ja")) }}</span></td>
+  {{- end }}
+  {{- if $hatBeruf }}
+  <td data-label="{{ T (printf "rl_sp_beruf_%s" $art) }}" class="bund-rl__ja"><span class="bund-rl__wert">{{ partial "bund-rl-ja.html" (dict "ja" (in $jaWerte (lower ($z.berufserfahrung | default ""))) "text" (T "rl_ja")) }}</span></td>
+  {{- end }}
+  <td data-label="{{ T "rl_sp_aufnahme" }}"><span class="bund-rl__wert">{{ $z.aufnahme }}</span></td>
+</tr>
+{{- end }}
+</tbody>
+</table>
+<p class="bund-rl__leer" hidden>{{ T "rl_keine_treffer" }}</p>
+<p class="bund-quelle">{{ T "rl_quelle" }} © {{ T "rl_amt" }} {{ $jahr }}{{ with $stand }} – {{ T "rl_stand" }} {{ . }}{{ end }} – <a href="mailto:codeinfo@bfs.admin.ch">codeinfo@bfs.admin.ch</a></p>
+</div>
+{{- with resources.Get "js/bund-revisorenliste.js" }}
+{{- $js := . | js.Build (dict "minify" true "target" "es2018") | fingerprint "sha384" }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end }}
