@@ -41,7 +41,27 @@
             "printButton",
             "codeEntry",
             "contactBlock",
-            "font"
+            "font",
+            "ins",
+            "del",
+            "a",
+            "ul",
+            "ol",
+            "li",
+            "p",
+            "i",
+            "b",
+            "em",
+            "u",
+            "sup",
+            "sub",
+            "details",
+            "summary",
+            "colgroup",
+            "col",
+            "thead",
+            "tbody",
+            "style"
         ]
     }
 }
