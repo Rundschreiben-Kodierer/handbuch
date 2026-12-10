@@ -1,0 +1,2 @@
+{{/* Eindeutige ID der Menütafel einer Seite (für das Aufklappmenü der Hauptnavigation) */ -}}
+{{ return printf "bund-panel-%s" (substr (md5 .RelPermalink) 0 10) -}}

@@ -1,0 +1,10 @@
+{{/*
+  Kacheln mit den Unterseiten der aktuellen Seite (wie die Übersichtsseiten im Design der Bundesverwaltung).
+  Ohne diesen Shortcode erscheinen die Kacheln automatisch am Ende jeder Seite mit Unterseiten;
+  mit dem Shortcode lassen sie sich an einer anderen Stelle einfügen.
+  Abschalten pro Seite im Front Matter mit: unterseiten: false
+
+  Beispiel:
+    {{< unterseiten >}}
+*/ -}}
+{{ partial "bund-subpages.html" .Page -}}

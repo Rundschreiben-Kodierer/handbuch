@@ -1,30 +1,27 @@
-<ul class="language-switcher">
-    {{ $currentPage := .Page }}
-    {{ range hugo.Sites }}
-        <li>
-			{{ $langCode := .Language.Name }}
-            {{ $translatedPage := $currentPage }}
-            {{ $translationExists := false }}
-            <!-- Loop through available translations to find the corresponding one -->
-            {{ range $currentPage.AllTranslations }}
-                {{ if eq .Lang $langCode }}
-                    {{ $translatedPage = . }}
-                    {{ $translationExists = true }}
-                    <!-- Break once a matching translation is found -->
-                    {{ break }}
-                {{ end }}
-            {{ end }}
-            <!-- Generate the link based on translation availability -->
-            {{ if $translationExists }}
-                {{ if eq $currentPage.Lang $langCode }}
-                    <a class="active" href="{{ $translatedPage.RelPermalink }}">{{ upper $langCode }}</a>
-                {{ else }}
-                    <a href="{{ $translatedPage.RelPermalink }}">{{ upper $langCode }}</a>
-                {{ end }}
-            {{ else }}
-                <a class="disabled" href="javascript:void(0);">{{ upper $langCode }}</a>
-            {{ end }}
-        </li>
-    {{- end }}
-</ul>
-
+{{/* Sprachwahl in der Top-Bar: Language Switcher des Design Systems der Bundesverwaltung (Auswahlfeld, Entscheid 2.1 A
+  vom 09.12.2026; Markup nach github.com/swiss/designsystem 1.0.47, LanguageSwitcher/Select).
+  Mit der Maus wechselt die Seite beim Auswählen; mit der Tastatur ändern die Pfeiltasten nur die Auswahl, die Seite
+  wechselt erst mit Enter (WCAG 3.2.2) – Verhalten in assets/js/bund-navigation.js.
+  Ist eine Seite in einer Sprache nicht vorhanden, ist diese Sprache nicht wählbar.
+  data-basis: Adresse ohne Sprungmarke; das Kodierungshandbuch ergänzt dort die aktuelle Stelle. */ -}}
+{{ $currentPage := .Page -}}
+<div class="language-switcher bund-lang">
+  <label for="bund-lang-select" class="visually-hidden">{{ T "lang_label" }}</label>
+  <div class="select select--bare">
+    <select id="bund-lang-select" class="input--negative input--sm">
+      {{- range hugo.Sites }}
+        {{- $langCode := .Language.Name -}}
+        {{- $translatedPage := false -}}
+        {{- range $currentPage.AllTranslations -}}
+          {{- if eq .Lang $langCode }}{{ $translatedPage = . }}{{ break }}{{ end -}}
+        {{- end }}
+      <option lang="{{ $langCode }}"
+        {{- with $translatedPage }} value="{{ .RelPermalink }}" data-basis="{{ .RelPermalink }}"{{ else }} value="" disabled{{ end }}
+        {{- if eq $currentPage.Lang $langCode }} selected{{ end }}>{{ upper $langCode }}</option>
+      {{- end }}
+    </select>
+    <div class="select__icon" aria-hidden="true">
+      <svg role="presentation" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m5.706 10.015 6.669 3.85 6.669-3.85.375.649-7.044 4.067-7.044-4.067z"/></svg>
+    </div>
+  </div>
+</div>

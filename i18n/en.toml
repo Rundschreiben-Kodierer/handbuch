@@ -26,3 +26,174 @@ other = "Collapse all"
 other = "Click here to expand/collapse all"
 [project_title]
 other = "Manual Rundschreiben Kodierer"
+
+# Kopf- und Fusszeile im Design der Bundesverwaltung
+[skip_to_content]
+other = "Skip to main content"
+[topbar_authorities]
+other = "All Swiss federal authorities"
+[topbar_authorities_link]
+other = "https://www.admin.ch/en"
+[topbar_portal]
+other = "To the Swiss Statistics portal"
+[topbar_portal_link]
+other = "https://statistik.admin.ch/en"
+[office_short]
+other = "FSO"
+[lang_label]
+other = "Choose language"
+[main_nav_label]
+other = "Main navigation"
+[menu_label]
+other = "Menu"
+[menu_close_label]
+other = "Close menu"
+[meta_contact]
+other = "Contact"
+[breadcrumb_home]
+other = "Home"
+[footer_about_title]
+other = "About us"
+[footer_about_text]
+other = "The Medical Coding and Classifications section of the Federal Statistical Office publishes and updates the medical coding instruments valid in Switzerland."
+[footer_more_title]
+other = "Further information"
+[footer_bfs_text]
+other = "Federal Statistical Office"
+[footer_bfs_link]
+other = "https://www.bfs.admin.ch/en"
+[footer_portal_text]
+other = "Swiss Statistics portal"
+[footer_mail_text]
+other = "E-mail to Codeinfo"
+# Kurzbezeichnungen der Bereiche in der Hauptnavigation (Schlüssel = Ordnername)
+[nav_kodierungshandbuch]
+other = "Coding manual"
+[nav_neuerungen]
+other = "Updates"
+[nav_faq]
+other = "FAQ"
+[nav_revisorenliste]
+other = "Reviewers"
+[nav_rundschreiben]
+other = "Archive"
+
+# Aufklappmenü der Hauptnavigation und Unterseiten-Kacheln (ersetzen die linke Seitennavigation)
+[menu_overview]
+other = "Overview"
+[menu_back]
+other = "Back"
+[menu_close]
+other = "Close"
+[menu_submenu]
+other = "Subpages of “%s”"
+[subpages_title]
+other = "In this section"
+[home_subpages_title]
+other = "Contents of this website"
+[print_button_label]
+other = "Print page"
+
+# Aufklapptafel «Alle Schweizer Bundesbehörden» (Liste in data/bundesbehoerden.yaml)
+[authorities_where]
+other = "Where am I?"
+[authorities_other]
+other = "Visit another federal authority"
+[authorities_government]
+other = "Government"
+[authorities_departments]
+other = "Departments"
+[authorities_all]
+other = "All federal authorities on admin.ch"
+[external_link]
+other = "opens in a new window"
+[notfound_title]
+other = "Page not found"
+[notfound_text]
+other = "This page does not exist. Go back to the"
+[notfound_home]
+other = "home page"
+[back_to_top]
+other = "Back to top"
+
+# Revisorenliste (Shortcode revisorenliste)
+[rl_titel]
+other = "List of Swiss auditors in medical coding"
+[rl_suchen]
+other = "Search the list"
+[rl_suchen_hinweis]
+other = "Name, place or e-mail"
+[rl_sprachfilter]
+other = "Audit language"
+[rl_alle]
+other = "All"
+[rl_anzahl]
+other = "entries"
+[rl_anzahl_von]
+other = "entries"
+[rl_von]
+other = "of"
+[rl_keine_treffer]
+other = "No entries found."
+[rl_stand]
+other = "Data as of:"
+[rl_quelle]
+other = "Source: Federal Statistical Office, Coding Secretariat"
+[rl_amt]
+other = "FSO"
+[rl_sp_name]
+other = "Name"
+[rl_sp_kontakt]
+other = "Address and contact"
+[rl_sp_sprachen]
+other = "Audit language(s)"
+[rl_sp_kanton]
+other = "Preferred canton(s)"
+[rl_sp_fach_wb]
+other = "Certificate / training"
+[rl_sp_spez_tarpsy]
+other = "Training psychiatry"
+[rl_sp_beruf_tarpsy]
+other = "Experience psychiatry"
+[rl_sp_spez_streha]
+other = "Training rehabilitation"
+[rl_sp_beruf_streha]
+other = "Experience rehabilitation"
+[rl_sp_aufnahme]
+other = "Listed since"
+[rl_tel]
+other = "Tel."
+[rl_erl_titel]
+other = "Explanation of the columns"
+[rl_erl_fach]
+other = "Federal certificate in medical coding or certificate of equivalence"
+[rl_erl_wb]
+other = "Regular participation in further training"
+[rl_erl_kanton]
+other = "Preferred canton(s) of work (optional)"
+[rl_erl_aufnahme]
+other = "Date of inclusion in the list"
+[rl_erl_spez_tarpsy]
+other = "Psychiatry-specific training in coding"
+[rl_erl_beruf_tarpsy]
+other = "At least 1 year of professional experience in psychiatry"
+[rl_erl_spez_streha]
+other = "Rehabilitation-specific training in coding"
+[rl_erl_beruf_streha]
+other = "At least 1 year (full-time) of professional experience in rehabilitation"
+[rl_bestaetigt]
+other = "Confirmed"
+[rl_ja]
+other = "Yes"
+[rl_keine_angabe]
+other = "not specified"
+[rl_sprache_de]
+other = "German"
+[rl_sprache_fr]
+other = "French"
+[rl_sprache_it]
+other = "Italian"
+
+# Legende der Markierungen (Shortcode legende)
+[legende]
+other = 'Legend: <ins class="neu">new in green</ins>, <del>deleted in red</del>'

@@ -1,0 +1,19 @@
+{{- /* Suchfeld im Kopf (auch unter dem Kopf auf dem Handy). Die Eingabetaste öffnet die Trefferseite der Sprache
+       mit dem Suchbegriff (…/suche/?q=…, FR …/recherche/, IT …/ricerca/; Entscheid 6.4 A vom 10.12.2026); dort
+       wird mit dem Suchindex der Sprache gesucht (assets/json/offline-search-index.json, assets/js/offline-search.js). */ -}}
+{{ if .Site.Params.offlineSearch -}}
+{{ $suchseite := site.GetPage "/suche" -}}
+<div class="td-search td-search--offline">
+  <div class="td-search__icon"></div>
+  <input
+    type="search"
+    name="q"
+    class="td-search__input form-control"
+    placeholder='{{ T "ui_search" }}'
+    aria-label='{{ T "ui_search" }}'
+    autocomplete="off"
+    enterkeyhint="search"
+    {{ with $suchseite }}data-suchseite="{{ .RelPermalink }}"{{ end }}
+  >
+</div>
+{{- end -}}

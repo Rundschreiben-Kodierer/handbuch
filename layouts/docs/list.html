@@ -1,7 +1,45 @@
 {{ define "main" }}
-<div class="td-content">
-	<h1>{{ .Title }}</h1>
-	{{ with .Params.description }}<div class="lead">{{ . | markdownify }}</div>{{ end }}
+{{/* Inhaltsspalte im Raster des Design Systems (Entscheid 2.4 B, 09.12.2026): Textseiten 8 von 12 Spalten,
+     Seiten mit breiten Tabellen (Register der Aktualisierungen, Revisorenliste) 10 von 12. Startseite und
+     Übersichtsseiten mit Karten: Aufbau der Hub-Seite (Etappe 4, Entscheide 4.1–4.5 A vom 09.12.2026).
+     Ohne Spalte: die KHB-Seite (eigenes Layout). */}}
+{{ $karten := or (.HasShortcode "unterseiten") (and (ne .Params.unterseiten false) (where (where .Pages "Kind" "in" (slice "page" "section")) "Params.bund_ausblenden" "!=" true)) -}}
+{{ $spalte := "sm" -}}
+{{ if or (.HasShortcode "kodierungshandbuch") $karten }}{{ $spalte = "" }}
+{{- else if or (.HasShortcode "revisorenliste") (strings.Contains .RawContent "khb-akt__tab") }}{{ $spalte = "md" }}{{ end -}}
+{{ if and $karten (not (.HasShortcode "kodierungshandbuch")) -}}
+{{/* Hub-Seite des Design Systems: Hero («main» auf der Startseite, sonst «hub»; Titel links in 8 von 12 Spalten),
+     Text der Seite in derselben Spalte, darunter die Karten «Hub Page Item» auf grauer Fläche über die ganze Breite.
+     Auf der Startseite ist der Text die Einleitung im Hero. */ -}}
+{{ $hatText := gt (len (.Content | plainify | strings.TrimSpace)) 0 -}}
+{{/* Übersichtsseite mit breiter Tabelle (Beispiel-Auszug «Aktualisierungen zur CHOP»): Text wie die Seiten mit
+     breiten Tabellen aus 2.4 ab 1280 px in 10 von 12 Spalten, darunter über die ganze Breite */ -}}
+<div class="td-content bund-hub{{ if .IsHome }} bund-hub--start{{ end }}{{ if strings.Contains .RawContent "bund-beispiel" }} bund-hub--breit{{ end }}">
+	{{ if .HasShortcode "printButton" }}
+	<div class="bund-sharebar d-print-none">{{ partial "bund-print-button.html" . }}</div>
+	{{ end }}
+	<div class="bund-hero bund-hero--{{ if .IsHome }}main{{ else }}hub{{ end }}{{ if and $hatText (not .IsHome) }} bund-hero--mit-text{{ end }}">
+		<div class="bund-hero__inhalt">
+			<h1 class="bund-hero__titel">{{ .Title }}</h1>
+			{{ if and .IsHome $hatText }}<div class="bund-hero__text">{{ .Content }}</div>{{ end }}
+		</div>
+	</div>
+	{{ if and $hatText (not .IsHome) }}<div class="bund-hub__text">{{ .Content }}</div>{{ end }}
+	{{ if and (ne .Params.unterseiten false) (not (.HasShortcode "unterseiten")) }}
+	{{ partial "bund-subpages.html" . }}
+	{{ end }}
+</div>
+{{- else -}}
+<div class="td-content{{ with $spalte }} bund-spalte bund-spalte--{{ . }}{{ end }}">
+	{{/* Share-Bar wie im Design System: Druckknopf oben rechts über dem Titel */}}
+	{{ if .HasShortcode "printButton" }}
+	<div class="bund-sharebar d-print-none">{{ partial "bund-print-button.html" . }}</div>
+	{{ end }}
+	{{/* KHB-Seite: das eingebettete Handbuch bringt sein eigenes H1 mit; die Seite setzt keinen zweiten (Entscheid 09.12.2026, WCAG 1.3.1) */}}
+	{{ if not (.HasShortcode "kodierungshandbuch") }}<h1>{{ .Title }}</h1>{{ end }}
+	{{/* «description» ist die Kurzbeschreibung für Suchmaschinen (Entscheid 01.12.2026) und erscheint nicht auf der Seite;
+	     ein sichtbarer Einleitungssatz unter dem Titel käme aus «lead». */}}
+	{{ with .Params.lead }}<div class="lead">{{ . | markdownify }}</div>{{ end }}
 	<header class="article-meta">
 		{{ partial "taxonomy_terms_article_wrapper.html" . }}
 		{{ if (and (not .Params.hide_readingtime) (.Site.Params.ui.readingtime.enable)) }}
@@ -9,6 +47,10 @@
 		{{ end }}
 	</header>
 	{{ .Content }}
+	{{/* Unterseiten als Kacheln, ausser die Seite setzt sie selbst ({{< unterseiten >}}) oder schaltet sie ab */}}
+	{{ if and (ne .Params.unterseiten false) (not (.HasShortcode "unterseiten")) }}
+	{{ partial "bund-subpages.html" . }}
+	{{ end }}
 	{{ if (and (not .Params.hide_feedback) (.Site.Params.ui.feedback.enable) (.Site.GoogleAnalytics)) }}
 	{{ partial "feedback.html" .Site.Params.ui.feedback }}
 	<br />
@@ -19,4 +61,5 @@
 	{{ end }}
 	{{ partial "page-meta-lastmod.html" . }}
 </div>
+{{- end }}
 {{ end }}

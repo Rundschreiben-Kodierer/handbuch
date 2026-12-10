@@ -1,0 +1,8 @@
+{{- /* Adresse des Suchindex der Sprache (assets/json/offline-search-index.json, je Sprache eine Datei; in der
+  Produktion mit Prüfsumme im Namen). Gebraucht vom Suchfeld im Kopf und von der Trefferseite. */ -}}
+{{- $index := resources.Get "json/offline-search-index.json" | resources.ExecuteAsTemplate (printf "offline-search-index.%s.json" .Language.Lang) . -}}
+{{- if hugo.IsProduction -}}
+  {{- /* Use `md5` as finger print hash function to shorten file name to avoid `file name too long` error. */ -}}
+  {{- $index = $index | fingerprint "md5" -}}
+{{- end -}}
+{{- return $index.RelPermalink -}}

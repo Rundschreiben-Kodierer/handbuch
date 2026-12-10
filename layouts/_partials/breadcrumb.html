@@ -1,0 +1,20 @@
+{{/* Brotkrumen im Design der Bundesverwaltung: «Startseite › Bereich › … › aktuelle Seite».
+  Ersetzt das Docsy-Partial; auf der Startseite selbst wird nichts angezeigt. */ -}}
+{{ if not .IsHome -}}
+<nav aria-label="breadcrumb" class="bund-breadcrumb">
+  <ol>
+    <li><a href="{{ .Site.Home.RelPermalink }}">{{ T "breadcrumb_home" }}</a></li>
+    {{- template "bund-breadcrumbnav" (dict "p1" . "p2" .) }}
+  </ol>
+</nav>
+{{- end }}
+
+{{- define "bund-breadcrumbnav" -}}
+  {{ if and .p1.Parent (not .p1.Parent.IsHome) -}}
+    {{ template "bund-breadcrumbnav" (dict "p1" .p1.Parent "p2" .p2) -}}
+  {{ end -}}
+  {{ $isActive := eq .p1 .p2 -}}
+  <li{{ if $isActive }} class="active" aria-current="page"{{ end }}>
+    {{- if $isActive }}<span>{{ .p1.LinkTitle }}</span>{{ else }}<a href="{{ .p1.RelPermalink }}">{{ .p1.LinkTitle }}</a>{{ end -}}
+  </li>
+{{- end -}}

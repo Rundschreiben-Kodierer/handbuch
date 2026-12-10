@@ -1,45 +1,85 @@
-<footer>
-  {{/* The empty first column has the width of the sidebar, so that the footer content is aligned with the main column */}}
-  <div class="footer-contact">
-    <div class="footer-row row flex-xl-nowrap">
-      <div class="footer-spacer col-md-3 col-xl-2 d-none d-md-block"></div>
-      <div class="footer-content col ps-md-5">
-        <h2>{{ T "footer_contact_title" }}</h2>
-        <address>
-          {{ range $index, $line := split (T "footer_address") "\n" -}}
-            {{ if eq $index 0 }}<strong>{{ $line }}</strong>{{ else }}{{ $line }}{{ end }}<br>
-          {{ end -}}
-        </address>
-        {{ with site.Params.contactEmail -}}
-          <a class="footer-email" href="mailto:{{ . }}">
-            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-            {{ . }}
-          </a>
-        {{- end }}
-      </div>
-    </div>
-  </div>
-  <div class="footer-bar">
-    <div class="footer-row row flex-xl-nowrap">
-      <div class="footer-spacer col-md-3 col-xl-2 d-none d-md-block"></div>
-      <div class="footer-content col ps-md-5">
-        <ul class="footer-links">
-          <li><a href="{{ T "legal_link" }}" target="_blank" rel="noopener">{{ T "legal_text" }}</a></li>
-          <li><a href="{{ T "impressum_link" }}" target="_blank" rel="noopener">{{ T "impressum_text" }}</a></li>
-        </ul>
-        <div class="footer-info">
-          <span>&copy; {{ now.Year }} {{ T "copyright" }}</span>
-          <span class="footer-version">
-            v{{ .Site.Params.version }}
-            ({{ if (and (isset .Site.Params "githash") (not (eq .Site.Params.gitHash ""))) }}{{ .Site.Params.gitHash }}, {{ end -}}
-            {{ if (and (isset .Site.Params "builddatetime") (not (eq .Site.Params.buildDatetime ""))) -}}
-              {{ .Site.Params.buildDatetime }}
-            {{- else -}}
-              {{ $t := time.Now }}{{ $t | time.Format ":date_medium" }} {{ $t | time.Format ":time_medium" }}
-            {{- end }})
-          </span>
+{{/* Contact Section des Design Systems (ContactSection.vue / Contact.vue, github.com/swiss/designsystem 1.0.47;
+  Entscheide 5.1 und 5.2 A vom 10.12.2026): auf allen Seiten vor der Fusszeile, hellgrau, Inhalt in 10 von 12 Spalten;
+  links die Adresse, rechts Fragen und Rückmeldungen (E-Mail) und der Hinweis auf die Seite des BFS. Links mit Icon
+  rot wie im Design System. «Kontakt» im Kopf und im Handymenü springt hierher. */ -}}
+<section class="bund-kontakt d-print-none" id="bund-kontakt" aria-labelledby="bund-kontakt-titel">
+  <div class="bund-container">
+    <div class="bund-kontakt__inhalt">
+      <h2 class="bund-kontakt__titel" id="bund-kontakt-titel">{{ T "footer_contact_title" }}</h2>
+      <div class="bund-kontakt__spalten">
+        <div class="bund-kontakt__spalte">
+          <address>
+            {{ range $i, $zeile := split (T "footer_address") "\n" -}}
+              {{ if eq $i 0 }}<strong>{{ $zeile }}</strong>{{ else }}{{ $zeile }}{{ end }}<br>
+            {{ end -}}
+          </address>
+        </div>
+        <div class="bund-kontakt__spalte">
+          {{ with site.Params.contactEmail -}}
+          <p>{{ T "contact_block_feedback_text" }}</p>
+          <ul class="bund-kontakt__liste">
+            <li><a class="bund-kontakt__link bund-kontakt__link--mail" href="mailto:{{ . }}">{{ . }}</a></li>
+          </ul>
+          {{- end }}
+          <p>{{ T "contact_block_info_text" }}</p>
+          <ul class="bund-kontakt__liste">
+            <li><a class="bund-kontakt__link bund-kontakt__link--extern" href="{{ T "contact_block_info_link" }}" target="_blank" rel="noopener">{{ T "contact_block_info_link_text" }}</a></li>
+          </ul>
         </div>
       </div>
     </div>
   </div>
+</section>
+
+{{/* Fusszeile wie «Footer Information» und «Footer Navigation» des Design Systems (Entscheide 5.3 und 5.4 A vom
+  10.12.2026): «Über uns» und «Weitere Informationen» (doppelt breit, Links in zwei Spalten), darunter die rechtlichen
+  Links. Der Kontakt steht in der Contact Section darüber. */ -}}
+<footer class="bund-footer">
+  <div class="bund-footer__main">
+    <div class="bund-container bund-footer__grid">
+      <section class="bund-footer__entry">
+        <h2 class="bund-footer__title">{{ T "footer_about_title" }}</h2>
+        <p>{{ T "footer_about_text" }}</p>
+        <p>&copy; {{ now.Year }} {{ T "copyright" }}</p>
+      </section>
+      <section class="bund-footer__entry bund-footer__entry--links">
+        <h2 class="bund-footer__title">{{ T "footer_more_title" }}</h2>
+        <div class="bund-footer__links">
+          <ul class="bund-footer__list">
+            <li><a class="bund-footer__arrow" href="{{ T "contact_block_info_link" }}" target="_blank" rel="noopener">{{ T "contact_block_info_link_text" }}</a></li>
+            <li><a class="bund-footer__arrow" href="{{ T "footer_bfs_link" }}" target="_blank" rel="noopener">{{ T "footer_bfs_text" }}</a></li>
+          </ul>
+          <ul class="bund-footer__list">
+            <li><a class="bund-footer__arrow" href="{{ T "topbar_portal_link" }}" target="_blank" rel="noopener">{{ T "footer_portal_text" }}</a></li>
+            {{ with site.Params.contactEmail -}}
+              <li><a class="bund-footer__arrow" href="mailto:{{ . }}">{{ T "footer_mail_text" }}</a></li>
+            {{- end }}
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="bund-footer__bottom">
+    <div class="bund-container bund-footer__bottom-inner">
+      <ul class="bund-footer__legal">
+        <li><a href="{{ T "legal_link" }}" target="_blank" rel="noopener">{{ T "legal_text" }}</a></li>
+        <li><a href="{{ T "impressum_link" }}" target="_blank" rel="noopener">{{ T "impressum_text" }}</a></li>
+        <li><a href="{{ T "nutzung_link" }}" target="_blank" rel="noopener">{{ T "nutzung_text" }}</a></li>
+      </ul>
+      {{- /* Versionskennung nicht sichtbar (V12), im Quelltext als data-version für das Website-Team */ -}}
+      {{- $stand := "" -}}
+      {{- if (and (isset .Site.Params "builddatetime") (not (eq .Site.Params.buildDatetime ""))) -}}
+        {{- $stand = .Site.Params.buildDatetime -}}
+      {{- else -}}
+        {{- $t := time.Now }}{{ $stand = printf "%s %s" ($t | time.Format ":date_medium") ($t | time.Format ":time_medium") -}}
+      {{- end }}
+      <span class="bund-footer__version" hidden data-version="v{{ .Site.Params.version }} ({{ if (and (isset .Site.Params "githash") (not (eq .Site.Params.gitHash ""))) }}{{ .Site.Params.gitHash }}, {{ end }}{{ $stand }})"></span>
+    </div>
+  </div>
 </footer>
+{{- if not (.HasShortcode "kodierungshandbuch") }}
+{{- /* Knopf «Nach oben» (Design System: «Back to top»), erscheint nach dem ersten Bildschirm; die Webversion KHB hat einen eigenen */}}
+<button type="button" class="bund-nach-oben d-print-none" aria-label="{{ T "back_to_top" }}" title="{{ T "back_to_top" }}" hidden>
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="m19.419 8.091-7.044-4.066-7.044 4.066.375.65 6.294-3.633v15.187h.75v-15.187l6.294 3.633z"/></svg>
+</button>
+{{- end }}
