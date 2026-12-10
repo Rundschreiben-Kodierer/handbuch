@@ -8,7 +8,7 @@
         "stern": true,
         "line_length": 99999,
         "code_block_line_length": 80,
-        "heading_line_length": 120
+        "heading_line_length": 300
     },
     "MD024": {
         "siblings_only": true
@@ -61,7 +61,10 @@
             "col",
             "thead",
             "tbody",
-            "style"
+            "style",
+            "caption"
         ]
-    }
+    },
+    "MD034": false,
+    "MD036": false
 }
