@@ -11,7 +11,7 @@
     }
 
     /* Remove unnecessary elements */
-    nav, footer, .sidebar, #print-button, .collapsible-group-command, .collapsible-block__icon {
+    nav, footer, .sidebar, #print-button, .collapsible-group-command, .collapsible-block__icon, .bund-akk__pfeil {
         display: none !important;
     }
 
@@ -37,7 +37,8 @@
     }
 
     /* Keep the header of an article with the beginning of its body */
-    .article-header {
+    .article-header,
+    .bund-akk__kopf {
         break-after: avoid;
     }
 

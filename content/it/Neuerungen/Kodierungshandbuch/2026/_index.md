@@ -1,14 +1,14 @@
 ---
-title: "2026"
+title: "2026 (valido dal 01.01.2026 al 31.12.2026)"
 slug: 2026
 description: ""
-weight: 1
+weight: -2026
 type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
   
 <p style="text-align: left;">
-Clicca sulla scheda a sinistra con la data desiderata. 
+Clicca qui sotto sulla scheda con la data desiderata.
 

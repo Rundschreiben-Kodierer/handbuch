@@ -15,7 +15,7 @@
     gap: $ob-spacing-sm;
     margin: 0 0 $ob-spacing-default;
     font-size: 1.15rem;
-    font-weight: 500;
+    font-weight: 700;
   }
 
   .contact-block__columns {
@@ -65,9 +65,13 @@
   }
 
   .contact-block__label {
-    color: $ob-primary-500;
+    color: $link-color;
     font-weight: 700;
     text-decoration: underline;
+  }
+
+  .contact-block__card:hover .contact-block__label {
+    color: $link-hover-color;
   }
 
   .contact-block__subtitle {

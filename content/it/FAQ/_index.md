@@ -1,18 +1,18 @@
 ---
 title: "FAQ/Chiarimenti"
 slug: FAQKlarstellungen
-description: ""
+description: "FAQ/chiarimenti dell’UST sulla codifica medica: risposte a domande generali e specifiche sull’applicazione dell’ICD-10-GM, della CHOP e del manuale di codifica."
 weight: 10
 type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
 
 
 **Introduzione del capitolo «FAQ/Chiarimenti»**<br>
-Con la pubblicazione degli aggiornamenti alle pubblicazioni il **1° gennaio 2026**, verrà pubblicato il nuovo capitolo «FAQ/Chiarimenti».<br>
-Questo sostituisce il precedente capitolo 5 «Allegato».<br>
+Con la pubblicazione degli aggiornamenti alle pubblicazioni il **1° gennaio 2026** è stato pubblicato il nuovo capitolo «FAQ/Chiarimenti».<br>
+Esso sostituisce il precedente capitolo 5 «Allegato» della circolare.<br>
 I contenuti del precedente «Allegato» sono stati trasferiti nel nuovo capitolo «FAQ/Chiarimenti».
   
 Il capitolo «FAQ/Chiarimenti» offre un supporto pratico per domande generali e specifiche relative alla codifica.  
@@ -28,43 +28,43 @@ ________________________________________
 **Struttura, contenuto e validità delle FAQ/Chiarimenti**<br>
 Ogni FAQ/Chiarimento contiene:
 
-<body>
-    <ul>
-        <li>almeno una <b>parola chiave</b> cui si riferisce,</li>
-        <li><b>la data di creazione</b>,</li>
-        <li><b>l'area tematica</b> (ICD-10-GM o CHOP) con i codici pertinenti,</li>
-        <li>se applicabile, un <b>riferimento alla rispettiva regola di codifica</b>,</li>
-        <li>un campo <b>«Aggiornato»</b> in cui è indicata la data dell'ultima modifica del contenuto.</li>
-    </ul>
-</body>{{<markdown>}}
+<ul>
+<li>il <b>numero della FAQ</b> (FAQ-ICD o FAQ-CHOP) e un titolo,</li>
+<li>almeno una <b>parola chiave</b> cui si riferisce,</li>
+<li><b>la data di creazione</b>,</li>
+<li><b>l'area tematica</b> (ICD-10-GM o CHOP) con i codici pertinenti della versione di classificazione in vigore,</li>
+<li>se applicabile, un <b>riferimento alla rispettiva regola di codifica</b>,</li>
+<li>un campo <b>«Aggiornato»</b> in cui è indicata la data dell'ultima modifica del contenuto.</li>
+</ul>
+{{<markdown>}}
 Con l'introduzione della versione online del capitolo «FAQ/Chiarimenti», <b>la data di creazione di tutte le FAQ/Chiarimenti</b> è stata <b>modificata al 01.01.2026</b>.  
 Per i FAQ/Chiarimenti che sono stati ripresi e migrati <b>dall'allegato dell'ultima circolare 2025/2, oltre alla nuova data di creazione</b> è presente <b>anche un riferimento al numero corrispondente della precisazione del capitolo 5 decaduto</b>.
 <br>  
 L'aggiornamento/adeguamento avviene con cadenza semestrale, contemporaneamente agli aggiornamenti delle pubblicazioni.
   
-La presentazione è data-gerarchica con la **versione attuale** posta in cima.  
-Le versioni precedenti e non più valide sono elencate a seguire con il periodo di validità («da – a») e sono riportate in <font color="red">rosso barrato</font>.
+La presentazione è strutturata in modo che la **versione attuale** figuri in cima.  
+Le versioni precedenti e non più valide sono elencate a seguire con il periodo di validità («da – a») e sono riportate in <del>rosso barrato</del>.
 
 Tutte le FAQ/Chiarimenti pubblicati sul sito web dell'UST rimangono **validi** fino a quando:
-<body>
-    <ul>
-        <li>non siano state integrate nelle rispettive normative di manuale di codifica o CHOP, oppure</li>
-        <li>sostituite da una nuova FAQ/Chiarimento, oppure</li>
-        <li>non vengano cancellate dall'UST.</li>
-    </ul>
-</body>
+<ul>
+<li>non siano state integrate nelle rispettive normative di manuale di codifica o CHOP, oppure</li>
+<li>sostituite da una nuova FAQ/Chiarimento, oppure</li>
+<li>non vengano cancellate dall'UST.</li>
+</ul>
 In questo modo, lo storico di ogni FAQ/chiarimento è sempre trasparente e tracciabile.
   
 ________________________________________
 
 **Sistema di numerazione**<br>
-Le FAQ/chiarimanti sono numerate in ordine cronologico crescente su. Sia per le FAQ-ICD che per le FAQ-CHOP viene utilizzata la seguente numerazione:
-<body>
-    <ul>
-        <li><b>0001 – 9999</b></li>
-    </ul>
-</body>
+Le FAQ/Chiarimenti sono numerate in ordine cronologico crescente. Sia per le FAQ-ICD che per le FAQ-CHOP viene utilizzata la seguente numerazione:
+<ul>
+<li><b>0001 – 9999</b></li>
+</ul>
+
 La numerazione precedente del capitolo 5 «Allegato» non viene mantenuta. Le precisazioni già esistenti nell'allegato della circolare sono integrate con un nuovo numero (cfr. spiegazione sulla struttura delle FAQ/Chiarimenti sopra).
+
+**Verifica al cambio di versione 2027**<br>
+Con l’entrata in vigore dell’ICD-10-GM 2026, della CHOP 2027 e del Manuale di codifica medica 2027 il 01.01.2027, tutte le FAQ/Chiarimenti sono state verificate. Le FAQ/Chiarimenti adeguate riportano la data 01.01.2027 nel campo «Aggiornato».
   
 ________________________________________
   
@@ -73,7 +73,9 @@ Come negli altri capitoli degli aggiornamenti relativi alle pubblicazioni, anche
   
 
   
-Legenda: <font color="green">Novità in verde</font>, <font color="red">~~Cancellazioni in rosso~~</font>
+{{< legende >}}
+
+La marcatura in verde vale per il ciclo di pubblicazione in corso e viene rimossa con il ciclo successivo.
 
 
 {{</markdown>}}

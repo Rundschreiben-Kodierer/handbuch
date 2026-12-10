@@ -176,8 +176,7 @@ body {
             cursor: default;
 
             &.active,
-            &:hover,
-            &:focus {
+            &:hover {
               background-color: $ob-gray-200;
             }
           }
@@ -412,7 +411,6 @@ body {
             border-bottom: 1px solid $ob-gray-200 !important;
 
             &:hover,
-            &:focus,
             &:active {
               background-color: $ob-gray-100;
               border-left: 5px solid $ob-venetian-red;
@@ -433,7 +431,6 @@ body {
                 border-left: 5px solid transparent;
 
                 &:hover,
-                &:focus,
                 &:active {
                   background-color: $ob-gray-100;
                   border-left: 5px solid $ob-venetian-red;
@@ -837,3 +834,7 @@ img.img_full {
     font-weight: 600 !important;
   }
 }
+
+// Design der Bundesverwaltung (Kopf, Navigation, Typografie, Fusszeile); zuletzt geladen, damit es die Regeln oben übersteuert
+// stylelint-disable-next-line no-invalid-position-at-import-rule -- muss zuletzt geladen werden, damit es die Docsy- und Projektstile übersteuert
+@import "components/bund";

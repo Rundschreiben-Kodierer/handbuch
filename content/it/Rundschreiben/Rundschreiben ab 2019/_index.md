@@ -1,7 +1,7 @@
 ---
 title: "Circolari a partire dal 2019"
 slug: introduction
-description: ""
+description: "Circolari per le codificatrici ed i codificatori dal 2012 al 2019, con data di applicazione e link al PDF sul sito web dell’UST."
 keywords: []
 weight: 113
 type: docs

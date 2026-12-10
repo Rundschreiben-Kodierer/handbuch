@@ -1,13 +1,13 @@
 ---
 title: "Elenco dei revisori svizzeri in codifica medica"
 slug: Revisorenliste
-description: ""
+description: "Elenco dei revisori in codifica medica riconosciuti dall’UST per SwissDRG, TARPSY e ST Reha, con informazioni sull’iscrizione."
 weight: 100
 type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
 <p style="text-align: left;">  
 <br>
   
@@ -17,44 +17,34 @@ L'Ufficio federale di statistica (UST) è responsabile, in base al punto 3 del r
   
 L'elenco dei revisori svizzeri nella codifica medica contiene una panoramica aggiornata degli esperti riconosciuti dall'Ufficio federale di statistica (UST) che soddisfano i requisiti necessari e che operano come revisori nel settore della codifica medica. 
   
-L'elenco è suddiviso in tre strutture tariffarie SwissDRG, TARPSY e ST Reha e comprende in particolare le seguenti informazioni:
+L'elenco è suddiviso in tre strutture tariffarie SwissDRG, TARPSY e ST Reha e comprende le seguenti informazioni:
   
-<body>
-    <ul>
-        <li><strong>Cognome e nome</strong> della revisora e del revisore</li>
-        <li><strong>Istituzione o organizzazione </strong> presso la quale viene svolta l'attività</li>
-        <li><strong>Dati di contatto </strong> (ad es. indirizzo e-mail o numero di telefono, se autorizzati)</li>
-        <li><strong>Competenza regionale o specialistica</strong>, se del caso</li>
-        <li><strong>Stato di riconoscimento</strong> (ad es. certificazione o accreditamento valido)</li>
-    </ul>
-</body>
+<ul>
+<li><strong>Cognome e nome</strong> della revisora e del revisore</li>
+<li><strong>Indirizzo</strong></li>
+<li><strong>Dati di contatto</strong> (indirizzo e-mail e numero di telefono, se autorizzati)</li>
+<li><strong>Lingua/e di revisione</strong> e <strong>cantone/i di lavoro desiderato/i</strong> (facoltativo)</li>
+<li><strong>Stato di riconoscimento</strong> (ad es. certificazione o accreditamento valido)</li>
+<li>TARPSY inoltre: <strong>formazione continua specifica in psichiatria</strong> nel campo della codifica e <strong>almeno un anno di esperienza professionale</strong> in psichiatria</li>
+<li><strong>Data di ammissione</strong> nell’elenco</li>
+</ul>
 
-La pubblicazione di queste informazioni serve a garantire la trasparenza e la tracciabilità dei processi di controllo e revisione nel campo della codifica medica. Consente agli ospedali, ai fornitori di prestazioni e ad altri attori del settore sanitario di rivolgersi, se necessario, ai revisore e revisori competenti.
+La pubblicazione di queste informazioni serve a garantire la trasparenza e la tracciabilità dei processi di controllo e revisione nel campo della codifica medica. Consente agli ospedali, ai fornitori di prestazioni e ad altri attori del settore sanitario di rivolgersi, se necessario, alle revisore e ai revisori competenti.
   
-**A partire dal 1° gennaio 2026, i contenuti dell'elenco saranno aggiornati continuamente. I cicli di pubblicazione semestrali finora in vigore – alla fine di giugno e di dicembre – saranno aboliti a partire da tale data.**
+**L’elenco è aggiornato continuamente (dal 01.01.2026). La data dell’ultima modifica è indicata sotto ogni elenco.**
   
-**Iscrizione**: tutte le persone che intendono effettuare revisioni di casi di codifica secondo SwissDRG, TARPSY o ST Reha sono tenute a presentare all'UST una domanda di iscrizione nell'elenco dei revisore e revisori.
+**Iscrizione**: tutte le persone che intendono effettuare revisioni di casi di codifica secondo SwissDRG, TARPSY o ST Reha sono tenute a presentare all'UST una domanda di iscrizione nell'elenco delle revisore e dei revisori.
 <br>
-Ulteriori informazioni sulla revisione dei casi di codifica e i documenti elencati di seguito sono disponibili ai seguenti link: 
-<body>
-    <ul>
-        <li><a href="https://www.bfs.admin.ch/bfs/it/home/statistiche/salute/nomenclature/medkk/revisioni-casi-codifica.html#revisori-svizzeri-in-codifica-medica-elenco-formulario-di-richiesta"
-        target="_blank"
-        rel="noopener noreferrer">
-        Revisori svizzeri in codifica medica – Elenco, Formulario di richiesta</a>
-        </li>
-        <li><a href="https://www.bfs.admin.ch/bfs/it/home/statistiche/salute/nomenclature/medkk/revisioni-casi-codifica.html#regolamenti-revisione-della-codifica-nellambito-swissdrg-tarpsy-e-st-reha-"
-        target="_blank"
-        rel="noopener noreferrer">
-        Regolamenti - Revisione della codifica nell’ambito SwissDRG, TARPSY e ST Reha</a>
-        </li>
-    </ul>
-</body>
+Ulteriori informazioni sulla revisione dei casi di codifica e i documenti elencati di seguito sono disponibili al seguente link:
+<ul>
+<li>Revisori svizzeri in codifica medica – Elenco, Formulario di richiesta</li>
+<li>Regolamenti – Revisione della codifica nell’ambito SwissDRG, TARPSY e ST Reha</li>
+</ul>
 <br>
 <br>
-<a href="https://www.bfs.admin.ch/bfs/it/home/statistiken/gesundheit/nomenklaturen/medkk/revisionen-kodierfaelle.html"
+<a href="https://statistik.admin.ch/it/capire-statistiche-dati/nomenclature/medkk/revisione-casi-codifica"
         target="_blank"
         rel="noopener noreferrer">
-        Revisioni dei casi di codifica | Ufficio federale di statistica - UST</a>
+        Revisione dei casi di codifica | Portale statistica svizzera</a>
 
 {{</markdown>}}

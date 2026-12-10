@@ -1,0 +1,4601 @@
+// Design der Bundesverwaltung, wie www.bfs.admin.ch
+// Grundlage: Design System der Schweizerischen Eidgenossenschaft (github.com/swiss/designsystem, MIT-Lizenz).
+// Übernommen werden Top-Bar, Kopf mit Logo und Amtsname, Hauptnavigation mit Aufklappmenü, Brotkrumen,
+// Kacheln für Unterseiten, Typografie und Fusszeile. Eine linke Seitennavigation gibt es nicht mehr,
+// ausser auf der Webversion des KHB (Inhaltsverzeichnis des Handbuchs). Suche und Drucken bleiben (Docsy).
+
+// ---------------------------------------------------------------------------
+// Schrift: Noto Sans, selbst gehostet (nur Regular/Bold und Kursiv, wie im Design System)
+// ---------------------------------------------------------------------------
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url("../fonts/noto-sans/NotoSans-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url("../fonts/noto-sans/NotoSans-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url("../fonts/noto-sans/NotoSans-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url("../fonts/noto-sans/NotoSans-BoldItalic.woff2") format("woff2");
+}
+
+// Breakpoints des Design Systems (zusätzlich zu den Bootstrap-Breakpoints von Docsy)
+$bund-xs: 480px;
+$bund-sm: 640px;
+$bund-md: 768px;
+$bund-lg: 1024px;
+$bund-xl: 1280px;
+$bund-2xl: 1544px;
+$bund-3xl: 1920px;
+
+// Icons als Masken: Originaldateien des Design Systems (github.com/swiss/designsystem 1.0.47, app/assets/icons;
+// Entscheid 2.2 A vom 09.12.2026): ArrowRight, ArrowLeft, ChevronRight, External, Cancel, ChevronDown, Search,
+// InfoCircle, Envelope. Die Icons im Inhalt des Kodierungshandbuchs bleiben unverändert.
+$bund-icon-arrow: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m16.444 19.204 4.066-7.044-4.066-7.044-.65.375 3.633 6.294h-15.187v.75h15.187l-3.633 6.294z"/%3E%3C/svg%3E');
+$bund-icon-arrow-left: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m8.306 5.116-4.066 7.044 4.066 7.044.65-.375-3.633-6.294h15.187v-.75h-15.187l3.633-6.294z"/%3E%3C/svg%3E');
+$bund-icon-chevron: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m10.017 19.042 3.85-6.669-3.85-6.669.649-.375 4.067 7.044-4.067 7.044z"/%3E%3C/svg%3E');
+$bund-icon-extern: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m14.46 4.85v.75h4.171l-5.99 5.988.531.531 5.988-5.989v4.17h.75v-5.45z"/%3E%3Cpath d="m18.118 19.151h-12.508v-12.508h4.701v-.75h-5.451v14.008h14.008v-5.451h-.75z"/%3E%3C/svg%3E');
+$bund-icon-close: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m17.153 7.066-4.8 4.801-4.779-4.779-.53.531 4.779 4.778-4.757 4.756.531.531 4.756-4.757 4.778 4.779.531-.53-4.779-4.779 4.801-4.8z"/%3E%3C/svg%3E');
+$bund-icon-chevron-down: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m5.706 10.015 6.669 3.85 6.669-3.85.375.649-7.044 4.067-7.044-4.067z"/%3E%3C/svg%3E');
+$bund-icon-search: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m13.3 12.8c1.9-2.2 1.7-5.6-.5-7.5s-5.6-1.7-7.5.5-1.7 5.6.5 7.5c2 1.7 4.9 1.7 6.9 0l6 6 .5-.5zm-4 1c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z"/%3E%3C/svg%3E');
+$bund-icon-info: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m11.8042 10.05464h1.24121v7.26074h-1.24121z"/%3E%3Cpath d="m12.43506 7.41108a.69272.69272 0 0 0 -.54688.208.74063.74063 0 0 0 -.18457.50977.71511.71511 0 0 0 .18457.50293.70351.70351 0 0 0 .54688.20214.6722.6722 0 0 0 .73779-.70507.73376.73376 0 0 0 -.1875-.50977.70459.70459 0 0 0 -.55029-.208z"/%3E%3Cpath d="m12.375 4.079a8.29151 8.29151 0 1 0 8.291 8.292 8.30132 8.30132 0 0 0 -8.291-8.292zm0 15.833a7.54151 7.54151 0 1 1 7.5415-7.541 7.55 7.55 0 0 1 -7.5415 7.54106z"/%3E%3C/svg%3E');
+$bund-icon-checkmark: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m9.772 17.729-4.913-4.912.531-.531 4.382 4.383 9.382-9.383.531.531z"/%3E%3C/svg%3E');
+$bund-icon-link: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m19.291 16.05322-3.3418-3.34375a2.27748 2.27748 0 0 0 -2.89856-.18847l-.82153-.82178a2.27589 2.27589 0 0 0 -.17735-2.88522l-3.34131-3.34281a2.29181 2.29181 0 1 0 -3.08789 3.38672l3.20752 3.209a2.27627 2.27627 0 0 0 2.86926.16211l.82153.82177a2.27921 2.27921 0 0 0 .34046 3.04639l3.208 3.209a2.29133 2.29133 0 0 0 3.22167-3.25296zm-8.92139-4.1416a1.531 1.531 0 0 1 -1.02246-.38672l-3.20262-3.20507-.01807-.01758a1.542 1.542 0 1 1 2.062-2.293l3.3208 3.32226a1.52322 1.52322 0 0 1 .17859 1.82618l-.40223-.40235-.53027.5293.40283.40283a1.52506 1.52506 0 0 1 -.78855.22415zm7.23926 7.23926a1.531 1.531 0 0 1 -1.02246-.38672l-3.20311-3.20508-.01807-.01757a1.54329 1.54329 0 0 1 -.52685-1.16114 1.52538 1.52538 0 0 1 .22375-.78808l.40223.40234.53027-.5293-.40283-.40283a1.52511 1.52511 0 0 1 1.83545.18506l3.32129 3.32324a1.54193 1.54193 0 0 1 -1.13965 2.58008z"/%3E%3C/svg%3E');
+$bund-icon-mail: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m4.08325 5.61572v13.51905h16.5835v-13.51905zm15.42951.75-7.138 4.12061-7.13758-4.12061zm-14.67951 12.01905v-11.38623l7.54151 4.354 7.542-4.35449v11.38672z"/%3E%3C/svg%3E');
+$bund-icon-haken: url('data:image/svg+xml,%3Csvg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M9.20692 0.293031C9.39439 0.480558 9.49971 0.734866 9.49971 1.00003C9.49971 1.26519 9.39439 1.5195 9.20692 1.70703L4.20692 6.70703C4.01939 6.8945 3.76508 6.99982 3.49992 6.99982C3.23475 6.99982 2.98045 6.8945 2.79292 6.70703L0.792919 4.70703C0.610761 4.51843 0.509966 4.26583 0.512245 4.00363C0.514523 3.74143 0.619692 3.49062 0.8051 3.30521C0.990508 3.1198 1.24132 3.01463 1.50352 3.01236C1.76571 3.01008 2.01832 3.11087 2.20692 3.29303L3.49992 4.58603L7.79292 0.293031C7.98045 0.10556 8.23475 0.000244141 8.49992 0.000244141C8.76508 0.000244141 9.01939 0.10556 9.20692 0.293031Z" fill="white"/%3E%3C/svg%3E');
+
+// ---------------------------------------------------------------------------
+// Seitenaufbau: die ganze Seite scrollt (Kopf nicht mehr fixiert), Inhalt auf die Breite des Kopfs ausgerichtet
+// ---------------------------------------------------------------------------
+// Container wie im Design System (Entscheid 2.3 A vom 09.12.2026; github.com/swiss/designsystem 1.0.47, .container):
+// volle Breite bis 1544 px, darüber höchstens 1544 px, ab 1920 px höchstens 1676 px, zentriert;
+// Ränder 16 / 28 (ab 480) / 36 (ab 640) / 40 (ab 1024) / 48 (ab 1280) / 64 px (ab 1920).
+@mixin bund-container-masse {
+  max-width: none;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 16px;
+  padding-left: 16px;
+
+  @media (min-width: $bund-xs) {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  @media (min-width: $bund-sm) {
+    padding-right: 36px;
+    padding-left: 36px;
+  }
+
+  @media (min-width: $bund-lg) {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
+  @media (min-width: $bund-xl) {
+    padding-right: 48px;
+    padding-left: 48px;
+  }
+
+  @media (min-width: $bund-2xl) {
+    max-width: $bund-2xl;
+  }
+
+  @media (min-width: $bund-3xl) {
+    max-width: 1676px;
+    padding-right: 64px;
+    padding-left: 64px;
+  }
+}
+
+.bund-container {
+  width: 100%;
+
+  @include bund-container-masse;
+}
+
+html {
+  word-spacing: 0.063em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Grundschrift wie im Design System («text--base»): Noto Sans Regular, 16 px, ab 1280 px 18 px, ab 1920 px 20 px
+body {
+  color: $bund-text-800;
+  font-family: $font-family-sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+
+  @media (min-width: $bund-xl) {
+    font-size: 1.125rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    font-size: 1.25rem;
+  }
+}
+
+// Bedienelemente erben die Schrift (Browser setzen sonst ihre Systemschrift)
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.viewport {
+  height: auto;
+  min-height: 100vh;
+  overflow-x: clip;
+
+  .layout-header {
+    position: relative;
+    z-index: 30;
+    display: block;
+    background-color: #ffffff;
+  }
+
+  .layout-wrapper {
+    overflow: visible;
+    flex: 1 0 auto;
+
+    .td-main {
+      margin: 0;
+
+      .content-wrapper {
+        @include bund-container-masse;
+
+        aside {
+          padding-left: 12px;
+        }
+
+        // Inhalt bündig mit Logo und Navigation: die Zeile (Bootstrap) rückt 12 px nach links, main gleicht genau
+        // das aus (vorher 16 px, Text 4 px neben der Kante)
+        main {
+          padding: 24px 12px 64px;
+        }
+      }
+    }
+  }
+}
+
+.bund-skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 1100;
+  padding: 8px 16px;
+  color: #ffffff;
+  background-color: $bund-secondary-700;
+
+  &:focus {
+    top: 8px;
+    color: #ffffff;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Top-Bar
+// ---------------------------------------------------------------------------
+.bund-topbar {
+  position: relative;
+  z-index: 13; // über der Abdunkelung des Aufklappmenüs, Sprachwahl über dem Kopf
+  color: #ffffff;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  background-color: $bund-secondary-600;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 46px;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  // Hover wie im Design System (top-bar__btn, top-bar-navigation): hellgrau, ohne Unterstreichung (Entscheid 3.1 A)
+  &__link {
+    padding: 12px 0;
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.15s;
+
+    &:visited {
+      color: #ffffff;
+    }
+
+    &:hover {
+      color: $bund-text-300;
+      text-decoration: none;
+    }
+
+    &--portal {
+      display: none;
+
+      @media (min-width: $bund-md) {
+        display: inline;
+      }
+    }
+  }
+
+  // «Alle Schweizer Bundesbehörden» öffnet die Tafel darunter
+  &__behoerden {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-left: -16px;
+    padding: 4px 16px;
+
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      background-color: currentcolor;
+      mask: $bund-icon-chevron-down no-repeat center / contain;
+      transition: transform 0.2s;
+    }
+
+    &[aria-expanded="true"] {
+      background-color: $bund-secondary-700;
+
+      &::after {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  // bis 639 px zweizeilig wie im Design System (.top-bar__btn span: width min-content). Statt «so schmal wie das
+  // längste Wort» höchstens 11em breit: gleiches Bild in DE, in FR und IT zwei statt fünf Zeilen
+  &__text {
+    @media (max-width: ($bund-sm - 0.02px)) {
+      max-width: 11em;
+    }
+  }
+}
+
+// Tafel «Alle Schweizer Bundesbehörden» (Design System: «top-bar__drawer»)
+.bund-behoerden {
+  padding: 8px 0 48px;
+  color: #ffffff;
+  font-size: 1rem;
+  background-color: $bund-secondary-700;
+
+  &__bar {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    color: #ffffff;
+    font-size: 1rem;
+    background: none;
+    border: 0;
+
+    &::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      background-color: currentcolor;
+      mask: $bund-icon-close no-repeat center / contain;
+    }
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  &__title {
+    margin: 8px 0 24px;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.25;
+
+    @media (min-width: $bund-lg) {
+      font-size: 1.875rem;
+    }
+  }
+
+  &__pfad {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 0;
+    margin: 0 0 32px;
+    padding: 0 0 32px;
+    list-style: none;
+    border-bottom: 1px solid $bund-secondary-500;
+
+    li {
+      display: flex;
+      align-items: center;
+    }
+
+    li + li::before {
+      content: "";
+      width: 20px;
+      height: 20px;
+      margin: 0 16px;
+      background-color: currentcolor;
+      mask: $bund-icon-arrow no-repeat center / contain;
+    }
+
+    a {
+      color: #ffffff;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+    }
+
+    [aria-current="page"] {
+      padding-left: 12px;
+      font-weight: 700;
+      border-left: 3px solid $bund-primary-600;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    gap: 32px;
+
+    @media (min-width: $bund-lg) {
+      grid-template-columns: 1fr 2fr;
+      gap: 48px;
+    }
+  }
+
+  &__group {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 400;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &--2 {
+      @media (min-width: $bund-md) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 48px;
+      }
+    }
+  }
+
+  &__link {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    height: 100%;
+    padding: 12px 8px;
+    color: #ffffff;
+    text-decoration: none;
+    border-bottom: 1px solid $bund-secondary-500;
+
+    &:hover {
+      color: #ffffff;
+      text-decoration: none;
+      background-color: $bund-secondary-600;
+    }
+
+    &:visited {
+      color: #ffffff;
+    }
+  }
+
+  &__kurz {
+    display: block;
+    color: $bund-secondary-100;
+    font-size: 0.875rem;
+  }
+
+  &__name {
+    display: block;
+  }
+
+  // Symbol «extern» (öffnet in neuem Fenster)
+  &__extern {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    background-color: currentcolor;
+    mask: $bund-icon-extern no-repeat center / contain;
+  }
+}
+
+// Sprachwahl: Language Switcher des Design Systems der Bundesverwaltung (Entscheid 2.1 A, 09.12.2026).
+// Regeln aus github.com/swiss/designsystem 1.0.47 (dist/main.css: .language-switcher, .select, .select--bare,
+// .select__icon, .input--negative, .input--sm und die Grundregel für select), auf die Sprachwahl beschränkt.
+.language-switcher {
+  display: flex;
+  height: 100%;
+  cursor: pointer;
+
+  .select {
+    position: relative;
+    display: inline-block;
+    width: auto;
+    height: 100%;
+    margin-top: 0;
+  }
+
+  select {
+    box-sizing: border-box;
+    width: 3.5em;
+    height: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 0.625rem 1.5rem 0.625rem 0.25rem;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: inherit;
+    line-height: 1.5rem;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 1px;
+    box-shadow: none;
+    cursor: pointer;
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-duration: 0.15s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    appearance: none;
+
+    &:hover,
+    &:focus {
+      color: $bund-text-300;
+    }
+
+    @media (min-width: $bund-lg) {
+      width: 4.5em;
+      padding-left: 1rem;
+    }
+
+    @media (min-width: $bund-xl) {
+      font-size: 1rem;
+    }
+
+    @media (min-width: $bund-3xl) {
+      font-size: 1.125rem;
+    }
+  }
+
+  option {
+    color: #ffffff;
+    background-color: $bund-secondary-600;
+
+    &:disabled {
+      color: #9ca3af;
+    }
+  }
+
+  .select__icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 100%;
+    color: #ffffff;
+    pointer-events: none;
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-duration: 0.15s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+    svg {
+      width: 2rem;
+      height: 100%;
+      fill: currentcolor;
+    }
+  }
+
+  select:hover + .select__icon,
+  select:focus + .select__icon {
+    color: $bund-text-300;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Kopf: Logo, Amtsname, Meta-Navigation, Suche
+// ---------------------------------------------------------------------------
+.bund-header {
+  position: relative;
+  z-index: 12;
+  padding: 12px 0;
+  color: $bund-text-800;
+  font-size: 0.875rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid $bund-text-200;
+
+  @media (min-width: $bund-md) {
+    padding: 16px 0;
+  }
+
+  @media (min-width: $bund-lg) {
+    padding: 24px 0;
+  }
+
+  @media (min-width: $bund-xl) {
+    padding: 32px 0;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  // Voller Name auf dem Handy (Design System: .top-header__mobile-title, Entscheid 3.1 A)
+  &__mobiltitel {
+    position: relative;
+    top: -12px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    background-color: $bund-secondary-100;
+
+    .bund-container {
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    @media (min-width: $bund-xs) {
+      display: none;
+    }
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 0;
+
+    @media (min-width: $bund-lg) {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+  }
+
+  &__search {
+    display: none;
+    width: 300px;
+
+    @media (min-width: $bund-lg) {
+      display: block;
+    }
+  }
+}
+
+.bund-logo {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: $bund-text-800;
+  text-decoration: none;
+
+  &:hover,
+  &:visited {
+    color: $bund-text-800;
+    text-decoration: none;
+  }
+
+  @media (min-width: $bund-md) {
+    align-items: flex-start;
+  }
+
+  &__flag {
+    flex-shrink: 0;
+    width: 30px;
+    height: 33px;
+
+    @media (min-width: $bund-lg) {
+      width: 32px;
+      height: 34px;
+    }
+  }
+
+  &__name {
+    display: none;
+    flex-shrink: 0;
+    width: 174px;
+    height: 50px;
+    overflow: visible;
+
+    @media (min-width: $bund-xl) {
+      display: block;
+    }
+  }
+
+  &__separator {
+    flex-shrink: 0;
+    width: 1px;
+    height: 40px;
+    margin: 0 8px;
+    background-color: $bund-text-300;
+
+    @media (min-width: $bund-md) {
+      height: 56px;
+      margin: 0 16px;
+    }
+
+    @media (min-width: $bund-lg) {
+      margin: 0 24px;
+    }
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-top: -0.16rem;
+    font-size: 0.875rem;
+    line-height: 1.375;
+
+    @media (min-width: $bund-xl) {
+      font-size: 1rem;
+    }
+  }
+
+  // Unter 480 px zeigt der Kopf nur das Kürzel. Amt und Name der Website bleiben für Screenreader im Link
+  // (unsichtbar statt display:none), sonst hätte der Link auf dem Handy keinen Namen (Entscheid 7.1 A vom 10.12.2026).
+  &__office,
+  &__site {
+    @media (max-width: ($bund-xs - 0.02px)) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  &__office {
+    font-weight: 700;
+  }
+
+  &__office-short {
+    font-weight: 700;
+
+    @media (min-width: $bund-xs) {
+      display: none;
+    }
+  }
+
+  &__site {
+    color: $bund-text-600;
+  }
+}
+
+.bund-meta {
+  display: none;
+
+  @media (min-width: $bund-lg) {
+    display: flex;
+    margin-right: -12px;
+  }
+
+  &__item {
+    padding: 0 12px;
+    color: $bund-text-800;
+    text-decoration: none;
+
+    &:hover,
+    &:visited {
+      color: $bund-text-800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+}
+
+// Suchfelder (Kopf und Docsy-Suche auf kleinen Bildschirmen) im Stil des Design Systems
+.td-search {
+  .td-search__input,
+  .td-search__input:not(:focus) {
+    height: 44px;
+    padding-left: 2.25rem;
+    color: $bund-text-800;
+    font-size: 1rem;
+    background-color: #ffffff;
+    border: 1px solid $bund-text-300;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .td-search__input:focus {
+    border-color: $bund-secondary-600;
+  }
+}
+
+// Lupe im Kopf (Handy und Tablet; Design System: .search__button, Entscheid 3.4 A): öffnet das Suchfeld unter dem Kopf
+.bund-suchknopf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: $bund-text-800;
+  background: none;
+  border: 0;
+
+  @media (min-width: $bund-lg) {
+    display: none;
+  }
+
+  &__icon {
+    width: 36px;
+    height: 36px;
+    background-color: currentcolor;
+    mask: $bund-icon-search no-repeat center / contain;
+  }
+}
+
+// Suchfeld unter dem Kopf über die ganze Breite (Design System: .search--mobile, Storybook «Menu V2»)
+.bund-suche-mobil {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 12;
+  margin-top: 8px;
+  padding: 0 14px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @media (min-width: $bund-lg) {
+    display: none;
+  }
+
+  .td-search .td-search__input,
+  .td-search .td-search__input:not(:focus) {
+    padding-right: 44px;
+    padding-left: 12px;
+    text-indent: 0;
+    box-shadow: 0 10px 20px 0 rgb(0, 0, 0, 6%), 1px 10px 70px -8px rgb(0, 0, 0, 13%);
+  }
+
+  // Lupe rechts im Feld, auch während der Eingabe
+  .td-search .td-search__icon {
+    right: 12px;
+    left: auto;
+    display: flex;
+  }
+}
+
+// Menü-Knopf (nur auf kleinen Bildschirmen; Design System: .burger, Entscheid 3.5 A): grau, rot beim Darüberfahren,
+// die drei Linien drehen sich beim Öffnen zum X
+.bund-burger {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin-right: -16px;
+  padding: 0 16px;
+  color: $bund-text-500;
+  background: none;
+  border: 0;
+  transition: color 0.15s;
+
+  &:hover {
+    color: $bund-primary-600;
+  }
+
+  @media (min-width: $bund-lg) {
+    display: none;
+  }
+
+  &__icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+
+    span {
+      display: block;
+      height: 2px;
+      background-color: currentcolor;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+  }
+
+  &[aria-expanded="true"] .bund-burger__icon span {
+    &:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Hauptnavigation: Bereiche der Website; aktiver Bereich rot unterstrichen
+// ---------------------------------------------------------------------------
+.bund-mainnav {
+  position: relative;
+  z-index: 11;
+  background-color: #ffffff;
+  border-bottom: 1px solid $bund-text-200;
+
+  &__chevron {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin-left: auto;
+    background-color: currentcolor;
+    mask: $bund-icon-chevron no-repeat center / contain;
+
+    @media (min-width: $bund-lg) {
+      display: none;
+    }
+  }
+
+  @media (min-width: $bund-lg) {
+    &.collapse:not(.show) {
+      display: block;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 8px 0 16px;
+    list-style: none;
+
+    @media (min-width: $bund-lg) {
+      flex-flow: row wrap;
+      margin-left: -16px;
+      padding: 0;
+    }
+  }
+
+  &__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+    color: $bund-text-800;
+    font-size: 1.125rem;
+    line-height: 1.25;
+    text-decoration: none;
+    border-bottom: 1px solid $bund-text-200;
+
+    @media (min-width: $bund-lg) {
+      height: 64px;
+      padding: 0 16px;
+      border-bottom: 0;
+
+      &::after {
+        content: "";
+        position: absolute;
+        right: 16px;
+        bottom: 0;
+        left: 16px;
+        height: 3px;
+        background-color: transparent;
+      }
+    }
+
+    &:hover,
+    &:visited {
+      color: $bund-text-800;
+      text-decoration: none;
+    }
+
+    &:hover::after {
+      background-color: $bund-text-300;
+    }
+
+    &.active {
+      font-weight: 700;
+
+      @media (min-width: $bund-lg) {
+        font-weight: 400;
+
+        &::after {
+          background-color: $bund-primary-600;
+        }
+      }
+    }
+
+    @media (min-width: $bund-lg) {
+      &.is-open {
+        color: $bund-primary-600;
+
+        &::after {
+          background-color: $bund-primary-600;
+        }
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Aufklappmenü der Hauptnavigation (Design System: «Drawer» mit Ebenen)
+// ---------------------------------------------------------------------------
+.bund-drawer {
+  padding: 0 16px 24px;
+
+  @media (min-width: $bund-md) {
+    padding: 0 32px 24px;
+  }
+
+  @media (min-width: $bund-lg) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 650px;
+    max-width: calc(100% - 32px);
+    max-height: calc(100vh - 140px);
+    padding: 24px 48px 40px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    box-shadow: 0 16px 32px rgb(17, 24, 39, 20%);
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    margin-bottom: 16px;
+  }
+
+  &__back,
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    color: $bund-text-600;
+    font-size: 1rem;
+    background: none;
+    border: 0;
+
+    &:hover {
+      color: $bund-text-900;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  &__back::before,
+  &__close::after {
+    content: "";
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    background-color: currentcolor;
+    mask: $bund-icon-arrow-left no-repeat center / contain;
+  }
+
+  &__close::after {
+    mask-image: $bund-icon-close;
+  }
+
+  // oberste Ebene: «Zurück» nur im Handymenü (zur Liste der Bereiche)
+  &__back--root {
+    @media (min-width: $bund-lg) {
+      visibility: hidden;
+    }
+  }
+
+  // im Handymenü schliesst der Menü-Knopf
+  &__close {
+    @media (max-width: ($bund-lg - 0.02px)) {
+      display: none;
+    }
+  }
+
+  // übergeordnete Ebene über dem Titel (z. B. «Aktualisierungen zum Kodierungshandbuch» über «2026»)
+  &__kicker {
+    margin: 0 0 4px;
+    color: $bund-text-600;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  &__title {
+    margin: 0 0 16px;
+    color: $bund-text-800;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 12px;
+    color: $bund-text-800;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid $bund-text-200;
+    border-left: 3px solid transparent;
+
+    &:hover {
+      color: $bund-text-900;
+      text-decoration: none;
+      background-color: $bund-secondary-50;
+    }
+
+    &:visited {
+      color: $bund-text-800;
+    }
+
+    &.active {
+      border-left-color: $bund-primary-600;
+    }
+
+    &[aria-current="page"] {
+      font-weight: 700;
+    }
+  }
+
+  &__next::after {
+    content: "";
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    background-color: currentcolor;
+    mask: $bund-icon-chevron no-repeat center / contain;
+  }
+}
+
+.bund-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background-color: rgb(17, 24, 39, 40%);
+}
+
+// ---------------------------------------------------------------------------
+// Handymenü unter 1024 px wie im Design System («Mobile Menu» mit «Navy», github.com/swiss/designsystem 1.0.47;
+// Entscheide 3.2 und 3.3 A vom 09.12.2026): Das Menü füllt den Bildschirm unter dem Kopf, Fläche #2f4356
+// (Vorgabe der Rückmeldung; Storybook #46596b). Einträge weiss, 14 px, 12/16 px Innenabstand, Trennlinie,
+// Pfeil «ArrowRight» bei Unterseiten, hellgrau beim Darüberfahren, roter Balken beim aktuellen Bereich.
+// Darunter Meta-Navigation (grau) und Links der Top-Bar (dunkel). Unterseiten schieben sich von rechts herein.
+// Top-Bar und Logo weichen beim Öffnen (Design System: .body--mobile-menu-is-open).
+// ---------------------------------------------------------------------------
+@keyframes bund-von-rechts {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes bund-von-links {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@media (max-width: ($bund-lg - 0.02px)) {
+  .bund-topbar {
+    transition: margin-top 0.3s ease-in-out;
+  }
+
+  .bund-logo {
+    transition: opacity 0.5s, visibility 0.5s;
+  }
+
+  html.bund-menue-offen,
+  html.bund-menue-offen body {
+    overflow: hidden;
+  }
+
+  .bund-menue-offen {
+    .bund-topbar {
+      margin-top: calc(-1 * var(--bund-topbar-hoehe, 50px));
+    }
+
+    .bund-logo {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    .bund-header__mobiltitel {
+      display: none;
+    }
+  }
+
+  .bund-mainnav {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: calc(100vh - var(--bund-kopf-hoehe, 65px));
+    height: calc(100dvh - var(--bund-kopf-hoehe, 65px));
+    overflow: hidden auto;
+    background-color: $bund-secondary-600;
+    border-bottom: 0;
+
+    .bund-mainnav__inner {
+      max-width: none;
+      padding-right: 0;
+      padding-left: 0;
+    }
+
+    // Die geöffnete Tafel ersetzt die Liste der Bereiche
+    &.is-drilled .bund-mainnav__inner {
+      display: none;
+    }
+
+    &[data-richtung="vor"] .bund-drawer__panel:not([hidden]) {
+      animation: bund-von-rechts 0.4s ease-in-out;
+    }
+
+    &[data-richtung="zurueck"] .bund-drawer__panel:not([hidden]),
+    &[data-richtung="zurueck"]:not(.is-drilled) .bund-mainnav__inner {
+      animation: bund-von-links 0.4s ease-in-out;
+    }
+  }
+
+  .bund-mainnav__list {
+    padding: 0;
+  }
+
+  // Einträge (Design System: .menu__item .menu__item--small .menu__item--border)
+  .bund-mainnav__link,
+  .bund-drawer__link {
+    position: relative;
+    padding: 12px 16px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    background-color: #ffffff;
+    border-bottom: 1px solid $bund-secondary-100;
+    transition: background-color 0.15s, color 0.15s;
+
+    &:hover {
+      background-color: $bund-secondary-50;
+    }
+
+    &:focus-visible {
+      color: $bund-primary-600;
+    }
+
+    &.active,
+    &[aria-current="page"] {
+      font-weight: 400;
+    }
+
+    &.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 3px;
+      background-color: $bund-primary-500;
+    }
+  }
+
+  .bund-mainnav__chevron,
+  .bund-drawer__next::after {
+    width: 20px;
+    height: 20px;
+    mask-image: $bund-icon-arrow;
+  }
+
+  .bund-drawer {
+    padding: 0;
+  }
+
+  .bund-drawer__link {
+    border-left: 0;
+  }
+
+  // «Zurück» und Titel der Ebene (Design System: .navy__back, .navy__title) auf Weiss
+  .bund-drawer__bar {
+    min-height: 0;
+    margin: 0;
+    background-color: #ffffff;
+  }
+
+  .bund-drawer__back {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+
+    &:hover {
+      color: $bund-text-600;
+      text-decoration: none;
+      background-color: $bund-secondary-50;
+    }
+  }
+
+  .bund-drawer__kicker {
+    margin: 0;
+    padding: 12px 16px 0;
+    background-color: #ffffff;
+  }
+
+  .bund-drawer__title {
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 1rem;
+    background-color: #ffffff;
+  }
+
+  .bund-drawer__kicker + .bund-drawer__title {
+    padding-top: 2px;
+  }
+}
+
+// Meta-Navigation und Links der Top-Bar im Handymenü (Design System: .meta-navigation--mobile,
+// .top-bar-navigation--mobile)
+.bund-mainnav__zusatz {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: $bund-lg) {
+    display: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-decoration: none;
+    border-bottom: 1px solid;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  &--meta a {
+    color: $bund-text-800;
+    background-color: $bund-secondary-50;
+    border-color: $bund-secondary-100;
+
+    &:visited {
+      color: $bund-text-800;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $bund-text-800;
+      text-decoration: none;
+      background-color: $bund-secondary-100;
+    }
+  }
+
+  &--topbar {
+    padding-bottom: 48px;
+
+    a {
+      color: #ffffff;
+      background-color: $bund-secondary-600;
+      border-color: $bund-secondary-300;
+
+      &:visited {
+        color: #ffffff;
+      }
+
+      &:hover,
+      &:focus-visible {
+        color: $bund-text-300;
+        text-decoration: none;
+        background-color: $bund-secondary-700;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bund-topbar,
+  .bund-logo,
+  .bund-burger__icon span {
+    transition: none;
+  }
+
+  .bund-mainnav .bund-drawer__panel:not([hidden]),
+  .bund-mainnav .bund-mainnav__inner {
+    animation: none !important;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Startseite und Übersichtsseiten als Hub-Seite des Design Systems (github.com/swiss/designsystem 1.0.47:
+// Hero, SubpagesSection, Card «highlight» = Hub Page Item; Entscheide 4.1–4.5 A vom 09.12.2026).
+// Masse aus dem Quellcode, im Browser bei 390 bis 1920 px nachgemessen.
+// ---------------------------------------------------------------------------
+// Abstand der Spalten wie gap--responsive (20 / 28 / 36 / 40 / 48 / 64 px)
+@mixin bund-raster-gap {
+  --bund-gap: 20px;
+
+  @media (min-width: $bund-xs) {
+    --bund-gap: 28px;
+  }
+
+  @media (min-width: $bund-sm) {
+    --bund-gap: 36px;
+  }
+
+  @media (min-width: $bund-lg) {
+    --bund-gap: 40px;
+  }
+
+  @media (min-width: $bund-xl) {
+    --bund-gap: 48px;
+  }
+
+  @media (min-width: $bund-3xl) {
+    --bund-gap: 64px;
+  }
+}
+
+.td-content.bund-hub {
+  @include bund-raster-gap;
+
+  position: relative;
+  max-width: none !important;
+
+  // Hero beginnt wie im Design System direkt unter Navigation bzw. Brotkrumen, die graue Fläche der Karten
+  // reicht bis zur Fusszeile (Innenabstand von main ausgeglichen)
+  margin-top: -24px;
+  margin-bottom: -64px;
+
+  // Druckknopf oben rechts, ohne den Hero nach unten zu schieben
+  > .bund-sharebar {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    z-index: 2;
+    max-width: none;
+    margin: 0 -8px 0 0;
+  }
+}
+
+// Spalte des Heros (hero__content): 12, ab 768 px 10, ab 1024 px 8 von 12 Spalten, links
+.bund-hero__inhalt,
+.bund-hub__text {
+  --bund-n: 12;
+
+  width: calc((100% - 11 * var(--bund-gap)) / 12 * var(--bund-n) + (var(--bund-n) - 1) * var(--bund-gap));
+
+  @media (min-width: $bund-md) {
+    --bund-n: 10;
+  }
+
+  @media (min-width: $bund-lg) {
+    --bund-n: 8;
+  }
+}
+
+.bund-hub--breit .bund-hub__text {
+  --bund-n: 12;
+
+  @media (min-width: $bund-xl) {
+    --bund-n: 10;
+  }
+}
+
+// Hero «hub» (Übersichtsseiten): 48 / 56 / 80 px über dem Titel, 64 / 112 px darunter
+.bund-hero {
+  padding: 48px 0 64px;
+
+  @media (min-width: $bund-lg) {
+    padding-top: 56px;
+  }
+
+  @media (min-width: $bund-3xl) {
+    padding: 80px 0 112px;
+  }
+
+  // Text der Übersichtsseite folgt in derselben Spalte (Abstand wie zwischen Titel und Beschreibung im Hero)
+  &--mit-text {
+    padding-bottom: 24px;
+
+    @media (min-width: $bund-lg) {
+      padding-bottom: 32px;
+    }
+
+    @media (min-width: $bund-3xl) {
+      padding-bottom: 40px;
+    }
+  }
+
+  // Hero «main» (Startseite): 80 / 128 / 160 px über und unter dem Inhalt
+  &--main {
+    padding: 80px 0;
+
+    @media (min-width: $bund-lg) {
+      padding: 128px 0;
+    }
+
+    @media (min-width: $bund-3xl) {
+      padding: 160px 0;
+    }
+  }
+}
+
+// Titel (hero__title): 26 / 32 / 40 / 48 px, auf der Startseite (hero--main) 32 / 40 / 48 / 56 px
+.td-content .bund-hero__titel {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 1.25;
+
+  @media (min-width: $bund-lg) {
+    font-size: 2rem;
+  }
+
+  @media (min-width: $bund-xl) {
+    font-size: 2.5rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    font-size: 3rem;
+  }
+}
+
+.td-content .bund-hero--main .bund-hero__titel {
+  font-size: 2rem;
+
+  @media (min-width: $bund-lg) {
+    font-size: 2.5rem;
+  }
+
+  @media (min-width: $bund-xl) {
+    font-size: 3rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    font-size: 3.5rem;
+  }
+}
+
+// Beschreibung (hero__description): 18 / 20 / 22 px, 24 / 32 / 40 px unter dem Titel
+.td-content .bund-hero__text {
+  margin-top: 24px;
+  font-size: 1.125rem;
+  line-height: 1.375;
+
+  @media (min-width: $bund-lg) {
+    margin-top: 32px;
+  }
+
+  @media (min-width: $bund-xl) {
+    font-size: 1.25rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    margin-top: 40px;
+    font-size: 1.375rem;
+  }
+
+  p {
+    max-width: none;
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 1em;
+  }
+}
+
+.td-content .bund-hub__text {
+  padding-bottom: 64px;
+
+  @media (min-width: $bund-3xl) {
+    padding-bottom: 112px;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  // Einfache Tabellen (z. B. Dateien auf «CHOP 2027») über die ganze Textbreite wie auf den Textseiten
+  // («CHOP 2026»); Docsy begrenzt sie sonst auf 80 %
+  table:not([class]) {
+    max-width: none;
+  }
+}
+
+// Abschnitt mit den Karten (SubpagesSection): graue Fläche (#dfe4e9) über die ganze Breite
+.td-content .bund-subpages {
+  @include bund-raster-gap;
+
+  position: relative;
+  isolation: isolate;
+  max-width: none;
+  margin: 0;
+  padding: 56px 0;
+
+  @media (min-width: $bund-lg) {
+    padding: 80px 0;
+  }
+
+  @media (min-width: $bund-3xl) {
+    padding: 128px 0;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    background-color: $bund-secondary-100;
+  }
+
+  // Titel des Abschnitts (section__title), nur auf der Startseite
+  .bund-subpages__title {
+    margin: 0;
+    padding-bottom: 40px;
+    font-size: 1.375rem;
+    line-height: 1.25;
+
+    @media (min-width: $bund-lg) {
+      font-size: 1.625rem;
+    }
+
+    @media (min-width: $bund-xl) {
+      font-size: 2rem;
+    }
+
+    @media (min-width: $bund-3xl) {
+      font-size: 2.5rem;
+    }
+  }
+
+  .bund-subpages__grid {
+    display: grid;
+    gap: var(--bund-gap);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: $bund-md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: $bund-lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+// Karte «Hub Page Item» (card--highlight, card--clickable)
+.bund-hubkarte {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  margin: 0;
+  padding: 20px 0 0 20px;
+
+  @media (min-width: $bund-lg) {
+    padding: 28px 0 0 28px;
+  }
+
+  // versetzte Fläche hinter der Karte; wird beim Darüberfahren 2 % grösser
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 20px 20px 0;
+    z-index: -1;
+    background-color: $bund-secondary-300;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    @media (min-width: $bund-lg) {
+      inset: 0 28px 28px 0;
+    }
+  }
+
+  &:hover::before,
+  &:focus-within::before {
+    transform: scale(1.02);
+  }
+
+  &__inhalt {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    background-color: #ffffff;
+  }
+
+  &__body {
+    padding: 32px 24px 0;
+  }
+
+  .td-content &__titel {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.375;
+    transition: color 0.2s;
+
+    @media (min-width: $bund-xl) {
+      font-size: 1.25rem;
+    }
+
+    @media (min-width: $bund-3xl) {
+      font-size: 1.375rem;
+    }
+  }
+
+  // Link über die ganze Karte (wie card--clickable); der Fokusring liegt um die Karte
+  &__link,
+  &__link:hover,
+  &__link:visited {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .bund-hubkarte__link:focus-visible {
+    outline: none !important;
+  }
+
+  &:has(.bund-hubkarte__link:focus-visible) {
+    outline: 2px solid $bund-focus;
+    outline-offset: 2px;
+  }
+
+  // Ganzer Text ohne Kürzung (Entscheid 7.5 A vom 10.12.2026, WCAG 1.4.10 und 1.4.12; das Designsystem kürzt
+  // nach 6 bzw. 4 Zeilen)
+  .td-content &__text {
+    max-width: none;
+    margin: 16px 0 0;
+  }
+
+  &__fuss {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 24px 24px;
+  }
+
+  // Pfeilknopf (btn--outline btn--icon-only, Icon ArrowRight): rot umrandet, ohne Füllung
+  &__pfeil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: $bund-primary-600;
+    border: 1px solid currentcolor;
+    transition: color 0.15s;
+
+    @media (min-width: $bund-xl) {
+      width: 50px;
+      height: 48px;
+    }
+
+    @media (min-width: $bund-3xl) {
+      width: 55px;
+      height: 52px;
+    }
+
+    &::before {
+      content: "";
+      width: 22px;
+      height: 22px;
+      background-color: currentcolor;
+      mask: $bund-icon-arrow no-repeat center / contain;
+
+      @media (min-width: $bund-xl) {
+        width: 25px;
+        height: 25px;
+      }
+
+      @media (min-width: $bund-3xl) {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  }
+
+  // Darüberfahren und Fokus: Titel und Pfeil dunkelrot
+  &:hover,
+  &:focus-within {
+    .bund-hubkarte__titel,
+    .bund-hubkarte__pfeil {
+      color: $bund-primary-700;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bund-hubkarte::before {
+    transition: none;
+  }
+}
+
+@media print {
+  .td-content.bund-hub {
+    margin: 0;
+  }
+
+  .bund-hero,
+  .bund-hero--main {
+    padding: 0 0 16px;
+  }
+
+  .bund-hero__inhalt,
+  .bund-hub__text {
+    width: auto;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Brotkrumen
+// ---------------------------------------------------------------------------
+.bund-breadcrumb {
+  padding: 12px 0 0;
+  color: $bund-text-500;
+  font-size: 0.875rem;
+  line-height: 1.25;
+
+  // wie im Design System erst ab 1024 px; darunter zeigt das Menü, wo man ist (Entscheid 3.6 A vom 09.12.2026)
+  @media (max-width: ($bund-lg - 0.02px)) {
+    display: none;
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+  }
+
+  li + li::before {
+    content: "›";
+    padding: 0 12px;
+    color: $bund-text-300;
+    font-size: 1.125rem;
+  }
+
+  a {
+    color: $bund-text-500;
+    text-decoration: none;
+
+    &:hover,
+    &:visited {
+      color: $bund-text-800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Typografie im Inhalt: Titel fett, dunkel (wie das Design System)
+// ---------------------------------------------------------------------------
+@mixin bund-titel-3 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+
+  @media (min-width: $bund-lg) {
+    font-size: 1.375rem;
+  }
+
+  @media (min-width: $bund-xl) {
+    font-size: 1.625rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    font-size: 2rem;
+  }
+}
+
+@mixin bund-titel-4 {
+  font-size: 1.125rem;
+  line-height: 1.5;
+
+  @media (min-width: $bund-xl) {
+    font-size: 1.25rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    font-size: 1.375rem;
+  }
+}
+
+.td-content {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-bottom: 1rem;
+    color: $bund-text-800;
+    font-weight: 700;
+    letter-spacing: normal;
+    line-height: 1.25;
+  }
+
+  h1 {
+    font-size: 1.625rem;
+
+    @media (min-width: $bund-lg) {
+      font-size: 2rem;
+    }
+
+    @media (min-width: $bund-xl) {
+      font-size: 2.5rem;
+    }
+
+    @media (min-width: $bund-3xl) {
+      font-size: 3rem;
+    }
+  }
+
+  h2 {
+    margin-top: 2.5rem;
+    font-size: 1.375rem;
+
+    @media (min-width: $bund-lg) {
+      font-size: 1.625rem;
+    }
+
+    @media (min-width: $bund-xl) {
+      font-size: 2rem;
+    }
+
+    @media (min-width: $bund-3xl) {
+      font-size: 2.5rem;
+    }
+  }
+
+  h3 {
+    @include bund-titel-3;
+  }
+
+  h4 {
+    @include bund-titel-4;
+  }
+
+  h5,
+  h6 {
+    font-size: 1rem;
+    line-height: 1.5;
+
+    @media (min-width: $bund-xl) {
+      font-size: 1.125rem;
+    }
+
+    @media (min-width: $bund-3xl) {
+      font-size: 1.25rem;
+    }
+  }
+
+  // Fett heisst im Design System immer Noto Sans Bold
+  b,
+  strong {
+    font-weight: 700;
+  }
+
+  // Tabellen und Textstellen, die aus Word oder einem Tabellengenerator eine andere Schrift mitbringen
+  table :is(td, th),
+  [style*="font-family: Arial"],
+  [style*="font-family:Arial"],
+  [style*="font-family: Calibri"],
+  [style*="font-family:Calibri"],
+  [style*="font-family: \"Times New Roman\""],
+  [style*="font-family: Verdana"],
+  [style*="font-family: Helvetica"] {
+    font-family: inherit !important;
+  }
+}
+
+// Registerseiten CHOP 2027 und ICD-10-GM 2026 (Entscheid 7.9 A vom 10.12.2026): Überschriften eine Stufe höher
+// ausgezeichnet (h2/h3 statt h3/h4, lückenlose Gliederung nach der H1), Aussehen wie bisher
+.td-content .khb-akt--register {
+  h2:not(.khb-akt__regel) {
+    @include bund-titel-3;
+  }
+
+  h3:not(.khb-akt__regel) {
+    @include bund-titel-4;
+
+    margin-top: 0;
+  }
+}
+
+// Sehr lange Wörter im Text (z. B. «Soorbehandlung/Entzündungsbehandlung») brechen um, wenn sie sonst über den Rand
+// ragen (wie die Links, Entscheid 7.3 A vom 10.12.2026, WCAG 1.4.10); Inhalt des Kodierungshandbuchs ausgenommen
+.td-content :is(p, li):not(.khb *) {
+  overflow-wrap: break-word;
+}
+
+// Links im Fliesstext: dunkelblau und unterstrichen, rot beim Darüberfahren (Entscheid 01.12.2026;
+// Rot ist in Registern und FAQ den Löschungen vorbehalten). Nur Links ohne eigene Klasse.
+// Lange Internetadressen als Linktext brechen um, wenn sie sonst über den Rand ragen (Entscheid 7.3 A vom 10.12.2026,
+// WCAG 1.4.10); break-word ändert die Breite von Tabellenspalten nicht.
+.td-content a:not([class]) {
+  color: $bund-secondary-600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: break-word;
+
+  &:visited {
+    color: $bund-secondary-600;
+  }
+
+  &:hover {
+    color: $bund-primary-600;
+  }
+}
+
+// Markierung der Aktualisierungen (ersetzt <font color>): Neuerungen grün, Löschungen rot und durchgestrichen.
+// Neuerungen ohne Unterstreichung (Rückmeldung 01.12.2026, bestätigt 09.12.2026): unterstrichen sind auf der
+// Website die Links, und in den FAQ heben Unterstreichungen Mengen hervor («zwei», «eine»).
+// Streichungen in Rot 700 (Entscheid 09.12.2026, WCAG 1.4.3: auch auf grauen Tabellenköpfen mindestens 4.5:1).
+.td-content ins.neu {
+  color: $bund-ins;
+  text-decoration: none;
+}
+
+.td-content th ins.neu {
+  color: $bund-ins-grau;
+}
+
+.td-content del {
+  color: $bund-del;
+  text-decoration: line-through;
+}
+
+// Neu und gestrichen für Screenreader (Entscheid 09.12.2026, WCAG 1.3.1): unsichtbarer Text vor jeder Markierung.
+// Er entsteht im Stil, nicht im Inhalt, und wird darum beim Kopieren von Kodes nicht mitkopiert.
+// Die Legende erklärt die Markierungen selbst und bleibt ohne Zusatz.
+// position: relative hält den unsichtbaren Text in der Markierung (sonst verbreitert er Seiten mit breiten Tabellen).
+.td-content ins.neu,
+.td-content del,
+.td-content .bund-faq-neu {
+  position: relative;
+}
+
+.td-content ins.neu::before,
+.td-content del::before,
+.td-content .bund-faq-neu::before {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  content: "neu: ";
+}
+
+.td-content del::before {
+  content: "gestrichen: ";
+}
+
+.td-content ins.neu:lang(fr)::before,
+.td-content .bund-faq-neu:lang(fr)::before {
+  content: "nouveau\00a0: ";
+}
+
+.td-content del:lang(fr)::before {
+  content: "supprimé\00a0: ";
+}
+
+.td-content ins.neu:lang(it)::before,
+.td-content .bund-faq-neu:lang(it)::before {
+  content: "nuovo: ";
+}
+
+.td-content del:lang(it)::before {
+  content: "eliminato: ";
+}
+
+.td-content .bund-legende ins.neu::before,
+.td-content .bund-legende del::before {
+  content: none;
+}
+
+// Neue Fassung einer FAQ als ganzer Abschnitt grün (Unterstreichungen im Text bleiben, Löschungen bleiben rot)
+.td-content ins.neu.bund-fassung-neu {
+  display: block;
+
+  *:not(del) {
+    color: inherit;
+  }
+}
+
+// Bisherige Fassung einer FAQ als ganzer Abschnitt (mit Kodelisten und Spalten) durchgestrichen
+.td-content del.bund-fassung-alt {
+  display: block;
+  margin-top: 1rem;
+
+  * {
+    color: inherit;
+    text-decoration: line-through;
+  }
+}
+
+// Revisorenlisten: Buchstaben-Leiste über der Tabelle, Quelle und Stand der Daten darunter
+.td-content .bund-alphabet {
+  max-width: none;
+  margin: 1.5rem 0 1rem;
+  font-weight: 700;
+  line-height: 2;
+  word-spacing: 0.125rem;
+}
+
+.td-content .bund-quelle {
+  max-width: none;
+  margin: 1rem 0 0;
+  color: $bund-text-600;
+  font-size: 0.875rem;
+}
+
+// Tabellen im Inhalt, die breiter sind als der Bildschirm: seitlich verschiebbar in ihrer Hülle
+// (Entscheid 7.2 A vom 10.12.2026, WCAG 1.4.10; Hülle und Klasse setzt assets/js/modules/tables.js)
+.td-content .bund-tabscroll--breit {
+  overflow-x: auto;
+}
+
+// Download-Element wie «Download Item» des Design Systems (Shortcode download, Entscheid D vom 10.12.2026):
+// Symbol «Download» rot, Titel fett (beim Darüberfahren rot), Beschreibung, Format | Datum grau, Linie unten #acb4bd
+.td-content .bund-download {
+  max-width: none;
+  margin: 1.5rem 0 1rem;
+}
+
+.td-content .bund-download__item {
+  display: flex;
+  width: 100%;
+  padding: 16px 0;
+  border-bottom: 1px solid $bund-secondary-200;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+
+  &:hover,
+  &:visited {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.td-content .bund-download__symbol {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: -4px 0 -4px -4px;
+  padding-right: 4px;
+  fill: $bund-primary-600;
+
+  @media (min-width: $bund-md) {
+    width: 32px;
+    height: 32px;
+    padding-right: 8px;
+  }
+
+  @media (min-width: $bund-lg) {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.td-content .bund-download__inhalt {
+  min-width: 0;
+}
+
+.td-content .bund-download__titel,
+.td-content .bund-download__text,
+.td-content .bund-download__meta {
+  display: block;
+  overflow-wrap: break-word;
+}
+
+.td-content .bund-download__titel {
+  color: $bund-text-800;
+  font-weight: 700;
+  transition: color 0.2s ease-in-out;
+}
+
+.td-content .bund-download__item:hover .bund-download__titel {
+  color: $bund-primary-600;
+}
+
+.td-content .bund-download__text {
+  color: $bund-text-800;
+}
+
+.td-content .bund-download__meta {
+  padding-top: 12px;
+  color: $bund-text-500;
+  font-size: 0.875rem;
+
+  @media (min-width: $bund-xl) {
+    font-size: 1rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    font-size: 1.125rem;
+  }
+}
+
+.td-content .bund-download__angabe:not(:last-child)::after {
+  padding: 0 8px;
+  content: "|" / "";
+
+  @media (min-width: $bund-lg) {
+    padding: 0 12px;
+  }
+}
+
+// Revisorenliste aus Datendatei (Shortcode revisorenliste): Suchfeld, Sprachfilter, kompakte Tabelle,
+// auf dem Handy eine Karte pro Person
+.td-content .bund-rl {
+  max-width: none;
+
+  .bund-rl__titel {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .bund-rl__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin: 0 0 0.75rem;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .bund-rl__feld {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: min(100%, 16rem);
+    font-size: 0.875rem;
+    font-weight: 700;
+
+    input,
+    select {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid $bund-secondary-200;
+      border-radius: 0;
+      background-color: #ffffff;
+      color: $bund-text-800;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+  }
+
+  .bund-rl__anzahl,
+  .bund-rl__leer {
+    max-width: none;
+    margin: 0 0 0.5rem;
+    color: $bund-text-600;
+    font-size: 0.875rem;
+  }
+
+  details.bund-rl__erl {
+    max-width: none;
+    margin: 0.5rem 0 1rem;
+
+    > summary {
+      padding: 0.5rem 0;
+      font-size: 1rem;
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: minmax(10rem, max-content) 1fr;
+      gap: 0.25rem 1.5rem;
+      margin: 0;
+      font-size: 0.938rem;
+
+      @media (max-width: 767.98px) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    dt {
+      font-weight: 700;
+    }
+
+    dd {
+      margin: 0 0 0.25rem;
+    }
+  }
+
+  table.bund-rl__tabelle {
+    display: table;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 0.938rem;
+
+    th,
+    td {
+      padding: 0.625rem 0.75rem 0.625rem 0;
+      border: 0;
+      border-bottom: 1px solid $bund-secondary-100;
+      background: none;
+      box-shadow: none;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      border-bottom: 2px solid $bund-secondary-600;
+      font-size: 0.875rem;
+      font-weight: 700;
+      vertical-align: bottom;
+    }
+
+    tbody th {
+      font-weight: 400;
+    }
+
+    .bund-rl__name {
+      display: block;
+      font-weight: 700;
+    }
+
+    td a {
+      overflow-wrap: anywhere;
+    }
+
+    tbody tr,
+    tbody tr:hover {
+      background: none;
+    }
+
+    .bund-rl__ja {
+      white-space: nowrap;
+    }
+
+    .bund-rl__haken {
+      color: #007a33;
+      vertical-align: -0.2em;
+    }
+
+    tr[hidden] {
+      display: none !important;
+    }
+
+    // Sprungziele der Buchstabenleiste nicht unter dem Fensterrand
+    tr[id] {
+      scroll-margin-top: 1rem;
+    }
+  }
+
+  // Karten auf Handy und Tablet (bis 1023 px, Entscheid 3.9 A vom 09.12.2026): Adressen und E-Mails brauchen dort
+  // mehr Platz, als eine Tabelle hat
+  @media (max-width: ($bund-lg - 0.02px)) {
+    table.bund-rl__tabelle {
+      thead {
+        display: none;
+      }
+
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+      }
+
+      tr {
+        margin: 0 0 0.75rem;
+        padding: 0.75rem 1rem;
+        border: 1px solid $bund-secondary-100;
+      }
+
+      th,
+      td {
+        padding: 0.125rem 0;
+        border: 0;
+      }
+
+      tbody th {
+        padding-bottom: 0.375rem;
+        font-size: 1.063rem;
+      }
+
+      .bund-rl__name {
+        display: inline;
+      }
+
+      td {
+        display: grid;
+        grid-template-columns: 9.5rem minmax(0, 1fr);
+        gap: 0.75rem;
+
+        .bund-rl__wert {
+          display: block;
+        }
+
+        &::before {
+          content: attr(data-label);
+          color: $bund-text-600;
+          font-size: 0.875rem;
+          font-weight: 700;
+          overflow-wrap: anywhere;
+        }
+      }
+
+      .bund-rl__ja {
+        white-space: normal;
+      }
+    }
+  }
+
+  // Unter 360 px (auch Bildschirm mit 400 % Zoom) steht die Bezeichnung über dem Wert, sonst sind lange
+  // Strassennamen abgeschnitten (Entscheid 7.4 A vom 10.12.2026, WCAG 1.4.10)
+  @media (max-width: 359.98px) {
+    table.bund-rl__tabelle td {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+
+      .bund-rl__wert {
+        margin-bottom: 0.375rem;
+      }
+    }
+  }
+
+  @media print {
+    table.bund-rl__tabelle {
+      font-size: 9pt;
+    }
+  }
+}
+
+// Spaltentabelle «Aktualisierungen zur CHOP»: Farben 1:1 wie die Spaltenüberschriften im Excel-Ordner
+// (do-t-14.04.01-chopYYYY-up-NN, Blatt «Lies mich»); der Spaltenname ist vollflächig hinterlegt
+$bund-excel-farben: (
+  "orange": #f4b084,
+  "gelb": #ffd966,
+  "blau": #9bc2e6,
+  "gruen": #a9d08e,
+);
+
+@each $name, $farbe in $bund-excel-farben {
+  .td-content .bund-excel-#{$name},
+  .td-content table.bund-spalten th.bund-excel-#{$name},
+  .td-content table.bund-beispiel th.bund-excel-#{$name} {
+    background-color: $farbe;
+    color: $bund-text-900;
+  }
+}
+
+.td-content span[class^="bund-excel-"] {
+  padding: 0.063rem 0.375rem;
+  box-decoration-break: clone;
+}
+
+.td-content table.bund-spalten {
+  display: table;
+  width: 100%;
+  max-width: 62rem;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.938rem;
+
+  th,
+  td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid $bund-secondary-100;
+    box-shadow: none;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    border-bottom: 2px solid $bund-secondary-600;
+    background: none;
+    font-weight: 700;
+  }
+
+  tbody th {
+    width: 32%;
+    font-weight: 700;
+  }
+
+  tbody tr,
+  tbody tr:hover {
+    background: none;
+  }
+
+  td {
+    background: #ffffff;
+
+    p,
+    ul {
+      max-width: none;
+      margin: 0 0 0.375rem;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    thead {
+      display: none;
+    }
+
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+      width: auto;
+    }
+
+    tr {
+      margin: 0 0 0.75rem;
+    }
+
+    tbody th {
+      width: auto;
+      border-bottom: 0;
+    }
+  }
+}
+
+// Beispiel-Auszug aus der Excel-Tabelle «Aktualisierungen zur CHOP» (ersetzt die frühere Abbildung):
+// Spaltenüberschriften in den Farben der Spaltentabelle darüber ($bund-excel-farben), Zeilen wie im Excel-Ordner
+// (grau = Zeile zum Unterregister, fett = Ignore, grün = Creation, violett = Mutation, rot durchgestrichen = zu löschen)
+.td-content .bund-beispiel-scroll {
+  max-width: 62rem;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+
+  // FR/IT: elf Spalten, etwas breiter als die Spaltentabelle
+  &--breit {
+    max-width: 66rem;
+  }
+}
+
+.td-content table.bund-beispiel {
+  display: table;
+  width: 100%;
+  min-width: 40rem;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.4;
+
+  &--breit {
+    min-width: 60rem;
+    font-size: 0.75rem;
+
+    th,
+    td {
+      padding: 0.313rem 0.25rem;
+    }
+  }
+
+  th,
+  td {
+    padding: 0.375rem 0.5rem;
+    border: 1px solid $bund-secondary-100;
+    box-shadow: none;
+    text-align: left;
+    vertical-align: top;
+    hyphens: manual;
+  }
+
+  thead th {
+    border-bottom: 2px solid $bund-secondary-600;
+    font-weight: 700;
+  }
+
+  // Zeile, nbchar, Modification, Zcode, Item: nicht umbrechen (Datum/Nummer darf nach dem Bindestrich umbrechen)
+  tbody td:nth-child(n + 2):nth-child(-n + 6) {
+    white-space: nowrap;
+  }
+
+  // Beginn der Spalten einer weiteren Sprache (FR/IT)
+  .bund-beispiel__sprache {
+    border-left: 3px solid $bund-secondary-600;
+  }
+
+  tbody tr,
+  tbody tr:hover {
+    background: none;
+  }
+
+  tbody td {
+    background: #ffffff;
+  }
+
+  tr.bund-beispiel__sr td {
+    background: #d9d9d9;
+  }
+
+  tr.bund-beispiel__ignore td {
+    color: $bund-text-900;
+    font-weight: 700;
+  }
+
+  tr.bund-beispiel__creation td {
+    color: #007a33;
+  }
+
+  tr.bund-beispiel__mutation td {
+    color: #7030a0;
+  }
+
+  del {
+    color: $bund-del;
+    text-decoration: line-through;
+  }
+
+  .bund-beispiel__fett {
+    font-weight: 700;
+  }
+
+  @media print {
+    min-width: 0;
+    font-size: 7.5pt;
+  }
+}
+
+// Aufklappbarer Abschnitt im Inhalt (Design System: «Accordion»), z. B. frühere Hinweise
+.td-content details.bund-details {
+  max-width: 80%;
+  margin: 2.5rem 0 1.5rem;
+  padding: 0;
+  border-top: 1px solid $bund-secondary-100;
+  border-bottom: 1px solid $bund-secondary-100;
+  border-radius: 0;
+  background: none;
+
+  @media (max-width: 991.98px) {
+    max-width: none;
+  }
+
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 1rem 0;
+    color: $bund-text-800;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.5;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 24px;
+      height: 24px;
+      background-color: currentcolor;
+      mask: $bund-icon-chevron no-repeat center / contain;
+      transition: transform 0.2s;
+    }
+
+    &:hover {
+      color: $bund-primary-600;
+    }
+  }
+
+  &[open] {
+    padding-bottom: 1rem;
+
+    > summary::before {
+      transform: rotate(90deg);
+    }
+  }
+
+  > p,
+  > ul {
+    max-width: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Inhalt ohne linke Seitennavigation: links bündig unter den Brotkrumen, höchstens so breit
+// wie bisher neben der Seitennavigation (breite Tabellen behalten ihren Platz)
+// ---------------------------------------------------------------------------
+.td-main .row > main.layout-main:only-child .td-content {
+  max-width: 75rem;
+}
+
+// ---------------------------------------------------------------------------
+// Seitennavigation (Docsy) – nur noch auf der Webversion des KHB, dort mit dessen Inhaltsverzeichnis
+// ---------------------------------------------------------------------------
+.td-sidebar {
+  font-size: 15px;
+
+  // Docsy rückt die Seitennavigation für einen fixierten Kopf nach unten; der Kopf scrollt jetzt mit
+  @media (min-width: 768px) {
+    margin-top: 0;
+    padding-top: 24px;
+    overflow: visible;
+
+    .td-sidebar__inner {
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+    }
+  }
+
+  .td-sidebar__inner nav.td-sidebar-nav {
+    .ul-0,
+    .ul-1,
+    .ul-2,
+    .ul-3,
+    .ul-4 {
+      li a {
+        padding: 10px 12px !important;
+        color: $bund-text-800 !important;
+        line-height: 1.4;
+        text-decoration: none;
+        border-bottom: 1px solid $bund-text-200 !important;
+        border-left: 3px solid transparent;
+
+        &:hover,
+        &:active {
+          background-color: $bund-secondary-50;
+          border-left: 3px solid $bund-text-300;
+        }
+      }
+
+      li.active-path > a {
+        font-weight: 400;
+        background-color: transparent;
+        border-left: 3px solid transparent;
+      }
+
+      li.active-path > a.active,
+      li > a.active {
+        font-weight: 700;
+        background-color: $bund-secondary-50;
+        border-left: 3px solid $bund-primary-600;
+      }
+    }
+
+    .ul-2 li a {
+      padding-left: 28px !important;
+    }
+
+    .ul-3 li a {
+      padding-left: 40px !important;
+    }
+
+    .ul-4 li a {
+      padding-left: 52px !important;
+    }
+  }
+}
+
+// Webversion KHB: links nur das Inhaltsverzeichnis des Handbuchs unter seinem Titel,
+// die Website-Navigation steckt in der Hauptnavigation
+.td-sidebar.bund-khb-aside .td-sidebar__inner nav.td-sidebar-nav .ul-0 {
+  ul {
+    margin: 0;
+    padding-left: 0 !important;
+  }
+
+  li a.td-sidebar-link:not(.active) {
+    display: none !important;
+  }
+
+  // Titel des Handbuchs über dem Inhaltsverzeichnis (statt eines aktiven Navigationseintrags)
+  li.active-path > a.td-sidebar-link.active,
+  li > a.td-sidebar-link.active {
+    padding: 0 12px 12px !important;
+    font-size: 1.063rem;
+    background-color: transparent;
+    border-bottom: 1px solid $bund-text-300 !important;
+    border-left: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Share-Bar mit Druckknopf (Design System: «share-bar», «btn--bare», Symbol «Printer»)
+// ---------------------------------------------------------------------------
+// bündig mit dem Textblock (Docsy begrenzt Titel und Absätze ab 992 px auf 80 %)
+.bund-sharebar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 -8px 4px 0;
+
+  @media (min-width: 992px) {
+    max-width: 80%;
+  }
+}
+
+// leerer Absatz bzw. Block, der früher den Druckknopf rechts ausrichtete
+// (<p style="text-align: right;">{{<printButton>}} oder <div style="text-align: right;">{{<printButton>}}</div>)
+.td-content > p:empty,
+.td-content > div[style*="text-align"]:empty {
+  display: none;
+}
+
+.bund-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: $bund-secondary-800;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+
+  &:hover {
+    color: $bund-primary-600;
+  }
+
+  &__icon {
+    width: 28px;
+    height: 28px;
+    fill: currentcolor;
+
+    @media (min-width: $bund-md) {
+      width: 32px;
+      height: 32px;
+    }
+
+    @media (min-width: $bund-lg) {
+      width: 36px;
+      height: 36px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Webversion KHB 2027 im Schriftbild der Website
+// Schnitte und Farben stellt der Shortcode «kodierungshandbuch» um (Regular/Bold, Farben des Design Systems);
+// hier folgen Schriftgrössen und Titel. Das Handbuch bringt sein Stylesheet mit, daher `.td-content .khb`.
+// ---------------------------------------------------------------------------
+.td-content .khb {
+  --font-text: #{$font-family-sans-serif};
+
+  color: $bund-text-800;
+  font-size: 1rem;
+  line-height: 1.5;
+
+  @media (min-width: $bund-xl) {
+    font-size: 1.125rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    font-size: 1.25rem;
+  }
+
+  // Titel des Handbuchs (Startseite) wie der Seitentitel der Website
+  h1 {
+    color: $bund-text-800;
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: normal;
+    line-height: 1.25;
+
+    @media (min-width: $bund-lg) {
+      font-size: 2rem;
+    }
+
+    @media (min-width: $bund-xl) {
+      font-size: 2.5rem;
+    }
+  }
+
+  // Titel der Handbuchseiten nach Stufe wie im Design System (Entscheid C1 A vom 10.12.2026): Kapitel (h2, z. B. «D01g
+  // Symptome») wie «Titel 2» 22/26/32/40 px, Regeln (h3.haeng3, z. B. «SD0402n») wie «Titel 3» 20/22/26/32 px
+  h2:not(.ohne-nr) {
+    color: $bund-text-800;
+    font-size: 1.375rem;
+    line-height: 1.25;
+
+    @media (min-width: $bund-lg) {
+      font-size: 1.625rem;
+    }
+
+    @media (min-width: $bund-xl) {
+      font-size: 2rem;
+    }
+
+    @media (min-width: $bund-3xl) {
+      font-size: 2.5rem;
+    }
+  }
+
+  h3.haeng3 {
+    color: $bund-text-800;
+    font-size: 1.25rem;
+    line-height: 1.25;
+
+    @media (min-width: $bund-lg) {
+      font-size: 1.375rem;
+    }
+
+    @media (min-width: $bund-xl) {
+      font-size: 1.625rem;
+    }
+
+    @media (min-width: $bund-3xl) {
+      font-size: 2rem;
+    }
+  }
+
+  // Zwischentitel der Startseite («Aktualisierung und Gültigkeit»)
+  h3.untertitel {
+    color: $bund-text-800;
+    font-weight: 700;
+  }
+
+  // Querverweise: Hover in der Linkfarbe der Website
+  a.kd:hover,
+  a.renvoi:hover,
+  .seitennav a:hover {
+    color: $bund-primary-600;
+  }
+}
+
+// Navigation des Handbuchs links: Schrift wie die Menüs der Website
+.bund-khb-aside .khb-nav {
+  font-size: 15px;
+}
+
+// ---------------------------------------------------------------------------
+// Contact Section (Design System: ContactSection.vue, Contact.vue; Entscheide 5.1 und 5.2 A vom 10.12.2026):
+// hellgrau, 56 / 80 / 128 px Abstand, Titel wie section__title, Inhalt ab 1280 px in 10 von 12 Spalten
+// (container__center--md), zwei Spalten ab 768 px, Links mit Icon rot (btn--link).
+// ---------------------------------------------------------------------------
+.bund-kontakt {
+  @include bund-raster-gap;
+
+  padding: 56px 0;
+  color: $bund-text-800;
+  font-size: 1rem;
+  line-height: 1.5;
+  background-color: $bund-secondary-50;
+
+  @media (min-width: $bund-lg) {
+    padding: 80px 0;
+  }
+
+  @media (min-width: $bund-xl) {
+    font-size: 1.125rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    padding: 128px 0;
+    font-size: 1.25rem;
+  }
+
+  // container__center--md: Spalten 2 bis 11 des Rasters (ohne Abstände, wie container--grid)
+  &__inhalt {
+    @media (min-width: $bund-xl) {
+      width: calc(100% * 10 / 12);
+      margin-left: calc(100% / 12);
+    }
+  }
+
+  &__titel {
+    margin: 0;
+    padding-bottom: 40px;
+    color: $bund-text-800;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+
+    @media (min-width: $bund-lg) {
+      font-size: 1.625rem;
+    }
+
+    @media (min-width: $bund-xl) {
+      font-size: 2rem;
+    }
+
+    @media (min-width: $bund-3xl) {
+      font-size: 2.5rem;
+    }
+  }
+
+  &__spalten {
+    display: grid;
+    gap: var(--bund-gap);
+
+    @media (min-width: $bund-md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__spalte > * {
+    margin: 0;
+  }
+
+  &__spalte > * + * {
+    margin-top: 16px;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  &__liste {
+    padding: 0;
+    list-style: none;
+
+    li + li {
+      margin-top: 12px;
+    }
+  }
+
+  // Link mit Icon (btn--link btn--icon-left, Icon 32 px)
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 8px 8px 0;
+    color: $bund-primary-600;
+    font-weight: 400;
+    line-height: 1.25;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.15s;
+
+    @media (min-width: $bund-xl) {
+      min-height: 48px;
+    }
+
+    @media (min-width: $bund-3xl) {
+      min-height: 52px;
+    }
+
+    &::before {
+      content: "";
+      position: relative;
+      right: 2px;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      margin: -6px 4px -6px 0; // das Icon bestimmt die Höhe nicht (im Design System height: 100 %)
+      background-color: currentcolor;
+      mask: $bund-icon-mail no-repeat center / contain;
+    }
+
+    &--extern::before {
+      mask-image: $bund-icon-extern;
+    }
+
+    &:visited {
+      color: $bund-primary-600;
+    }
+
+    &:hover {
+      color: $bund-primary-700;
+      text-decoration: none;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Fusszeile wie «Footer Information» und «Footer Navigation» des Design Systems (Entscheide 5.3 und 5.4 A
+// vom 10.12.2026), nachgemessen bei 390 bis 1920 px
+// ---------------------------------------------------------------------------
+.viewport .layout-wrapper footer.bund-footer {
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1.5;
+
+  @media (min-width: $bund-xl) {
+    font-size: 1.125rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    font-size: 1.25rem;
+  }
+}
+
+.bund-footer {
+  &__main {
+    padding: 56px 0;
+    background-color: $bund-secondary-600;
+
+    @media (min-width: $bund-lg) {
+      padding: 80px 0;
+    }
+
+    @media (min-width: $bund-3xl) {
+      padding: 128px 0;
+    }
+  }
+
+  // Einträge untereinander (64 px Abstand), ab 1024 px Raster mit 3, ab 1280 px mit 4 Spalten
+  &__grid {
+    display: grid;
+    gap: 64px;
+
+    @media (min-width: $bund-lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (min-width: $bund-xl) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  // «Weitere Informationen» ab 1280 px doppelt breit (footer-information__entry--big)
+  &__entry--links {
+    @media (min-width: $bund-xl) {
+      grid-column: span 2 / span 2;
+    }
+  }
+
+  &__title {
+    margin: 0 0 24px;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.25;
+
+    @media (min-width: $bund-lg) {
+      margin-bottom: 40px;
+      font-size: 1.375rem;
+    }
+
+    @media (min-width: $bund-xl) {
+      font-size: 1.625rem;
+    }
+
+    @media (min-width: $bund-3xl) {
+      font-size: 2rem;
+    }
+  }
+
+  p {
+    margin: 0 0 12px;
+    color: #ffffff;
+
+    @media (min-width: $bund-xl) {
+      margin-bottom: 16px;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // Links in zwei Spalten: ab 640 px nebeneinander, 1024–1279 px untereinander, ab 1280 px nebeneinander
+  &__links {
+    display: flex;
+    flex-direction: column;
+    margin-top: -16px;
+
+    @media (min-width: $bund-sm) {
+      flex-direction: row;
+      gap: 64px;
+    }
+
+    @media (min-width: $bund-lg) {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    @media (min-width: $bund-xl) {
+      flex-direction: row;
+      gap: 64px;
+    }
+  }
+
+  &__list {
+    flex: 1 1 0%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Link der Liste (footer__link): beim Darüberfahren dunkle Fläche, nicht unterstrichen
+  &__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 8px;
+    color: #ffffff;
+    text-decoration: none;
+    border-bottom: 1px solid $bund-secondary-300;
+    transition: background-color 0.15s;
+
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background-color: currentcolor;
+      mask: $bund-icon-arrow no-repeat center / contain;
+    }
+
+    &:visited {
+      color: #ffffff;
+    }
+
+    &:hover {
+      color: #ffffff;
+      text-decoration: none;
+      background-color: $bund-secondary-700;
+    }
+  }
+
+  // Footer Navigation: 12 / 14 / 16 px, beim Darüberfahren hellgrau
+  &__bottom {
+    font-size: 0.75rem;
+    background-color: $bund-secondary-700;
+
+    @media (min-width: $bund-xl) {
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: $bund-3xl) {
+      font-size: 1rem;
+    }
+  }
+
+  &__bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  &__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: $bund-sm) {
+      gap: 0 16px;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 0;
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.15s;
+
+      &:visited {
+        color: #ffffff;
+      }
+
+      &:hover {
+        color: $bund-text-300;
+        text-decoration: none;
+      }
+    }
+  }
+
+  &__version {
+    color: $bund-secondary-200;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Knopf «Nach oben» wie «Back to top» des Design Systems (Entscheid C6 A vom 10.12.2026; gleich im Kodierungshandbuch):
+// quadratisch mit Rundung 2 px, 44/48/64 px, ohne Rahmen, Schatten «lg» (beim Darüberfahren «xl»), Pfeil halb so gross
+// wie der Knopf, grau #46596b, rot beim Darüberfahren
+// ---------------------------------------------------------------------------
+@mixin bund-back-to-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background-color: #ffffff;
+  color: $bund-secondary-500;
+  box-shadow: 0 2px 6px -1px rgb(0, 0, 0, 6%), 0 5px 20px -3px rgb(0, 0, 0, 8%);
+  cursor: pointer;
+
+  svg {
+    width: 50%;
+    height: 50%;
+  }
+
+  &:hover {
+    color: $bund-primary-600;
+    box-shadow: 0 6px 10px -5px rgb(0, 0, 0, 6%), 0 15px 25px -3px rgb(0, 0, 0, 9%);
+  }
+
+  @media (min-width: $bund-lg) {
+    width: 48px;
+    height: 48px;
+  }
+
+  @media (min-width: $bund-xl) {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.bund-nach-oben {
+  @include bund-back-to-top;
+
+  // --nach-oben-fuss: sichtbare Höhe des Fussbereichs (bund-navigation.js), damit der Knopf darüber bleibt
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + var(--nach-oben-fuss, 0px));
+  z-index: 40;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @media (min-width: $bund-lg) {
+    right: 32px;
+    bottom: calc(32px + var(--nach-oben-fuss, 0px));
+  }
+}
+
+// Kodierungshandbuch: eigener Knopf in der Ecke unten rechts (static/kdh27), gleich gestaltet
+body .khb-nach-oben {
+  @include bund-back-to-top;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Druck: nur Logo und Inhalt
+// ---------------------------------------------------------------------------
+@media print {
+  .bund-topbar,
+  .bund-header__right,
+  .bund-mainnav,
+  .bund-drawer-backdrop,
+  .bund-breadcrumb,
+  .bund-footer__main {
+    display: none !important;
+  }
+
+  .bund-header {
+    padding: 0 0 12px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Fokus wie im Design System der Bundesverwaltung (Entscheid 09.12.2026, WCAG 1.4.11 und 2.4.7):
+// ein Ring von 2 px in Violett auf allen Bedienelementen der Website (4.52:1 auf Weiss), auf dunklen Flächen
+// in hellem Violett (5.53:1 auf #2f4356). Er ersetzt die bisherigen Fokusdarstellungen (Unterstreichung,
+// Fläche, Rahmen). Seit dem Entscheid C10 A vom 10.12.2026 gilt er auch im eingebetteten Kodierungshandbuch
+// (statt dessen dunkelblauem Rahmen; Links färben sich beim Fokus nicht mehr rot).
+// ---------------------------------------------------------------------------
+:focus-visible {
+  outline: 2px solid $bund-focus !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+
+// Überschriften, die das Handbuch beim Blättern für Screenreader in den Fokus setzt (tabindex="-1"), bleiben wie bisher
+// ohne Ring (static/kdh27: «outline: none»)
+.khb :is(h1, h2, h3)[tabindex="-1"]:focus-visible {
+  outline: none !important;
+}
+
+// Bootstrap zeichnet beim Fokus zusätzlich einen Schatten um Felder und Knöpfe
+.form-control:focus:not(.khb *),
+.btn:focus:not(.khb *) {
+  box-shadow: none;
+}
+
+.bund-skip-link:focus-visible,
+:is(.bund-topbar, .bund-behoerden, .bund-footer, .bund-mainnav__zusatz--topbar) :focus-visible:not(.khb *) {
+  outline-color: $bund-focus-dunkel !important;
+}
+
+// KHB-Seite: Das Handbuch ist seit dem 09.12.2026 als div statt als zweites main eingebettet (WCAG 1.3.1).
+// Es behält die Abstände, die es bisher als main von Docsy erhielt (Darstellung des KHB unverändert).
+.viewport .layout-wrapper .td-main .content-wrapper .khb-main {
+  padding: 24px 16px 64px;
+
+  // Handy: bündig mit Kopf und Text der übrigen Seiten (Entscheid 3.7 A vom 09.12.2026; static/kdh27 unverändert)
+  @media (max-width: ($bund-md - 0.02px)) {
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+// Symbole des Design Systems im eingebetteten Kodierungshandbuch (Entscheide I1 A und I2 A vom 10.12.2026; Shortcode
+// kodierungshandbuch, Partial khb-ds-icon): fein wie im Design System, Farbe des Knopfs bzw. Links; static/kdh27 unverändert
+svg.khb-ds {
+  flex: none;
+  fill: currentcolor;
+}
+
+.khb .khb-pfad .sep svg.khb-ds {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+}
+
+.khb .seitennav svg.khb-ds,
+.khb .khb-werkzeug a svg.khb-ds,
+.khb-fn-box a svg.khb-ds {
+  vertical-align: -0.25em;
+}
+
+// Bestätigung «kopiert» und Anker an Überschriften: Checkmark und Link des Design Systems statt «✓» und «#»
+body .khb-kode-kopie.ok::before,
+body .khb .khb-anker.ok::before,
+body .khb .khb-anker::before {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentcolor;
+  vertical-align: -0.15em;
+  content: "";
+  mask: $bund-icon-checkmark no-repeat center / contain;
+}
+
+body .khb .khb-anker:not(.ok)::before {
+  mask-image: $bund-icon-link;
+}
+
+// ---------------------------------------------------------------------------
+// Kodierungshandbuch 2027 im Design System (Entscheide C2–C9 A, C8 B und C11 A vom 10.12.2026; Titel C1 und Fokus C10
+// weiter oben, «Nach oben» C6 bei .bund-nach-oben). Nur die Einbettung ist betroffen; static/kdh27 bleibt unverändert.
+// ---------------------------------------------------------------------------
+
+// Knöpfe (C2 A): «Button» des Design Systems, Grösse «klein» (34/40/44 px, Schrift 14/16/18 px, Rundung 2 px)
+@mixin bund-khb-knopf {
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+  min-height: 34px;
+  height: auto;
+  padding: 0 16px;
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1rem;
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  @media (min-width: $bund-xl) {
+    min-height: 40px;
+    font-size: 1rem;
+    line-height: 1.25rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    min-height: 44px;
+    font-size: 1.125rem;
+  }
+}
+
+// «outline»: rot umrandet, dunkler beim Darüberfahren; inaktiv grau
+@mixin bund-khb-outline {
+  border: 1px solid $bund-primary-600;
+  background-color: #ffffff;
+  color: $bund-primary-600;
+
+  &:hover {
+    border-color: $bund-primary-700;
+    background-color: #ffffff;
+    color: $bund-primary-700;
+  }
+
+  &:disabled {
+    border-color: $bund-secondary-200;
+    color: $bund-secondary-300;
+    cursor: default;
+  }
+}
+
+// «bare»: ohne Rahmen, dunkel, rot beim Darüberfahren
+@mixin bund-khb-bare {
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: $bund-secondary-800;
+
+  &:hover {
+    border: 0;
+    color: $bund-primary-600;
+  }
+}
+
+// Blättern in der Werkzeugleiste (outline); auf dem Handy blendet das Handbuch diese Knöpfe aus (Leiste oben)
+.td-content .khb .khb-wz-knoepfe a.khb-wz-blatt {
+  @include bund-khb-knopf;
+  @include bund-khb-outline;
+
+  display: inline-flex;
+
+  @media (max-width: ($bund-md - 0.02px)) {
+    display: none;
+  }
+}
+
+// Link kopieren und Drucken (bare); «kopiert» bleibt grün wie bisher
+.td-content .khb .khb-wz-knoepfe button {
+  @include bund-khb-knopf;
+  @include bund-khb-bare;
+
+  display: inline-flex;
+
+  &.ok {
+    color: #1d7a46;
+  }
+}
+
+// Vorherige und nächste Änderung (outline, nur Symbol)
+.td-content .khb .khb-aend-hinweis button {
+  @include bund-khb-knopf;
+  @include bund-khb-outline;
+
+  display: inline-flex;
+  min-width: 34px;
+  padding: 0 0.625em;
+
+  @media (min-width: $bund-xl) {
+    min-width: 40px;
+  }
+}
+
+// Trefferleiste der Suche unten rechts: vor/zurück (outline, nur Symbol), schliessen (bare)
+body .khb-fix-unten .khb-treffer button {
+  @include bund-khb-knopf;
+
+  display: inline-flex;
+  min-width: 34px;
+
+  &:not(.zu) {
+    @include bund-khb-outline;
+
+    padding: 0 0.625em;
+  }
+
+  &.zu {
+    @include bund-khb-bare;
+  }
+
+  @media (min-width: $bund-xl) {
+    min-width: 40px;
+  }
+}
+
+// Leiste auf dem Handy (outline, Grösse «normal» 44 px, Schrift 16 px)
+.td-content .khb .khb-mobilbar button {
+  @include bund-khb-knopf;
+  @include bund-khb-outline;
+
+  display: inline-flex;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 1rem;
+  line-height: 1.25rem;
+
+  &.khb-mb-blatt {
+    padding: 0;
+  }
+}
+
+// Werkzeugleiste so breit wie der Text: Das Handbuch rechnet die Zeilenlänge (--zeile, 50em) in der kleineren Schrift
+// der Leiste (0.8em), die Leiste endete darum bei 720 statt 900 px. Mit den Knöpfen des CD Bund (C2) bliebe dem Pfad
+// sonst zu wenig Platz.
+.td-content .khb .khb-seite > .khb-werkzeug {
+  max-width: calc(var(--zeile, 1000em) / 0.8);
+}
+
+// Bleiben dem Pfad neben den Knöpfen weniger als 14em (z. B. bei 768 und 1024 px), stehen die Knöpfe auf der nächsten Zeile
+.td-content .khb .khb-werkzeug .khb-pfad {
+  flex: 1 1 14em;
+}
+
+// Pfad in der Werkzeugleiste wie die Brotkrumen (C3 A): 14 px, grau #6b7280, ohne Unterstreichung, rot beim Darüberfahren
+.td-content .khb .khb-pfad,
+.td-content .khb .khb-pfad a,
+.td-content .khb .khb-pfad .sep {
+  color: $bund-text-500;
+  font-size: 0.875rem;
+  line-height: 1.43;
+  text-decoration: none;
+}
+
+.td-content .khb .khb-pfad a:hover {
+  color: $bund-primary-600;
+  text-decoration: none;
+}
+
+// Suchfeld wie das Suchfeld im Kopf (C4 A): 44 px, Lupe links, 16 px, Rahmen #d1d5db (beim Fokus #2f4356 und Ring);
+// «Zurücksetzen» 44 × 44 px. Liegt in der Navigation links bzw. im Inhaltsverzeichnis auf dem Handy (#td-section-nav).
+#td-section-nav .khb .khb-suche {
+  &::before {
+    position: absolute;
+    top: 11px;
+    left: 10px;
+    z-index: 2;
+    width: 22px;
+    height: 22px;
+    background-color: $bund-text-800;
+    content: "";
+    mask: $bund-icon-search no-repeat center / contain;
+    pointer-events: none;
+  }
+
+  input {
+    height: 44px;
+    padding: 0 12px 0 2.5rem;
+    border: 1px solid $bund-text-300;
+    border-radius: 0;
+    background-color: #ffffff;
+    color: $bund-text-800;
+    font-size: 1rem;
+    box-shadow: none;
+    text-overflow: ellipsis;
+
+    &::placeholder {
+      color: $bund-text-500;
+    }
+
+    &:focus {
+      border-color: $bund-secondary-600;
+    }
+  }
+
+  // Platz rechts nur, solange «Zurücksetzen» sichtbar ist (sonst bleibt der Platzhalter ganz lesbar)
+  &:has(.leeren:not([hidden])) input {
+    padding-right: 44px;
+  }
+
+  .leeren {
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: $bund-secondary-800;
+    transform: none;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &:hover {
+      color: $bund-primary-600;
+    }
+  }
+}
+
+// Trefferliste: Anzahl und Pfad grau #6b7280 statt #888 (4.8:1 statt 3.5:1, WCAG 1.4.3; C4 A und C11 A)
+#td-section-nav .khb .suchtreffer :is(.anzahl, .tr-pfad) {
+  color: $bund-text-500;
+}
+
+// «Auf dieser Seite» (C5 A): 14 px (16 px ab 1920 px), Text #1f2937; aktueller Abschnitt fett mit roter Linie
+// wie in der Navigation links; rot beim Darüberfahren
+body .khb-aufseite {
+  border-left-color: $bund-secondary-100;
+  color: $bund-text-800;
+  font-size: 0.875rem;
+
+  @media (min-width: $bund-3xl) {
+    font-size: 1rem;
+  }
+
+  .kopf {
+    color: $bund-text-800;
+    font-weight: 700;
+  }
+
+  li {
+    position: relative;
+  }
+
+  a {
+    color: $bund-text-800;
+
+    &:hover {
+      color: $bund-primary-600;
+    }
+  }
+
+  a.jetzt {
+    color: $bund-text-800;
+    font-weight: 700;
+
+    // über der Linie links (Rahmen der Spalte 1 px, Abstand 1em)
+    &::before {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      left: calc(-1em - 1px);
+      width: 3px;
+      background-color: $bund-primary-600;
+      content: "";
+    }
+  }
+}
+
+// Kontrollkästchen «Grüne Markierungen anzeigen» (C7 A): Checkbox des Design Systems
+.td-content .khb input[type="checkbox"] {
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  min-height: 0;
+  margin: 0 0.5rem 0 0;
+  padding: 0;
+  border: 1px solid $bund-text-500;
+  border-radius: 1px;
+  background: #ffffff no-repeat center;
+  box-shadow: 0 1px 2px 0 rgb(0, 0, 0, 6%), 0 1px 5px 0 rgb(0, 0, 0, 8%);
+  vertical-align: -0.08em;
+  appearance: none;
+
+  &:checked {
+    border-color: $bund-text-700;
+    background-color: $bund-text-700;
+    background-image: $bund-icon-haken;
+  }
+}
+
+// Buchstabenleiste im Alphabetischen Verzeichnis (C8 B): «Badge» des Design Systems (grau, rund, 16 px), dunkel beim
+// Darüberfahren; Innenabstand 0.5em statt 1em, damit die stehende Leiste nicht mehr Zeilen braucht als bisher
+.td-content .khb .khb-az {
+  gap: 6px;
+  padding-top: 0.6em;
+  padding-bottom: 0.8em;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2em;
+    padding: 0.219em 0.5em;
+    border-radius: 9999px;
+    background-color: $bund-secondary-100;
+    color: $bund-text-800;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5rem;
+    text-decoration: none;
+
+    &:hover {
+      background-color: $bund-text-800;
+      color: #f3f4f6;
+    }
+  }
+}
+
+// Fenster der Fussnote und Hinweise (C9 A): «Popover» des Design Systems – Fläche #f0f4f7, ohne Rahmen, Rundung 3 px,
+// Schatten «lg», «Schliessen» oben rechts; das Fenster bleibt beim Verweis
+body .khb-fn-box,
+body .khb-tip {
+  padding: 16px 44px 16px 16px;
+  border: 0;
+  border-radius: 3px;
+  background-color: $bund-secondary-50;
+  color: $bund-text-800;
+  box-shadow: 0 2px 6px -1px rgb(0, 0, 0, 6%), 0 5px 20px -3px rgb(0, 0, 0, 8%);
+}
+
+body .khb-tip {
+  padding-right: 16px;
+}
+
+body .khb-fn-box .zu {
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: $bund-secondary-800;
+
+  &:hover {
+    color: $bund-primary-600;
+  }
+}
+
+body .khb-fn-box a {
+  color: $bund-secondary-600;
+}
+
+// Barrierefreiheit (C11 A, WCAG 4.1.2 und 1.4.1): Auf dem Handy zeigen «Link kopieren» und «Drucken» nur das Symbol;
+// die Beschriftung bleibt für Screenreader (unsichtbar statt ausgeblendet). Verweise im Alphabetischen Verzeichnis
+// unterstrichen wie die übrigen Links des Handbuchs.
+@media (max-width: ($bund-md - 0.02px)) {
+  .td-content .khb .khb-werkzeug .khb-wz-knoepfe span {
+    position: absolute;
+    display: inline;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.td-content .khb .ix-verzeichnis .ix-stellen a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+// KHB auf dem Handy, Französisch: Die Leiste «Sommaire / Rechercher» des Handbuchs ist unter 390 px breiter als der
+// Bildschirm. Knöpfe ohne Symbol, engere Abstände (Entscheid 7.6 A vom 10.12.2026, WCAG 1.4.10; static/kdh27 unverändert).
+@media (max-width: 389.98px) {
+  html[lang="fr"] .td-content .khb .khb-mobilbar {
+    gap: 0.25em;
+
+    button {
+      min-width: 0;
+      padding: 0 0.25em;
+    }
+
+    // nur die Symbole in «Sommaire» und «Rechercher»; die Pfeile zum Blättern bleiben (Icons des CD Bund, Entscheid I1)
+    :is(.khb-mb-inhalt, .khb-mb-suche) svg {
+      display: none;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// FAQ als Akkordeon des Design Systems (Accordion, Entscheide 6.1–6.3 A vom 10.12.2026), nachgemessen bei 390 bis
+// 1920 px: Linie oben und unten (#acb4bd), Knopf über die ganze Breite (12/8 px, ab 1544 px 20/12 px), Nummer und
+// Titel fett in 16 px, Pfeil «ChevronDown» rechts (28/32/36 px), dreht beim Öffnen. Beim Darüberfahren rot #d8232a
+// statt #e53940 des Storybooks (Kontrast 5.0:1 statt 4.2:1, Entscheid 6.2 A); neue FAQ behalten die grüne Nummer.
+// ---------------------------------------------------------------------------
+.td-content .bund-akk {
+  margin: 0;
+  border-top: 1px solid $bund-secondary-200;
+  scroll-margin-top: 16px;
+
+  &:not(:has(+ .bund-akk)) {
+    border-bottom: 1px solid $bund-secondary-200;
+  }
+}
+
+.td-content .bund-akk__kopf {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.td-content .bund-akk__knopf {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 12px 8px;
+  border: 0;
+  background: none;
+  color: $bund-text-800;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  @media (min-width: $bund-2xl) {
+    padding: 20px 12px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: $bund-primary-600;
+      text-decoration: none;
+    }
+  }
+
+  // Gelöschte FAQ (Parameter removed): durchgestrichen in der Farbe der Streichungen (Entscheid 1.2 B)
+  &.crossed-out-text .bund-akk__titel {
+    color: $bund-primary-700;
+    text-decoration: line-through;
+  }
+}
+
+.bund-akk__titel {
+  display: grid;
+  grid-template-columns: minmax(4.25rem, max-content) minmax(0, 1fr);
+  padding: 4px 16px 4px 0;
+  font-size: 1rem;
+
+  @media (min-width: $bund-lg) {
+    padding-right: 24px;
+  }
+
+  @media (min-width: $bund-2xl) {
+    padding-right: 32px;
+  }
+}
+
+.bund-akk__nr {
+  padding-right: 8px;
+  white-space: nowrap;
+}
+
+.bund-akk__pfeil {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  background-color: currentcolor;
+  mask: $bund-icon-chevron-down no-repeat center / contain;
+  transition: transform 0.2s;
+
+  @media (min-width: $bund-md) {
+    width: 32px;
+    height: 32px;
+  }
+
+  @media (min-width: $bund-lg) {
+    width: 36px;
+    height: 36px;
+  }
+
+  [aria-expanded="true"] > & {
+    transform: rotate(180deg);
+  }
+}
+
+.td-content .collapsible-block .bund-akk__inhalt {
+  margin: 0;
+  padding: 16px 8px 40px;
+
+  @media (min-width: $bund-2xl) {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
+
+// Knopf «Alle erweitern» wie «Button outline» des Design Systems, klein (min-height 34/40/44 px, Schrift 14/16/18 px)
+.td-content .bund-alle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  margin: 0;
+  padding: 0 12px 0 16px;
+  border: 1px solid $bund-primary-600;
+  border-radius: 2px;
+  background: none;
+  color: $bund-primary-600;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+
+  @media (min-width: $bund-lg) {
+    line-height: 1.25rem;
+  }
+
+  @media (min-width: $bund-xl) {
+    min-height: 40px;
+    font-size: 1rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    min-height: 44px;
+    font-size: 1.125rem;
+  }
+
+  &:hover {
+    border-color: $bund-primary-700;
+    color: $bund-primary-700;
+    text-decoration: none;
+  }
+}
+
+.bund-alle__pfeil {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  background-color: currentcolor;
+  mask: $bund-icon-chevron-down no-repeat center / contain;
+  transition: transform 0.2s;
+
+  .bund-alle--offen > & {
+    transform: rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-content .bund-akk__knopf,
+  .bund-akk__pfeil,
+  .bund-alle__pfeil {
+    transition: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Trefferseite der Suche wie «Search Results» des Design Systems (Entscheid 6.4 A vom 10.12.2026): Fläche #f0f4f7
+// über die ganze Breite mit Titel (26/32/40/48 px) und grossem Suchfeld (64 px hoch, 80 % ab 1024, 2/3 ab 1280 px),
+// darunter Anzahl (Linie #828e9a) und Treffer als Karten «list» (Linie #acb4bd, Inhalt 4/5 ab 640 px).
+// ---------------------------------------------------------------------------
+.td-content.bund-suchseite {
+  max-width: none !important;
+
+  // Fläche direkt unter Navigation bzw. Brotkrumen wie die Hub-Seite; unten ohne zusätzlichen Abstand von main
+  margin-top: -24px;
+  margin-bottom: -64px;
+}
+
+.td-content .bund-suchkopf {
+  position: relative;
+  isolation: isolate;
+  padding: 56px 0;
+
+  @media (min-width: $bund-lg) {
+    padding: 80px 0;
+  }
+
+  @media (min-width: $bund-3xl) {
+    padding: 128px 0;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    background-color: $bund-secondary-50;
+  }
+}
+
+.td-content .bund-suchkopf__titel {
+  margin: 0;
+  color: $bund-text-800;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.25;
+
+  @media (min-width: $bund-lg) {
+    font-size: 2rem;
+  }
+
+  @media (min-width: $bund-xl) {
+    font-size: 2.5rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    font-size: 3rem;
+  }
+}
+
+.bund-suchfeld {
+  position: relative;
+  height: 4rem;
+  margin-top: 16px;
+
+  @media (min-width: $bund-md) {
+    margin-top: 24px;
+  }
+
+  @media (min-width: $bund-lg) {
+    width: 80%;
+  }
+
+  @media (min-width: $bund-xl) {
+    width: calc(200% / 3);
+  }
+
+  @media (min-width: $bund-2xl) {
+    margin-top: 32px;
+  }
+}
+
+.bund-suchfeld__eingabe {
+  width: 100%;
+  height: 100%;
+  padding: 0 4rem 0 1rem;
+  border: 1px solid $bund-secondary-300;
+  border-radius: 2px;
+  background-color: #ffffff;
+  color: $bund-text-800;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  appearance: none;
+
+  &::-webkit-search-cancel-button,
+  &::-webkit-search-decoration {
+    appearance: none;
+  }
+}
+
+.bund-suchfeld__knopf {
+  display: flex;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $bund-text-800;
+  cursor: pointer;
+
+  &:hover {
+    color: $bund-primary-600;
+  }
+}
+
+.bund-suchfeld__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: currentcolor;
+  mask: $bund-icon-search no-repeat center / contain;
+}
+
+.td-content .bund-treffer {
+  padding: 56px 0;
+
+  @media (min-width: $bund-lg) {
+    padding: 80px 0;
+  }
+
+  @media (min-width: $bund-3xl) {
+    padding: 128px 0;
+  }
+}
+
+.td-content .bund-treffer__anzahl {
+  margin: 0;
+
+  // nur per Skript fokussiert (damit die Anzahl vorgelesen wird), kein Bedienelement: ohne Fokusring
+  &:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  padding: 16px 0 8px;
+  border-bottom: 1px solid $bund-secondary-300;
+  font-size: 0.875rem;
+
+  @media (min-width: $bund-sm) {
+    padding: 24px 0 12px;
+  }
+
+  @media (min-width: $bund-xl) {
+    font-size: 1rem;
+  }
+
+  @media (min-width: $bund-2xl) {
+    padding: 32px 0 16px;
+  }
+
+  @media (min-width: $bund-3xl) {
+    font-size: 1.125rem;
+  }
+}
+
+.td-content .bund-treffer__tipp {
+  margin: 16px 0 0;
+}
+
+.td-content .bund-treffer__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.td-content .bund-treffer__eintrag {
+  position: relative;
+  margin: 0;
+  padding: 16px 4px;
+  border-bottom: 1px solid $bund-secondary-200;
+
+  @media (min-width: $bund-lg) {
+    padding: 24px 4px;
+  }
+
+  @media (min-width: $bund-2xl) {
+    padding: 32px 4px;
+  }
+
+  &:has(.bund-treffer__link:focus-visible) {
+    outline: 2px solid $bund-focus;
+    outline-offset: 2px;
+  }
+}
+
+.bund-treffer__inhalt {
+  @media (min-width: $bund-sm) {
+    width: 80%;
+  }
+}
+
+.td-content .bund-treffer__pfad {
+  margin: 0 0 8px;
+  color: $bund-text-500;
+  font-size: 0.875rem;
+
+  @media (min-width: $bund-xl) {
+    font-size: 1rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    font-size: 1.125rem;
+  }
+}
+
+.td-content .bund-treffer__titel {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.375;
+
+  @media (min-width: $bund-xl) {
+    font-size: 1.25rem;
+  }
+
+  @media (min-width: $bund-3xl) {
+    font-size: 1.375rem;
+  }
+}
+
+.td-content .bund-treffer .bund-treffer__link {
+  color: $bund-text-800;
+  text-decoration: none;
+  transition: color 0.2s;
+
+  // die ganze Karte ist anklickbar
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &:hover {
+    color: $bund-primary-700;
+  }
+
+  &:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+
+.td-content .bund-treffer__eintrag:hover .bund-treffer__link {
+  color: $bund-primary-700;
+}
+
+.td-content .bund-treffer__auszug {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+
+  mark {
+    padding: 0.125rem 0;
+    background-color: #ffccce;
+    color: inherit;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// FAQ 0005 und 0009: Tabellen als Text statt Bild (Entscheid 6.6 A vom 10.12.2026), Farben und Linien wie in den
+// bisherigen Bildern. Auf schmalen Bildschirmen seitlich verschiebbar (Bereich per Tastatur erreichbar); die erste
+// Spalte bleibt dabei stehen. Linien je Zelle (border-collapse: separate), damit sie mit der ersten Spalte mitgehen.
+// ---------------------------------------------------------------------------
+.td-content .bund-faq-tabelle {
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.td-content table.bund-faq-tabelle__tabelle {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-top: 1px solid #000000;
+  border-left: 1px solid #000000;
+  background-color: #ffffff;
+  color: $bund-text-800;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  print-color-adjust: exact;
+
+  // «-->» bleibt zusammen
+  .bund-nobr {
+    white-space: nowrap;
+  }
+
+  caption {
+    padding: 0 0 6px;
+    color: $bund-text-800;
+    font-weight: 700;
+    text-align: left;
+    caption-side: top;
+  }
+
+  tr {
+    background: none;
+  }
+
+  th,
+  td {
+    padding: 6px 8px;
+    border: 0;
+    border-right: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+    background-color: #ffffff;
+    box-shadow: none;
+    font-size: inherit;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  td p {
+    margin: 0;
+  }
+
+  td p + p {
+    margin-top: 6px;
+  }
+
+  // erste Spalte bleibt beim seitlichen Verschieben stehen
+  tbody th,
+  thead tr:last-child th:first-child,
+  thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+}
+
+.td-content table.bund-faq-tabelle--0005 {
+  min-width: 40rem;
+
+  thead th {
+    font-weight: 700;
+  }
+
+  tbody th {
+    width: 22%;
+    font-weight: 400;
+  }
+
+  // Handy und Tablet: stehende erste Spalte schmaler, lange Wörter mit Trennstrich (z. B. «Klassifikations-abschnitt»)
+  @media (max-width: ($bund-lg - 0.02px)) {
+    thead th:first-child,
+    tbody th {
+      width: 9rem;
+      min-width: 9rem;
+      max-width: 9rem;
+      hyphens: auto;
+    }
+  }
+}
+
+.td-content table.bund-faq-tabelle--0009 {
+  min-width: 44rem;
+
+  th {
+    font-weight: 700;
+  }
+
+  tr.bund-faq-tabelle__fallgrau > * {
+    background-color: #dce6f1;
+  }
+
+  .bund-faq-tabelle__kein {
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  thead tr:first-child td:first-child {
+    position: static;
+  }
+}
+
+$bund-faq-farben: (
+  "blau": #9bc2e6,
+  "hellblau": #ddebf7,
+  "orange": #fce4d6,
+  "gelb": #ffe699,
+  "grau": #f2f2f2,
+  "hellgelb": #fff2cc,
+);
+
+@each $name, $farbe in $bund-faq-farben {
+  .td-content table.bund-faq-tabelle__tabelle .bund-faq-tabelle__#{$name} {
+    background-color: $farbe;
+  }
+}
+
+// FAQ 0003: Kodierbeispiele als drei Kästen mit Zeichnung und Kodierung als Text (Entscheid 6.7 A vom 10.12.2026)
+.td-content .bund-faq-beispiele {
+  display: grid;
+  gap: 24px;
+  margin: 1rem 0;
+
+  @media (min-width: $bund-lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.td-content .bund-faq-beispiel {
+  margin: 0;
+  padding: 12px 16px 16px;
+  border: 1px solid $bund-secondary-200;
+
+  ul {
+    margin: 4px 0 0;
+    padding-left: 1.25rem;
+  }
+
+  li {
+    margin: 2px 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.td-content .bund-faq-beispiel__titel {
+  margin: 0 0 8px;
+  color: $bund-text-800;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.td-content .bund-faq-beispiel__bild {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+// Icons aus Docsy und Font Awesome durch die Originaldateien des Design Systems ersetzt (Entscheid 2.2 A):
+// Suche (Search), Aufklappen in FAQ und Listen (ChevronRight/ChevronDown).
+// Grösse wie die Such-Icons des Design Systems (1.5rem im 44 px hohen Feld).
+.td-search__icon::before {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: currentcolor;
+  content: "" !important;
+  mask: $bund-icon-search no-repeat center / contain;
+}
+
+.collapsible-block__icon,
+.collapsible-group-command__icon {
+  &.fa-chevron-right::before,
+  &.fa-chevron-down::before {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: -4px -3px; // braucht Platz wie bisher (18 px): Zeilen und Spalten bleiben, wo sie waren
+    background-color: currentcolor;
+    content: "" !important;
+    mask: $bund-icon-chevron no-repeat center / contain;
+    vertical-align: middle;
+  }
+
+  &.fa-chevron-down::before {
+    mask-image: $bund-icon-chevron-down;
+  }
+}
+
+// Kontaktblock der Startseite: Info, Extern, E-Mail
+.bund-icon {
+  display: inline-block;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  background-color: currentcolor;
+  vertical-align: -0.25em;
+
+  &--info {
+    mask: $bund-icon-info no-repeat center / contain;
+  }
+
+  &--extern {
+    mask: $bund-icon-extern no-repeat center / contain;
+  }
+
+  &--mail {
+    mask: $bund-icon-mail no-repeat center / contain;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Inhaltsspalte zentriert im Raster des Design Systems (Entscheid 2.4 B vom 09.12.2026): 12 Spalten mit Abstand
+// 20 / 28 / 36 / 40 / 48 / 64 px (gap--responsive). Textseiten in «container__center--sm» (ab 768 px 10 Spalten
+// ab der 2., ab 1280 px 8 Spalten ab der 3.), Seiten mit breiten Tabellen in «container__center--md» (ab 1280 px
+// 10 Spalten ab der 2.). Startseite und Übersichtsseiten mit Karten und die KHB-Seite bleiben unverändert.
+// ---------------------------------------------------------------------------
+.td-content.bund-spalte {
+  --bund-gap: 20px;
+  --bund-n: 12;
+  --bund-s: 0;
+
+  width: calc((100% - 11 * var(--bund-gap)) / 12 * var(--bund-n) + (var(--bund-n) - 1) * var(--bund-gap));
+  max-width: none !important;
+  margin-left: calc(((100% - 11 * var(--bund-gap)) / 12 + var(--bund-gap)) * var(--bund-s));
+
+  @media (min-width: $bund-xs) {
+    --bund-gap: 28px;
+  }
+
+  @media (min-width: $bund-sm) {
+    --bund-gap: 36px;
+  }
+
+  @media (min-width: $bund-lg) {
+    --bund-gap: 40px;
+  }
+
+  @media (min-width: $bund-xl) {
+    --bund-gap: 48px;
+  }
+
+  @media (min-width: $bund-3xl) {
+    --bund-gap: 64px;
+  }
+
+  // Inhalt füllt die Spalte (Docsy begrenzt sonst Absätze, Listen, Tabellen und Aufklappblöcke auf 80 %)
+  > h1,
+  > h2,
+  > p,
+  > ul,
+  > ol,
+  > pre,
+  > blockquote,
+  > .lead,
+  > table,
+  > .td-table,
+  > .alert,
+  > dl dd,
+  details,
+  table:not(.td-initial),
+  .bund-sharebar {
+    max-width: none;
+  }
+}
+
+.td-content.bund-spalte--sm {
+  @media (min-width: $bund-md) {
+    --bund-n: 10;
+    --bund-s: 1;
+  }
+
+  @media (min-width: $bund-xl) {
+    --bund-n: 8;
+    --bund-s: 2;
+  }
+}
+
+.td-content.bund-spalte--md {
+  @media (min-width: $bund-xl) {
+    --bund-n: 10;
+    --bund-s: 1;
+  }
+}
+
+@media print {
+  .td-content.bund-spalte {
+    width: auto;
+    margin-left: 0;
+  }
+}

@@ -1,17 +1,17 @@
 ---
 title: "ICD-FAQ"
 slug: ICDFAQ
-description: ""
+description: "Domande frequenti e chiarimenti dell’UST sulla codifica con l’ICD-10-GM, con parola chiave, data di creazione e aggiornamenti."
 weight: 30
 type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
 
 <p style="text-align: left;">
 
-{{<markdown>}}Legende: <font color="green">Novità in verde</font>, <font color="red">~~Cancellazioni in rosso~~</font> {{</markdown>}}
+{{<markdown>}}{{< legende >}} {{</markdown>}}
 
 <br>  
 <br>
@@ -219,16 +219,14 @@ Come viene registrata una stenosi carotidea bilaterale? Come vengono registrate 
 <br><br>
 <b>Problema/Spiegazione:</b><br>
 In linea di principio vale quanto segue: occorre sempre scegliere il codice ICD più specifico che descriva con maggiore precisione la diagnosi documentata.
-<body>
-    <ul>
-        <li><b>L'occlusione bilaterale di una singola arteria precerebrale</b> (ad es. arteria carotide) viene codificata con il codice specifico <b>I65.-</b> indicando la lateralità.<br>
+<ul>
+<li><b>L'occlusione bilaterale di una singola arteria precerebrale</b> (ad es. arteria carotide) viene codificata con il codice specifico <b>I65.-</b> indicando la lateralità.<br>
 <b>Esempio</b> : occlusione / stenosi bilaterale dell'arteria carotide → <b>I65.2</b> <i>Occlusione e stenosi dell’arteria carotidea.</i> 
 </li>
-        <li><b>L'occlusione / stenosi di più arterie precerebrali diverse</b> viene codificata con il codice <b>I65.3</b>.<br>
+<li><b>L'occlusione / stenosi di più arterie precerebrali diverse</b> viene codificata con il codice <b>I65.3</b>.<br>
 <b>Esempio:</b> stenosi unilaterale o bilaterale dell'arteria vertebrale nonche stenosi unilaterale o bilaterale dell'arteria carotide interna → <b>I65.3</b><i> Occlusione e stenosi di arterie extracraniche multiple e bilaterali L = R, L o B.</i>
 </li>
-    </ul>
-</body>
+</ul>
 <br>
 <br>
 <br>
@@ -455,7 +453,7 @@ Fino al momento in cui non siano disponibili tre test di tampone negativi consec
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
-    <td style="border: 1px solid black;">M80.- / M49.5-</td>
+    <td style="border: 1px solid black;">M80.- / M49.5-*</td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
