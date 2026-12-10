@@ -1,7 +1,7 @@
 ---
 title: "Circulaire dès 2019"
 slug: introduction
-description: ""
+description: "Circulaires pour les codeuses et les codeurs de 2012 à 2019, avec date d’application et lien vers le PDF sur le site web de l’OFS."
 keywords: []
 weight: 113
 type: docs
@@ -65,25 +65,25 @@ type: docs
 
 
 
-<a href="https://www.bfs.admin.ch/bfs/fr/home/statistiques/sante/nomenclatures/medkk/instruments-codage-medical.assetdetail.assetdetail.303266.html"
+<a href="https://www.bfs.admin.ch/bfs/fr/home/statistiques/sante/nomenclatures/medkk/instruments-codage-medical.assetdetail.303266.html"
    target="_blank"
    rel="noopener noreferrer"> Circulaire pour les codeuses et les codeurs : 2014 Nr. 1</a> A appliquer aux cas avec une date de sortie à partir du 01.07.2014
 
-<a href="https://www.bfs.admin.ch/bfs/fr/home/statistiques/sante/nomenclatures/medkk/instruments-codage-medical.assetdetail.assetdetail.970126.html"
+<a href="https://www.bfs.admin.ch/bfs/fr/home/statistiques/sante/nomenclatures/medkk/instruments-codage-medical.assetdetail.970126.html"
    target="_blank"
    rel="noopener noreferrer"> Medizinische Kodierung und Klassifikationen: FAQ - Gültig für 2014</a> A appliquer aux cas avec une date de sortie à partir du 01.01.2014
 
 
 
-<a href="https://www.bfs.admin.ch/bfs/fr/home/statistiques/sante/nomenclatures/medkk/instruments-codage-medical.assetdetail.assetdetail.260143.html"
+<a href="https://www.bfs.admin.ch/bfs/fr/home/statistiques/sante/nomenclatures/medkk/instruments-codage-medical.assetdetail.260143.html"
    target="_blank"
    rel="noopener noreferrer"> Circulaire pour les codeuses et les codeurs : 2013 Nr. 2</a> A appliquer aux cas avec une date de sortie à partir du 01.07.2013
 
-<a href="https://www.bfs.admin.ch/bfs/fr/home/statistiques/sante/nomenclatures/medkk/instruments-codage-medical.assetdetail.assetdetail.301044.html"
+<a href="https://www.bfs.admin.ch/bfs/fr/home/statistiques/sante/nomenclatures/medkk/instruments-codage-medical.assetdetail.301044.html"
    target="_blank"
    rel="noopener noreferrer"> Circulaire pour les codeuses et les codeurs : 2013 Nr. 1</a> A appliquer aux cas avec une date de sortie à partir du 01.01.2013
 
-<a href="https://www.bfs.admin.ch/bfs/fr/home/statistiques/sante/nomenclatures/medkk/instruments-codage-medical.assetdetail.assetdetail.970154.html"
+<a href="https://www.bfs.admin.ch/bfs/fr/home/statistiques/sante/nomenclatures/medkk/instruments-codage-medical.assetdetail.970154.html"
    target="_blank"
    rel="noopener noreferrer"> Medizinische Kodierung und Klassifikationen: FAQ - Gültig für 2013</a> A appliquer aux cas avec une date de sortie à partir du 01.01.2013
 

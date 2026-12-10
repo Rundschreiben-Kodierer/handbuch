@@ -1,31 +1,33 @@
 ---
 title: "Actualisations de la CHOP"
 slug: KHB2026
-description: ""
+description: "Actualisations en cours d’année de la classification suisse des interventions chirurgicales (CHOP) sous forme de tableaux Excel (DE/FR/IT), avec explication des colonnes."
 weight: 303
 type: docs
 keywords: []
 ---
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
 
 
 Le chapitre «Actualisations de la CHOP» contient les actualisations en cours d’année de la version annuelle indiquée de la classification suisse des interventions chirurgicales (CHOP). Les actualisations comprennent les adaptations et les corrections apportées à la version CHOP publiée en juillet en allemand et en octobre en français et en italien.
+
+**Version en vigueur :** CHOP 2027 (valable du 01.01.2027 au 31.12.2027).
     
 Pour chaque version de la classification, un registre est créé.
 Sous ce registre les liens vers les classeurs Excel qui contiennent les actualisations en cours d'année pour la version CHOP correspondante sous forme de tableau ainsi que les «lisez-moi» explicatifs. Le nom du fichier contient la version CHOP, «UP» pour actualisation (Update) et le numéro du paquet d’actualisations.
   
 Il est prévu qu’une version YYYY de la CHOP soit valable pendant un an (en l'année YYYY).
 Ainsi, pour chaque version, les liens suivants peuvent exister :
-<body>
-    <ul>
-        <li>Valable dès le 01.01.YYYY : do-t-14.04.01-chopYYYY-up-01</li>
-        <li>Valable dès le 01.07.YYYY : do-t-14.04.01-chopYYYY-up-02</li>
-    </ul>
-</body>
+<ul>
+<li>Valable dès le 01.01.YYYY : do-t-14.04.01-chopYYYY-up-01</li>
+<li>Valable dès le 01.07.YYYY : do-t-14.04.01-chopYYYY-up-02</li>
+</ul>
 <p style="text-align: left;">
 La date indique le début de la validité. Dans de rares cas, une adaptation/correction effectuée à un moment X peut faire l'objet d’une nouvelle adaptation à une date ultérieure Z. Veuillez tenir compte des deux tableaux au cours du second semestre. 
   
-Les adaptations et corrections indiquées pour une version (p. ex. CHOP 2026) sont reprises dans la version suivante du CHOP (p. ex. CHOP 2027) ou supprimées en raison d'une évolution de la classification dans la section correspondante.
+Les actualisations en cours d’année concernant la CHOP sont également présentées sous forme de texte dans les registres avec la date de début de validité (ceci dès le registre 01.01.2027). L’extrait du tableau et sa conversion en texte ont été générés par IA. En cas de divergence entre la présentation sous forme de texte et celle du tableau, c’est le tableau qui fait foi. Les informations liées à la latéralité et la codabilité ne sont mentionnées que lorsqu’il y a une modification.
+  
+Les adaptations et corrections indiquées pour une version CHOP YYYY sont reprises dans la version suivante du CHOP YYYY+1 ou supprimées en raison d'une évolution de la classification dans la section correspondante.
   
 Les actualisations sont regroupées par thème dans le tableau et numérotées. Chaque thème reçoit un numéro de sous-registre et un titre de sous-registre. Les sous-registres sont classés par ordre croissant selon le numéro du code. Si un sous-registre concerne plusieurs codes, il est classé sous le premier code principalement concerné.
   
@@ -53,253 +55,56 @@ Cette ligne est surlignée en gris afin de mieux délimiter les sections.
  <br>
    
 Le tableau comporte les colonnes suivantes :
-- En orange, les colonnes qui s'appliquent à toutes les langues
-- En jaune, les colonnes qui s'appliquent à la version allemande.
-- En bleu, les colonnes qui s'appliquent à la version française.
-- En vert, les colonnes qui s'appliquent à la version italienne.
 
+- <span class="bund-excel-orange">En orange, les colonnes qui s'appliquent à toutes les langues</span>
+- <span class="bund-excel-gelb">En jaune, les colonnes qui s'appliquent à la version allemande.</span>
+- <span class="bund-excel-blau">En bleu, les colonnes qui s'appliquent à la version française.</span>
+- <span class="bund-excel-gruen">En vert, les colonnes qui s'appliquent à la version italienne.</span>
 
-
-
-
-<table class="MsoTableGrid" style="border-collapse: collapse; border: none; width: 86.0024%;" border="1" cellspacing="0" cellpadding="0">
+<table class="bund-spalten">
+<thead><tr><th scope="col">Colonnes</th><th scope="col">Description</th></tr></thead>
 <tbody>
-<tr style="mso-yfti-irow: 0; mso-yfti-firstrow: yes;">
-<td style="width: 27.1258%; border: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><strong><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Colonnes</span></strong></p>
-</td>
-<td style="width: 72.8742%; border-top: 1pt solid windowtext; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-image: initial; border-left: none; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><strong><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Description</span></strong></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 1;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f4b084; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">sequential number over the table</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="DE-CH" style="mso-fareast-language: DE-CH;">Num&eacute;rotation continue des lignes</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 2;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f4b084; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">Date and subregister number</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Date de d&eacute;but de validit&eacute; et num&eacute;ro du sous-registre,</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">p. ex. 01.01.YYYY-SR1</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 3;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f4b084; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">Line number for the subregister</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Num&eacute;rotation continue des lignes pour ce sous-registre</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 4;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f4b084; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">nbchar</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Affiche le nombre de caract&egrave;res des codes correspondants, sans le pr&eacute;fixe &laquo;C&raquo; ou &laquo;Z&raquo; ni les points de s&eacute;paration.</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 5;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f6ed75; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">Modification DE</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="DE-CH" style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin;">Contient les valeurs suivantes:</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l4 level1 lfo1; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Creation (vert): une nouvelle ligne est cr&eacute;&eacute;e. Un nouveau code ne peut pas &ecirc;tre cr&eacute;&eacute; dans le cadre des actualisations de la CHOP en cours d'ann&eacute;e. Seules des descriptions compl&eacute;mentaires, des inclusions, des &laquo;coder aussi&raquo;, des exclusions et des &laquo;notes&raquo; peuvent &ecirc;tre cr&eacute;&eacute;es.</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">&nbsp;</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l4 level1 lfo1; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp; &nbsp; &nbsp; &nbsp;</span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Mutation (violet): modification du texte allemand et/ou de la lat&eacute;ralit&eacute; et/ou du marquage pour les codes suppl&eacute;mentaires. Le nouveau texte est indiqu&eacute; dans la colonne &laquo;New text DE&raquo;, la modification de la lat&eacute;ralit&eacute; dans la colonne &laquo;New laterality&raquo; et la modification du marquage pour les codes suppl&eacute;mentaires dans la colonne &laquo;New codable&raquo;. En cas de modification du texte, le passage supprim&eacute; est barr&eacute; en rouge dans la colonne &laquo;Text DE&raquo; et le nouveau texte est marqu&eacute; en vert dans la colonne &laquo;New text DE&raquo;. Dans de rares cas, une description compl&eacute;mentaire n'est supprim&eacute;e que dans une seule langue. La cellule du nouveau texte est alors vide. Voir &laquo;Suppression&raquo; pour la suppression d'une ligne enti&egrave;re.</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 36.0pt;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">&nbsp;</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l4 level1 lfo1; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp; &nbsp; &nbsp; &nbsp;</span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Suppression (rouge): la ligne est supprim&eacute;e. Un code ne peut pas &ecirc;tre supprim&eacute; dans le cadre des actualisations de la CHOP en cours d&rsquo;ann&eacute;e. Seules les descriptions compl&eacute;mentaires, les inclusions, les &laquo;coder aussi&raquo;, les exclusions et les &laquo;notes&raquo; peuvent &ecirc;tre supprim&eacute;es.</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">&nbsp;</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l4 level1 lfo1; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Ignore (noir): aucune modification du texte allemand, de la lat&eacute;ralit&eacute; ou du marquage pour les codes suppl&eacute;mentaires. Ces lignes sont indiqu&eacute;es afin de refl&eacute;ter le contexte classificatoire. Elles ne sont pas modifi&eacute;es et restent valables. Si trois points &laquo;&hellip;&raquo; sont indiqu&eacute;s dans les autres colonnes, cette ligne signale que toutes les informations de la classification ne sont pas reproduites ici.</span><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">&nbsp;</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 6;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f4b084; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">Zcode</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Code CHOP pr&eacute;c&eacute;d&eacute; d'un &laquo;C&raquo; pour les chapitres et d'un &laquo;Z&raquo; pour tous les codes subordonn&eacute;s</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 7;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f4b084; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">Item / Subregister number</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Contient soit le num&eacute;ro du sous-registre, </span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">soit les valeurs suivantes pour les items (c&rsquo;est-&agrave;-dire le type de ligne dans le contexte l&rsquo;index syst&eacute;matique de la CHOP) :</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l7 level1 lfo2; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><!--[endif]--><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">T: Titre du code</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l7 level1 lfo2; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span lang="DE-CH" style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-fareast-language: DE-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><!--[endif]--><span lang="DE-CH" style="mso-fareast-language: DE-CH;">B: Description compl&eacute;mentaire du code</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l7 level1 lfo2; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span lang="DE-CH" style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-fareast-language: DE-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><!--[endif]--><span lang="DE-CH" style="mso-fareast-language: DE-CH;">I: Inclusion</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l7 level1 lfo2; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span lang="DE-CH" style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-fareast-language: DE-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><!--[endif]--><span lang="DE-CH" style="mso-fareast-language: DE-CH;">S: Coder aussi</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l7 level1 lfo2; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span lang="DE-CH" style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-fareast-language: DE-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><!--[endif]--><span lang="DE-CH" style="mso-fareast-language: DE-CH;">X: Exclusion</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l7 level1 lfo2; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span lang="DE-CH" style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-fareast-language: DE-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><!--[endif]--><span lang="DE-CH" style="mso-fareast-language: DE-CH;">N: Note</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">S'il s&rsquo;agit d'une correction de l&rsquo;introduction de l&rsquo;index syst&eacute;matique, &laquo;Intro&raquo; est indiqu&eacute;.</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 8;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f6ed75; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">Text DE / Subregister title</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Contient soit le titre du sous-registre,</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">soit le texte en allemand publi&eacute; en juillet YYYY-1 CHOP YYYY.</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 9;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f6ed75; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="color: black; mso-color-alt: windowtext; mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">New text DE / Comment DE</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Contient soit un court texte d&rsquo;introduction au sous-registre en allemand.</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">soit le nouveau texte en allemand.</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 10;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f4b084; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">Laterality</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoNormal" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="DE-CH" style="mso-fareast-language: DE-CH;">Indication de la lat&eacute;ralit&eacute;:</span></p>
-<p class="MsoListParagraph" style="mso-add-space: auto; text-indent: -18.0pt; line-height: normal; mso-list: l2 level1 lfo3; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Y (Yes): la lat&eacute;ralit&eacute; doit &ecirc;tre indiqu&eacute;e pour cette intervention.</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l2 level1 lfo3; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">N (No): il n'est pas obligatoire d'indiquer la lat&eacute;ralit&eacute;, mais cela est possible.</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Cette information ne concerne que les lignes de type &laquo;T&raquo;.</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 11;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f4b084; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">New laterality</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoNormal" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Nouvelle indication de la lat&eacute;ralit&eacute; :</span></p>
-<p class="MsoListParagraphCxSpFirst" style="mso-add-space: auto; text-indent: -18.0pt; line-height: normal; mso-list: l3 level1 lfo4; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp; &nbsp; &nbsp; &nbsp;</span></span></span><!--[endif]--><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Y (Yes): si la lat&eacute;ralit&eacute; doit &ecirc;tre indiqu&eacute;e.</span></p>
-<p class="MsoListParagraphCxSpLast" style="mso-add-space: auto; text-indent: -18.0pt; line-height: normal; mso-list: l3 level1 lfo4; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">N (No): si aucune lat&eacute;ralit&eacute; ne doit &ecirc;tre enregistr&eacute;e ou si l'indication de la lat&eacute;ralit&eacute; est facultative.</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l3 level1 lfo4; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">E (Equal): aucun changement de la lat&eacute;ralit&eacute; par rapport &agrave; l'indication dans &laquo;Laterality&raquo;</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Cette information ne concerne que les lignes de type &laquo;T&raquo;.</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 12;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f4b084; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">Codable</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoNormal" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Information sur la codabilit&eacute; :</span></p>
-<p class="MsoListParagraphCxSpFirst" style="mso-add-space: auto; text-indent: -18.0pt; line-height: normal; mso-list: l6 level1 lfo5; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">N (not codable): indique au niveau du type d'item &laquo;T&raquo; (titre) que le code n'est pas codable. Pour les types d'item BISXN, la valeur &laquo;N&raquo; est param&eacute;tr&eacute;e par d&eacute;faut.</span></p>
-<p class="MsoListParagraphCxSpLast" style="mso-add-space: auto; text-indent: -18.0pt; line-height: normal; mso-list: l6 level1 lfo5; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">C (complement): indique, au niveau du type d'item &laquo;T&raquo; (titre), qu'il s'agit d'un code suppl&eacute;mentaire et que celui-ci peut &ecirc;tre cod&eacute; comme tel.</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l6 level1 lfo5; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Y (yes, is codable): indique au niveau du type d'item &laquo;T&raquo; (titre) que le code est codable.</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 13;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #f4b084; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">New codable</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoNormal" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Nouvelle information sur la codabilit&eacute;:</span></p>
-<p class="MsoListParagraphCxSpFirst" style="mso-add-space: auto; text-indent: -18.0pt; line-height: normal; mso-list: l1 level1 lfo8; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">E (Equal): la m&ecirc;me valeur que dans la colonne &laquo;Codable&raquo; s'applique.</span></p>
-<p class="MsoListParagraphCxSpMiddle" style="mso-add-space: auto; text-indent: -18.0pt; line-height: normal; mso-list: l1 level1 lfo8; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp; &nbsp; &nbsp; &nbsp;</span></span></span><!--[endif]--><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">C (complement): correction de &laquo;Codable&raquo; &laquo;Y&raquo; en &laquo;C&raquo; si le marquage en tant que code suppl&eacute;mentaire manquait.</span></p>
-<p class="MsoListParagraphCxSpMiddle" style="mso-add-space: auto; text-indent: -18.0pt; line-height: normal; mso-list: l1 level1 lfo8; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp; &nbsp; &nbsp; &nbsp;</span></span></span><!--[endif]--><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Y (yes, is codable): correction de &laquo;C ou N&raquo; en &laquo;Y&raquo;</span></p>
-<p class="MsoListParagraphCxSpLast" style="mso-add-space: auto; text-indent: -18.0pt; line-height: normal; mso-list: l1 level1 lfo8; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">N (not codable): correction de &laquo;Y ou C&raquo; en &laquo;N&raquo;</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 14;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #9bc2e6; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">Modification FR / Subregister number</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Contient soit le num&eacute;ro du sous-registre, </span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">soit la </span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">modification apport&eacute;e aux textes en langue fran&ccedil;aise :</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l0 level1 lfo6; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Creation (vert): le texte est nouveau en fran&ccedil;ais.</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 36.0pt;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">&nbsp;</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l0 level1 lfo6; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp; &nbsp; &nbsp; &nbsp;</span></span></span><!--[endif]--><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Mutation (violet): le texte fran&ccedil;ais est modifi&eacute;. Dans la colonne &laquo;Text FR&raquo;, le passage supprim&eacute; est barr&eacute; en rouge et, dans la colonne &laquo;Nouveau texte FR&raquo;, le nouveau texte est marqu&eacute; en vert. Si l&rsquo;ensemble du texte allemand a &eacute;t&eacute; nouvellement cr&eacute;&eacute; (colonne &laquo;Text DE&raquo; vide et texte dans la colonne &laquo;New text DE &raquo;), la cellule vide de la colonne &laquo;Text FR&raquo; est mut&eacute;e vers le nouveau texte fran&ccedil;ais dans la colonne &laquo;New text FR&raquo;. L'ensemble du texte est en vert.</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 36.0pt;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">&nbsp;</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l0 level1 lfo6; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp; &nbsp; &nbsp; &nbsp;</span></span></span><!--[endif]--><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Suppression (rouge): le texte fran&ccedil;ais est supprim&eacute;.</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 36.0pt;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">&nbsp;</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l0 level1 lfo6; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp; &nbsp; &nbsp; &nbsp;</span></span></span><!--[endif]--><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Ignore (noir): aucune modification du texte fran&ccedil;ais. Ces lignes sont indiqu&eacute;es afin de refl&eacute;ter le contexte de la classification. Elles ne sont pas modifi&eacute;es et restent valables. Si trois points &laquo;&hellip;&raquo; sont indiqu&eacute;s dans les colonnes suivantes, cette ligne signale que toutes les informations issues de la classification ne sont pas reproduites ici.</span><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">&nbsp;</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 15;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #9bc2e6; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">Text FR / Subregister title</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Contient soit le titre du sous-registre,</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">soit le texte en fran&ccedil;ais publi&eacute; en octobre YYYY-1 CHOP YYYY.</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 16;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #9bc2e6; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">New text FR / Comment FR</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Contient soit un court texte d&rsquo;introduction au sous-registre en fran&ccedil;ais, </span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">soit le nouveau texte en fran&ccedil;ais.</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 17;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #a9d08e; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">Modification IT / Subregister number</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Contient soit le num&eacute;ro du sous-registre, </span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">soit la </span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">modification apport&eacute;e aux textes en langue italienne:</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l0 level1 lfo6; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Creation (vert): le texte est nouveau en italien.</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 36.0pt;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">&nbsp;</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l5 level1 lfo7; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Mutation (violet): le texte italien est modifi&eacute;. Dans la colonne &laquo;Text IT&raquo;, le passage supprim&eacute; est barr&eacute; en rouge et dans la colonne &laquo;New Text IT&raquo;, le nouveau texte est marqu&eacute; en vert. Si l&rsquo;ensemble du texte allemand a &eacute;t&eacute; nouvellement cr&eacute;&eacute; (colonne &laquo;Text DE&raquo; vide et texte dans la colonne &laquo;New text DE &raquo;), la cellule vide de la colonne &laquo;Text IT&raquo; est mut&eacute;e vers le nouveau texte italien dans la colonne &laquo;New text IT&raquo;. L'ensemble du texte est en vert.</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 36.0pt;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">&nbsp;</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l5 level1 lfo7; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">Suppression (rouge): le texte italien est supprim&eacute;.</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 36.0pt;"><span style="mso-bidi-font-family: Arial; mso-bidi-theme-font: minor-latin; mso-ansi-language: FR-CH;">&nbsp;</span></p>
-<p class="MsoBodyText" style="text-indent: -18.0pt; line-height: normal; mso-list: l5 level1 lfo7; margin: 1.0pt 0cm 1.0pt 36.0pt;"><!-- [if !supportLists]--><span style="font-family: Symbol; mso-fareast-font-family: Symbol; mso-bidi-font-family: Symbol; mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;"><span style="mso-list: Ignore;">&middot;<span style="font: 7.0pt 'Times New Roman';">&nbsp; &nbsp; &nbsp; &nbsp;</span></span></span><!--[endif]--><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Ignore (noir): aucune modification du texte italien. Ces lignes sont indiqu&eacute;es afin de refl&eacute;ter le contexte de la classification. Elles ne sont pas modifi&eacute;es et restent valables. Si trois points &laquo;&hellip;&raquo; sont indiqu&eacute;s dans les autres colonnes, cette ligne signale que toutes les informations de la classification ne sont pas reproduites ici.</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 18;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #a9d08e; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">Text IT / Subregister IT</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Contient soit le titre du sous-registre,</span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">soit le texte en italien publi&eacute; en octobre YYYY-1 CHOP YYYY.</span></p>
-</td>
-</tr>
-<tr style="mso-yfti-irow: 19; mso-yfti-lastrow: yes;">
-<td style="width: 27.1258%; border-right: 1pt solid windowtext; border-bottom: 1pt solid windowtext; border-left: 1pt solid windowtext; border-image: initial; border-top: none; background: #a9d08e; padding: 0cm 5.4pt;" valign="top" width="198">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span lang="EN-GB" style="color: black; mso-color-alt: windowtext; mso-ansi-language: EN-GB; mso-fareast-language: DE-CH;">New text IT / Comment IT</span></p>
-</td>
-<td style="width: 72.8742%; border-top: none; border-left: none; border-bottom: 1pt solid windowtext; border-right: 1pt solid windowtext; padding: 0cm 5.4pt;" valign="top" width="410">
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">Contient soit un court texte d'introduction au sous-registre en italien, </span></p>
-<p class="MsoBodyText" style="line-height: normal; margin: 1.0pt 0cm 1.0pt 0cm;"><span style="mso-ansi-language: FR-CH; mso-fareast-language: DE-CH;">soit le nouveau texte en italien.</span></p>
-</td>
-</tr>
+<tr><th scope="row" class="bund-excel-orange">sequential number over the table</th><td><p>Numérotation continue des lignes</p></td></tr>
+<tr><th scope="row" class="bund-excel-orange">Date and subregister number</th><td><p>Date de début de validité et numéro du sous-registre,</p><p>p. ex. 01.01.YYYY-SR1</p></td></tr>
+<tr><th scope="row" class="bund-excel-orange">Line number for the subregister</th><td><p>Numérotation continue des lignes pour ce sous-registre</p></td></tr>
+<tr><th scope="row" class="bund-excel-orange">nbchar</th><td><p>Affiche le nombre de caractères des codes correspondants, sans le préfixe «C» ou «Z» ni les points de séparation.</p></td></tr>
+<tr><th scope="row" class="bund-excel-gelb">Modification DE</th><td><p>Contient les valeurs suivantes:</p><ul><li>Creation (vert): une nouvelle ligne est créée. Un nouveau code ne peut pas être créé dans le cadre des actualisations de la CHOP en cours d'année. Seules des descriptions complémentaires, des inclusions, des «coder aussi», des exclusions et des «notes» peuvent être créées.</li><li>Mutation (violet): modification du texte allemand et/ou de la latéralité et/ou du marquage pour les codes supplémentaires. Le nouveau texte est indiqué dans la colonne «New text DE», la modification de la latéralité dans la colonne «New laterality» et la modification du marquage pour les codes supplémentaires dans la colonne «New codable». En cas de modification du texte, le passage supprimé est barré en rouge dans la colonne «Text DE» et le nouveau texte est marqué en vert dans la colonne «New text DE». Dans de rares cas, une description complémentaire n'est supprimée que dans une seule langue. La cellule du nouveau texte est alors vide. Voir «Suppression» pour la suppression d'une ligne entière.</li><li>Suppression (rouge): la ligne est supprimée. Un code ne peut pas être supprimé dans le cadre des actualisations de la CHOP en cours d’année. Seules les descriptions complémentaires, les inclusions, les «coder aussi», les exclusions et les «notes» peuvent être supprimées.</li><li>Ignore (noir): aucune modification du texte allemand, de la latéralité ou du marquage pour les codes supplémentaires. Ces lignes sont indiquées afin de refléter le contexte classificatoire. Elles ne sont pas modifiées et restent valables. Si trois points «…» sont indiqués dans les autres colonnes, cette ligne signale que toutes les informations de la classification ne sont pas reproduites ici.</li></ul></td></tr>
+<tr><th scope="row" class="bund-excel-orange">Zcode</th><td><p>Code CHOP précédé d'un «C» pour les chapitres et d'un «Z» pour tous les codes subordonnés</p></td></tr>
+<tr><th scope="row" class="bund-excel-orange">Item / Subregister number</th><td><p>Contient soit le numéro du sous-registre,</p><p>soit les valeurs suivantes pour les items (c’est-à-dire le type de ligne dans le contexte l’index systématique de la CHOP) :</p><ul><li>T: Titre du code</li><li>B: Description complémentaire du code</li><li>I: Inclusion</li><li>S: Coder aussi</li><li>X: Exclusion</li><li>N: Note</li></ul><p>S'il s’agit d'une correction de l’introduction de l’index systématique, «Intro» est indiqué.</p></td></tr>
+<tr><th scope="row" class="bund-excel-gelb">Text DE / Subregister title</th><td><p>Contient soit le titre du sous-registre,</p><p>soit le texte en allemand publié en juillet YYYY-1 CHOP YYYY.</p></td></tr>
+<tr><th scope="row" class="bund-excel-gelb">New text DE / Comment DE</th><td><p>Contient soit un court texte d’introduction au sous-registre en allemand.</p><p>soit le nouveau texte en allemand.</p></td></tr>
+<tr><th scope="row" class="bund-excel-orange">Laterality</th><td><p>Indication de la latéralité:</p><ul><li>Y (= Yes): la latéralité doit être indiquée pour cette intervention.</li><li>N (= No): il n'est pas obligatoire d'indiquer la latéralité, mais cela est possible.</li></ul><p>Cette information ne concerne que les lignes de type «T».</p></td></tr>
+<tr><th scope="row" class="bund-excel-orange">New laterality</th><td><p>Nouvelle indication de la latéralité :</p><ul><li>Y (= Yes): si la latéralité doit être indiquée.</li><li>N (= No): si aucune latéralité ne doit être enregistrée ou si l'indication de la latéralité est facultative.</li><li>E (= Equal): aucun changement de la latéralité par rapport à l'indication dans «Laterality»</li></ul><p>Cette information ne concerne que les lignes de type «T».</p></td></tr>
+<tr><th scope="row" class="bund-excel-orange">Codable</th><td><p>Information sur la codabilité :</p><ul><li>N (not codable): indique au niveau du type d'item «T» (titre) que le code n'est pas codable. Pour les types d'item BISXN, la valeur «N» est paramétrée par défaut.</li><li>C (complement): indique, au niveau du type d'item «T» (titre), qu'il s'agit d'un code supplémentaire et que celui-ci peut être codé comme tel.</li><li>Y (yes, is codable): indique au niveau du type d'item «T» (titre) que le code est codable.</li></ul></td></tr>
+<tr><th scope="row" class="bund-excel-orange">New codable</th><td><p>Nouvelle information sur la codabilité:</p><ul><li>E (Equal): la même valeur que dans la colonne «Codable» s'applique.</li><li>C (complement): correction de «Codable» «Y» en «C» si le marquage en tant que code supplémentaire manquait.</li><li>Y (yes, is codable): correction de «C ou N» en «Y»</li><li>N (not codable): correction de «Y ou C» en «N»</li></ul></td></tr>
+<tr><th scope="row" class="bund-excel-blau">Modification FR / Subregister number</th><td><p>Contient soit le numéro du sous-registre,</p><p>soit la modification apportée aux textes en langue française :</p><ul><li>Creation (vert): le texte est nouveau en français.</li><li>Mutation (violet): le texte français est modifié. Dans la colonne «Text FR», le passage supprimé est barré en rouge et, dans la colonne «Nouveau texte FR», le nouveau texte est marqué en vert. Si l’ensemble du texte allemand a été nouvellement créé (colonne «Text DE» vide et texte dans la colonne «New text DE »), la cellule vide de la colonne «Text FR» est mutée vers le nouveau texte français dans la colonne «New text FR». L'ensemble du texte est en vert.</li><li>Suppression (rouge): le texte français est supprimé.</li><li>Ignore (noir): aucune modification du texte français. Ces lignes sont indiquées afin de refléter le contexte de la classification. Elles ne sont pas modifiées et restent valables. Si trois points «…» sont indiqués dans les colonnes suivantes, cette ligne signale que toutes les informations issues de la classification ne sont pas reproduites ici.</li></ul></td></tr>
+<tr><th scope="row" class="bund-excel-blau">Text FR / Subregister title</th><td><p>Contient soit le titre du sous-registre,</p><p>soit le texte en français publié en octobre YYYY-1 CHOP YYYY.</p></td></tr>
+<tr><th scope="row" class="bund-excel-blau">New text FR / Comment FR</th><td><p>Contient soit un court texte d’introduction au sous-registre en français,</p><p>soit le nouveau texte en français.</p></td></tr>
+<tr><th scope="row" class="bund-excel-gruen">Modification IT / Subregister number</th><td><p>Contient soit le numéro du sous-registre,</p><p>soit la modification apportée aux textes en langue italienne:</p><ul><li>Creation (vert): le texte est nouveau en italien.</li><li>Mutation (violet): le texte italien est modifié. Dans la colonne «Text IT», le passage supprimé est barré en rouge et dans la colonne «New Text IT», le nouveau texte est marqué en vert. Si l’ensemble du texte allemand a été nouvellement créé (colonne «Text DE» vide et texte dans la colonne «New text DE »), la cellule vide de la colonne «Text IT» est mutée vers le nouveau texte italien dans la colonne «New text IT». L'ensemble du texte est en vert.</li><li>Suppression (rouge): le texte italien est supprimé.</li><li>Ignore (noir): aucune modification du texte italien. Ces lignes sont indiquées afin de refléter le contexte de la classification. Elles ne sont pas modifiées et restent valables. Si trois points «…» sont indiqués dans les autres colonnes, cette ligne signale que toutes les informations de la classification ne sont pas reproduites ici.</li></ul></td></tr>
+<tr><th scope="row" class="bund-excel-gruen">Text IT / Subregister title</th><td><p>Contient soit le titre du sous-registre,</p><p>soit le texte en italien publié en octobre YYYY-1 CHOP YYYY.</p></td></tr>
+<tr><th scope="row" class="bund-excel-gruen">New text IT / Comment IT</th><td><p>Contient soit un court texte d'introduction au sous-registre en italien,</p><p>soit le nouveau texte en italien.</p></td></tr>
 </tbody>
 </table>
 <p>&nbsp;</p>
 
 
 {{<markdown>}}
-Auparavant, au chapitre 3, Informations complémentaires à la CHOP, dans le fichier PDF de la circulaire, une adaptation ou une  
-correction apportée à une version CHOP était présentée comme suit.<br>
-Légende: <font color="green">Nouveautés en vert / </font><font color="red">~~Suppressions en rouge~~</font>  
-  {{</markdown>}}
-    
-**Sous-registre n° 3.1 Titre**
-  
-*Court texte introductif au sous-registre.*
-<p class="MsoNormal" style="margin-bottom: 0cm;"><strong><span lang="DE-CH" style="mso-fareast-language: DE-CH;">NN.NN.NN<span style="mso-tab-count: 1;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Titre du code<br></span></strong><span lang="DE-CH" style="mso-fareast-language: DE-CH;"><span style="mso-tab-count: 2;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp;</span><span style="color: #00b050;">Nouvelle description complémentaire<span style="mso-tab-count: 1;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><span style="mso-tab-count: 1;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></p>
-<p class="MsoNormal" style="text-indent: 36.0pt; margin: 0cm 0cm 0cm 36.0pt;"><span lang="DE-CH" style="mso-fareast-language: DE-CH;">&nbsp; &nbsp; &nbsp; &nbsp;Excl. Texte de l’exclusion <s><span style="color: red;">Texte à supprimer de l’exclusion</span></s><span style="color: red;"> </span>(MM.MM.-)</span></p>
-{{<markdown>}}
-Dans le tableau, cela est indiqué comme suit. Le tableau contient la comparaison des corrections dans les trois langues.  
-Seul l'extrait correspondant à la version française est reproduit ici.
+Le tableau contient la comparaison des corrections dans les trois langues. Le tableau ci-dessous montre l’extrait correspondant à la version française.
 {{</markdown>}}
 
 <br>
 <br>
-{{<insertImage image="ActualisationCHOPFR2.jpg" class="edge max-w-70">}}
+<div class="bund-beispiel-scroll bund-beispiel-scroll--breit" role="region" aria-label="Extrait du tableau Excel des actualisations de la CHOP : colonnes de la version française" tabindex="0">
+<table class="td-initial bund-beispiel bund-beispiel--breit">
+<caption class="visually-hidden">Extrait du tableau Excel des actualisations de la CHOP : colonnes de la version française</caption>
+<thead><tr><th scope="col" class="bund-excel-orange">Date and subregister number</th><th scope="col" class="bund-excel-orange">Line number for the subregister</th><th scope="col" class="bund-excel-orange">nbchar</th><th scope="col" class="bund-excel-gelb">Modification DE</th><th scope="col" class="bund-excel-orange">Zcode</th><th scope="col" class="bund-excel-orange">Item / Subregister number</th><th scope="col" class="bund-excel-gelb">Text DE / Subregister title</th><th scope="col" class="bund-excel-gelb">New text DE / Comment DE</th><th scope="col" class="bund-excel-blau bund-beispiel__sprache">Modification FR / Subregister number</th><th scope="col" class="bund-excel-blau">Text FR / Subregister title</th><th scope="col" class="bund-excel-blau">New text FR / Comment FR</th></tr></thead>
+<tbody>
+<tr class="bund-beispiel__sr"><td>01.01.YYYY-SR1</td><td>0</td><td></td><td></td><td></td><td><span class="bund-beispiel__fett">SR1</span></td><td><span class="bund-beispiel__fett">Titel des Unterregisters</span></td><td>Kurzer einführender Text zum Unterregister.</td><td class="bund-beispiel__sprache"><span class="bund-beispiel__fett">SR1</span></td><td><span class="bund-beispiel__fett">Titre du sous-registre</span></td><td>Court texte introductif au sous-registre.</td></tr>
+<tr class="bund-beispiel__ignore"><td>01.01.YYYY-SR1</td><td>1</td><td>6</td><td>Ignore</td><td>ZNN.NN.NN</td><td>T</td><td>Kode-Titel</td><td></td><td class="bund-beispiel__sprache">Ignore</td><td>Titre du code</td><td></td></tr>
+<tr class="bund-beispiel__creation"><td>01.01.YYYY-SR1</td><td>2</td><td>6</td><td>Creation</td><td>ZNN.NN.NN</td><td>B</td><td></td><td>Neue ergänzende Beschreibung</td><td class="bund-beispiel__sprache">Mutation</td><td></td><td>Nouvelle description complémentaire</td></tr>
+<tr class="bund-beispiel__mutation"><td>01.01.YYYY-SR1</td><td>3</td><td>6</td><td>Mutation</td><td>ZNN.NN.NN</td><td>X</td><td>Text des Exklusivum <del>zu löschender Text im Exklusivum</del> (MM.MM.-)</td><td>Text des Exklusivum (MM.MM.-)</td><td class="bund-beispiel__sprache">Mutation</td><td>Texte de l’exclusion <del>Texte à supprimer dans l’exclusion</del> (MM.MM.-)</td><td>Texte de l’exclusion (MM.MM.-)</td></tr>
+</tbody>
+</table>
+</div>
 <br>
 <br>
-
