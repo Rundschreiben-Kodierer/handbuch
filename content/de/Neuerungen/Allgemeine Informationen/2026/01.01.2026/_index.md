@@ -7,7 +7,7 @@ type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
   
 Die nachfolgenden **«Allgemeinen Informationen»** sind ab dem 01.01.2026 gültig. 
   
@@ -16,20 +16,18 @@ Die nachfolgenden **«Allgemeinen Informationen»** sind ab dem 01.01.2026 gült
 **Gültige Kodierungsinstrumente**<br>
 Ab 1. Januar 2026 gelten folgende Kodierungsinstrumente:
 
-<body>
-    <ul>
-        <li>Medizinisches Kodierungshandbuch: Der offizielle Leitfaden der Kodierrichtlinien in der Schweiz. Version 2026</li>
-        <li>Aktualisierungen zu den Publikationen der Medizinischen Klassifikationen des BFS – 01.01.2026</li>
-        <li>Schweizerische Operationsklassifikation (CHOP): Systematisches Verzeichnis - Version 2026</li>
-        <li>ICD-10-GM 2024 Systematisches Verzeichnis: Internationale statistische Klassifikation der Krankheiten und verwandter Gesundheitsprobleme - 10. Revision – German Modification</li>
-        <li>ICD-10-GM 2024 Alphabetisches Verzeichnis: Internationale statistische Klassifikation der Krankheiten und verwandter Gesundheitsprobleme - 10. Revision – German Modification</li>
-        <li>ICD-10-GM 2024 Systematisches Verzeichnis, deutsche Version: Zusatzinformationen für den schweizerischen Kontext</li>
-    </ul>
-</body>
+<ul>
+<li>Medizinisches Kodierungshandbuch: Der offizielle Leitfaden der Kodierrichtlinien in der Schweiz. Version 2026</li>
+<li>Aktualisierungen zu den Publikationen der Medizinischen Klassifikationen des BFS – 01.01.2026</li>
+<li>Schweizerische Operationsklassifikation (CHOP): Systematisches Verzeichnis - Version 2026</li>
+<li>ICD-10-GM 2024 Systematisches Verzeichnis: Internationale statistische Klassifikation der Krankheiten und verwandter Gesundheitsprobleme - 10. Revision – German Modification</li>
+<li>ICD-10-GM 2024 Alphabetisches Verzeichnis: Internationale statistische Klassifikation der Krankheiten und verwandter Gesundheitsprobleme - 10. Revision – German Modification</li>
+<li>ICD-10-GM 2024 Systematisches Verzeichnis, deutsche Version: Zusatzinformationen für den schweizerischen Kontext</li>
+</ul>
 
 Die Dateien der ICD-10-GM in deutscher Sprache werden vom Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) erstellt und stehen auf der Internetseite <a href="https://www.bfarm.de"
    target="_blank"
-   rel="noopener noreferrer">www.bfarm.de</a> zur Verfügung:  
+   rel="noopener noreferrer">www&#46;bfarm.de</a> zur Verfügung:  
 Kodiersysteme => Services => Downloads => ICD-10-GM
   
 Die SpiGes Statistik – die Erhebung der stationären Spitalaufenthalte -  ist eine jährliche, obligatorische Vollerhebung. Diese Datenerhebung folgt dem «Once-Only-Prinzip», der Mehrfachnutzung von Daten, und beinhaltet ab 2025 auch die Fallkostendaten sowie Teile der Krankenhausstatistik (KS). Ein einheitlicher Standarddatensatz soll als Grundlage für alle weiteren Datenbearbeitungen genutzt werden und die qualitativen Mindestanforderungen für eine Mehrfachverwendung der erhobenen Daten definieren. Die damit verbundene Datenerfassung erfolgt seit dem 1. Januar 2024 (s. Projekt SpiGes).
@@ -37,13 +35,11 @@ Die SpiGes Statistik – die Erhebung der stationären Spitalaufenthalte -  ist 
 Die obengenannten Kodierungsinstrumente gelten für die Kodierung aller stationärer Aufenthalte in Spitäler und Kliniken der Schweiz, einschliesslich Rehabilitations-, Psychiatrie- und Spezialkliniken sowie Geburtshäuser. 
   
 Die gesetzlichen Grundlagen sind:
-<body>
-    <ul>
-        <li>Bundesstatistikgesetz vom 9. Oktober 1992 (BStatG)</li>
-        <li>Bundesgesetz über die Krankenversicherung vom 18. März 1994 (KVG)</li>
-        <li>Bundesstatistikverordnung vom 30. April 2025 (BStatV)</li>
-    </ul>
-</body>
+<ul>
+<li>Bundesstatistikgesetz vom 9. Oktober 1992 (BStatG)</li>
+<li>Bundesgesetz über die Krankenversicherung vom 18. März 1994 (KVG)</li>
+<li>Bundesstatistikverordnung vom 30. April 2025 (BStatV)</li>
+</ul>
 
 **Referenzversionen**  
 Für die Klassifikationen, das Kodierungshandbuch und die Aktualisierungen zu den Publikationen der Medizinischen Klassifikationen des BFS sind bei Unterschieden zwischen den Sprachversionen die Originalversionen (deutschsprachige Versionen) massgebend.
@@ -54,13 +50,11 @@ Die «Aktualisierungen zu den Publikationen der Medizinischen Klassifikationen d
    rel="noopener noreferrer">
     Instrumente zur medizinischen Kodierung | Bundesamt für Statistik - BFS:
 </a>
-<body>
-    <ul>
-        <li>Medizinisches Kodierungshandbuch</li>
-        <li>Schweizerische Operationsklassifikation (CHOP)</li>
-        <li>ICD-10-GM</li>
-    </ul>
-</body>
+<ul>
+<li>Medizinisches Kodierungshandbuch</li>
+<li>Schweizerische Operationsklassifikation (CHOP)</li>
+<li>ICD-10-GM</li>
+</ul>
 
 Das Kapitel «FAQ/Klarstellungen» ersetzt das bisherige Kapitel 5 des früheren Rundschreibens. Die Inhalte des bisherigen Kapitels 5 «Anhang» wurden in das neue Kapitel «FAQ/Klarstellungen» migriert.  
 Die «FAQ/Klarstellungen» leiten sich aus (wiederholten) Anfragen an das Kodierungssekretariat zu einem spezifischen oder allgemeinen Sachverhalt ab und wurden innerhalb der Fachgremien diskutiert.  
@@ -94,14 +88,12 @@ Bei Anfragen ohne Dokumentation oder mit ungenügender Dokumentation geben wir k
 **Anonymisierung**  
 Für die Anonymisierung der zugesendeten Dokumente sind die folgenden Angaben von Patientinnen / Patienten und/oder Angehörigen zu entfernen:
 
-<body>
-    <ul>
-        <li>Name, Vorname</li>
-        <li>Geburtstag und Monat (ausgenommen für Neugeborene bis zum Alter von einem Jahr (< 1 Jahr))</li>
-        <li>Wohnadresse</li>
-        <li>Korrespondenzdaten (Telefonnummer, E-Mail-Adresse etc.)</li>
-    </ul>
-</body>
+<ul>
+<li>Name, Vorname</li>
+<li>Geburtstag und Monat (ausgenommen für Neugeborene bis zum Alter von einem Jahr (< 1 Jahr))</li>
+<li>Wohnadresse</li>
+<li>Korrespondenzdaten (Telefonnummer, E-Mail-Adresse etc.)</li>
+</ul>
 
 BFS-Mitarbeiter unterstehen dem Statistikgeheimnis (gemäss Art. 14 des Bundesstatistikgesetzes) sowie der Geheimhaltungspflicht gemäss Datenschutzgesetz.
   

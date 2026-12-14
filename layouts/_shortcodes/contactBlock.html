@@ -10,7 +10,7 @@
 */}}
 <section class="contact-block">
   <h2 class="contact-block__title">
-    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+    <span class="bund-icon bund-icon--info" aria-hidden="true"></span>
     {{ T "contact_block_title" }}
   </h2>
   <div class="contact-block__columns">
@@ -26,7 +26,7 @@
           <span class="contact-block__label">{{ T "contact_block_info_link_text" }}</span>
           <span class="contact-block__subtitle">{{ T "contact_block_info_link_subtitle" }}</span>
         </span>
-        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        <span class="bund-icon bund-icon--extern" aria-hidden="true"></span>
       </a>
     </div>
     <div class="contact-block__column">
@@ -34,7 +34,7 @@
       <p>{{ T "contact_block_feedback_text" }}</p>
       {{ with site.Params.contactEmail -}}
         <a class="contact-block__card" href="mailto:{{ . }}">
-          <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          <span class="bund-icon bund-icon--mail" aria-hidden="true"></span>
           <span class="contact-block__label">{{ . }}</span>
         </a>
       {{- end }}

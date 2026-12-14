@@ -7,16 +7,16 @@ type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
   
-I seguenti aggiornamenti **«Manuale di codifica»** sono validi a partire dal 01.07.2026. 
+I seguenti aggiornamenti del **«Manuale di codifica»** sono validi a partire dal 01.07.2026. (Registro del manuale di codifica 2026, valido fino al 31.12.2026)
   
-{{<markdown>}}Legenda: <font color="green">novità in verde</font>, <font color="red">~~cancellazioni in rosso~~</font>
+{{<markdown>}}{{< legende >}}
 <br><br>
-<font color="green">Le informazioni supplementari sul manuale di codifica 2026, nell'aggiornamento n. 1 del manuale di codifica 2026, restano valide.</font>
+<ins class="neu">Gli aggiornamenti al manuale di codifica 2026 del 01.01.2026 restano validi.</ins>
 <br><br>
-**1.1	SD1804o	Diagnostics traitements de la douleur**
+**SD1804o Diagnosi e terapia del dolore**
   
-Riguarda solo la versione francese
+Riguarda solo la versione francese – contenuto: vedi [pagina in francese]({{< relref path="/Neuerungen/Kodierungshandbuch/2026/01.07.2026" lang="fr" >}}).
 
 {{</markdown>}}

@@ -1,0 +1,171 @@
+// Aktualisierungen zum Kodierungshandbuch (ab 01.01.2027): page laid out like the Word correction documents.
+// Headings follow the Word hierarchy (section, chapter, rule); a rule heading carries the class khb-akt__regel.
+// Farben und Schrift im Design der Bundesverwaltung (wie die übrigen Seiten)
+$khb-akt-grey: $bund-text-600;
+$khb-akt-border: $bund-text-300;
+$khb-akt-head-bg: $bund-secondary-100;
+$khb-akt-chapter-bg: $bund-secondary-50;
+
+.td-content .khb-akt {
+  h2,
+  h3,
+  h4 {
+    scroll-margin-top: 1rem;
+  }
+
+  // Grössen der Titel h2/h3 wie auf den übrigen Seiten (components/_bund.scss), fett
+  h2 {
+    margin-top: 2.5rem;
+    font-weight: 700;
+  }
+
+  h3 {
+    margin-top: 2rem;
+    font-weight: 700;
+  }
+
+  .khb-akt__regel {
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid $khb-akt-border;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: normal;
+
+    @media (min-width: 1280px) {
+      font-size: 1.25rem;
+    }
+  }
+
+  table {
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+  }
+}
+
+.khb-akt__ref {
+  display: block;
+  margin-top: 1rem;
+  color: $khb-akt-grey;
+  font-size: 0.875rem;
+}
+
+.khb-akt__ein {
+  margin-left: 1.25rem;
+}
+
+.khb-akt__i {
+  font-style: italic;
+}
+
+.khb-akt__s {
+  text-decoration: line-through;
+}
+
+.khb-akt__sup {
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.khb-akt__grau {
+  color: $khb-akt-grey;
+}
+
+// Code lists of the examples: no borders, compact, top aligned
+table.khb-akt__kod {
+  width: auto;
+  max-width: 100%;
+
+  td {
+    padding: 0.05rem 1rem 0.05rem 0;
+    border: 0;
+    vertical-align: top;
+  }
+}
+
+// Uniform column widths, so that codes and titles line up in all code lists of the page
+// (lab: label/code/title, liste: bullet/code/title, kode: code/title, nr: number/text)
+table.khb-akt__kod--lab td:nth-child(1) {
+  width: 5rem;
+}
+
+table.khb-akt__kod--lab td:nth-child(2),
+table.khb-akt__kod--liste td:nth-child(2),
+table.khb-akt__kod--kode td:nth-child(1) {
+  width: 8rem;
+}
+
+table.khb-akt__kod--liste td:nth-child(1) {
+  width: 1.5rem;
+}
+
+table.khb-akt__kod--nr td:nth-child(1) {
+  width: 2.5rem;
+}
+
+@media (max-width: 575.98px) {
+  table.khb-akt__kod td {
+    padding-right: 0.6rem;
+  }
+
+  table.khb-akt__kod--lab td:nth-child(1) {
+    width: 3.25rem;
+  }
+
+  table.khb-akt__kod--lab td:nth-child(2),
+  table.khb-akt__kod--liste td:nth-child(2),
+  table.khb-akt__kod--kode td:nth-child(1) {
+    width: 6rem;
+  }
+}
+
+// Tables with borders, as in the Word documents (overview and content tables)
+table.khb-akt__tab {
+  width: 100%;
+
+  th,
+  td {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid $khb-akt-border;
+    vertical-align: top;
+  }
+
+  // Leere Ecke oben links der Kopfzeile: gewöhnliche Zelle statt leerer Spaltenkopf, Aussehen wie der Kopf
+  // (Entscheid 7.10 A vom 10.12.2026)
+  th,
+  td.khb-akt__ecke {
+    background-color: $khb-akt-head-bg;
+    font-weight: 700;
+  }
+}
+
+// Overview of the rules: chapter rows span all columns
+table.khb-akt__ov {
+  font-size: 0.85rem;
+
+  .khb-akt__kap td {
+    background-color: $khb-akt-chapter-bg;
+  }
+}
+
+@media print {
+  .khb-akt h2,
+  .khb-akt h3,
+  .khb-akt__regel {
+    break-after: avoid;
+  }
+
+  // Short code lists stay together; long tables (overview) may break between rows
+  table.khb-akt__kod,
+  .khb-akt tr,
+  .khb-akt__ref {
+    break-inside: avoid;
+  }
+
+  .khb-akt__ref {
+    break-after: avoid;
+  }
+}

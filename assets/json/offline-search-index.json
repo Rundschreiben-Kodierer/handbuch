@@ -1,0 +1,89 @@
+{{- /*
+  Suchindex der Website (ersetzt die Vorlage von Docsy), je Sprache eine Datei.
+  - Text aus dem fertigen HTML: Tabellenzellen, Listenpunkte usw. werden durch Leerzeichen getrennt
+    (bisher klebten Zellen zusammen, z. B. «Sepsis83», und Wörter in Tabellen wurden nicht gefunden).
+  - Medizinisches Kodierungshandbuch: Die Seite selbst bleibt ausgenommen (exclude_search), dafür kommen
+    die Titel aller Kapitel und Regeln aus der Handbuch-Navigation in den Index; ein Treffer öffnet das
+    Handbuch direkt an dieser Stelle.
+  - FAQ (Entscheid 6.5 A vom 10.12.2026): Jede Frage ist ein eigener Eintrag (Titel «0005 CHOP - …», Text der
+    Antwort); ein Treffer öffnet die Seite an der Frage (#faq-0005) und klappt sie auf. Die FAQ-Seite selbst steht
+    nur mit ihrem Titel und dem Text vor den Fragen im Index.
+  - pfad: Titel der übergeordneten Seiten ohne Startseite, für die Anzeige auf der Trefferseite (wie die Brotkrumen).
+  - ohneauszug: Einträge, deren Text nur aus Titeln besteht (Kodierungshandbuch); die Trefferseite zeigt keinen Auszug.
+*/ -}}
+{{- $index := slice -}}
+{{- $laenge := site.Params.offlineSearchSummaryLength | default 70 -}}
+{{- range where .Site.Pages ".Params.exclude_search" "!=" true -}}
+  {{- $seite := . -}}
+  {{- $pfad := slice -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if not .IsHome }}{{ $pfad = $pfad | append .LinkTitle }}{{ end -}}
+  {{- end -}}
+  {{- $html := .Content -}}
+  {{- $fragen := slice -}}
+  {{- if .HasShortcode "article" -}}
+    {{- $teile := split (replaceRE `<div\s+class="article bund-akk` "§FAQ§$0" .Content) "§FAQ§" -}}
+    {{- $html = index $teile 0 -}}
+    {{- $fragen = after 1 $teile -}}
+  {{- end -}}
+  {{- $text := $html | replaceRE `(?s)<(script|style)\b[^>]*>.*?</(?:script|style)>` " " | replaceRE `<[^>]*>` " " | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- $index = $index | append (dict
+      "ref" .RelPermalink
+      "title" .Title
+      "categories" (.Params.categories | default "")
+      "tags" (.Params.tags | default "")
+      "description" (.Description | default "")
+      "body" $text
+      "excerpt" ((.Description | default $text) | truncate $laenge | htmlUnescape)
+      "pfad" $pfad
+  ) -}}
+  {{- range $fragen -}}
+    {{- $nummer := index (index (findRESubmatch `data-faq="([^"]*)"` . 1) 0) 1 -}}
+    {{- $titel := "" -}}
+    {{- with findRESubmatch `(?s)<span class="article-title">(.*?)</span>\s*</span>\s*<span class="bund-akk__pfeil"` . 1 -}}
+      {{- $titel = index (index . 0) 1 | replaceRE `<[^>]*>` "" | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+    {{- end -}}
+    {{- $antwort := "" -}}
+    {{- with split . (printf `id="faq-%s"` (anchorize $nummer)) }}{{ if gt (len .) 1 }}{{ $antwort = index . 1 }}{{ end }}{{ end -}}
+    {{- $antwort = $antwort | replaceRE `^[^>]*>` "" | replaceRE `(?s)<(script|style)\b[^>]*>.*?</(?:script|style)>` " " | replaceRE `<[^>]*>` " " | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+    {{- $index = $index | append (dict
+        "ref" (printf "%s#faq-%s" $seite.RelPermalink (anchorize $nummer))
+        "title" (printf "%s %s" $nummer $titel)
+        "categories" ""
+        "tags" ""
+        "description" ""
+        "body" $antwort
+        "excerpt" ($antwort | truncate $laenge)
+        "pfad" ($pfad | append $seite.LinkTitle)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- range where .Site.Pages ".Params.exclude_search" "==" true -}}
+  {{- $seite := . -}}
+  {{- with findRESubmatch `kodierungshandbuch\s+jahr="(\d{4})"` .RawContent 1 -}}
+    {{- $jahr := index (index . 0) 1 -}}
+    {{- $datei := printf "static/kdh%s/%s/Kodierungshandbuch_%saktuell.html" (substr $jahr 2 2) $seite.Language.Lang $jahr -}}
+    {{- if fileExists $datei -}}
+      {{- $pfad := slice -}}
+      {{- range $seite.Ancestors.Reverse -}}
+        {{- if not .IsHome }}{{ $pfad = $pfad | append .LinkTitle }}{{ end -}}
+      {{- end -}}
+      {{- $pfad = $pfad | append $seite.LinkTitle -}}
+      {{- range findRESubmatch `<li data-seite="[^"]+"><a href="#([^"]+)">([^<]+)</a>` (readFile $datei) -}}
+        {{- $titel := index . 2 | htmlUnescape | strings.TrimSpace -}}
+        {{- $index = $index | append (dict
+            "ref" (printf "%s#%s" $seite.RelPermalink (index . 1))
+            "title" $titel
+            "categories" ""
+            "tags" ""
+            "description" ""
+            "body" (printf "%s %s" $titel $seite.Title)
+            "excerpt" $seite.Title
+            "pfad" $pfad
+            "ohneauszug" true
+        ) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

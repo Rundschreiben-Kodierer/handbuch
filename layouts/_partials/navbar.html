@@ -1,56 +1,148 @@
-{{ $cover := and
-  (.HasShortcode "blocks/cover")
-  (not .Site.Params.ui.navbar_translucent_over_cover_disable)
--}}
+{{/* Kopfzeile im Design der Bundesverwaltung (Design System der Schweizerischen
+  Eidgenossenschaft, github.com/swiss/designsystem), wie www.bfs.admin.ch:
+  Top-Bar, Kopf mit Logo und Amtsname, Hauptnavigation. */ -}}
+{{ $home := .Site.Home -}}
+{{ $current := . -}}
+<a class="bund-skip-link" href="#main-content">{{ T "skip_to_content" }}</a>
 
+<div class="bund-topbar">
+  <div class="bund-container bund-topbar__inner">
+    <a class="bund-topbar__link bund-topbar__behoerden" href="{{ T "topbar_authorities_link" }}" target="_blank" rel="noopener"
+      data-bund-behoerden aria-controls="bund-behoerden" aria-expanded="false">
+      <span class="bund-topbar__text">{{ T "topbar_authorities" }}</span>
+    </a>
+    <div class="bund-topbar__right">
+      <a class="bund-topbar__link bund-topbar__link--portal" href="{{ T "topbar_portal_link" }}" target="_blank" rel="noopener">
+        {{- T "topbar_portal" -}}
+      </a>
+      {{ partial "navbar-lang-selector.html" . -}}
+    </div>
+  </div>
+  {{ partial "bund-behoerden.html" . -}}
+</div>
 
-<div class="header-wrapper">
-  <div class="header-title">
-    <div class="layout-brand">
-      <div class="layout-logo-brand">
-        <a class="layout-logo" href="{{ .Site.Home.RelPermalink }}">
-          {{- /**/ -}}
-          <span class="navbar-brand__logo navbar-logo">
-            {{- if ne .Site.Params.ui.navbar_logo false -}}
-              {{ with resources.Get "icons/logo.svg" -}}
-                {{ ( . | minify).Content | safeHTML -}}
-              {{ end -}}
-            {{ end -}}
-          </span>
-        </a>
-        <div class="layout-federal-brand">
-          <span class="dfi-brand">
-            {{ T "dfi" }}
-          </span>
-          <span class="bfs-brand">
-            {{ T "bfs" }}
-          </span>
-        </div>
-      </div>
-      {{- /**/ -}}
-      <span class="layout-title">
-        <a class="layout-title-link" href="{{ .Site.Home.RelPermalink }}">
-          {{ T "project_title" }}
-        </a>
+<div class="bund-header">
+  {{/* Handy bis 479 px: voller Name über dem Kopf, daneben steht nur das Kürzel (Design System: «top-header__mobile-title»,
+    Entscheid 3.1 A vom 09.12.2026) */ -}}
+  <div class="bund-header__mobiltitel" aria-hidden="true">
+    <div class="bund-container">{{ T "bfs" }} {{ T "project_title" }}</div>
+  </div>
+  <div class="bund-container bund-header__inner">
+    <a class="bund-logo" href="{{ $home.RelPermalink }}">
+      {{ with resources.Get "icons/bund-flag.svg" }}{{ (. | minify).Content | safeHTML }}{{ end -}}
+      {{ with resources.Get "icons/bund-name.svg" }}{{ (. | minify).Content | safeHTML }}{{ end -}}
+      <span class="bund-logo__separator" aria-hidden="true"></span>
+      <span class="bund-logo__title">
+        <span class="bund-logo__office">{{ T "bfs" }}</span>
+        <span class="bund-logo__office-short">{{ T "office_short" }}</span>
+        <span class="bund-logo__site">{{ T "project_title" }}</span>
       </span>
-      {{- /**/ -}}
+    </a>
+    <div class="bund-header__right">
+      <nav class="bund-meta" aria-label="Meta">
+        <a class="bund-meta__item" href="#bund-kontakt">{{ T "meta_contact" }}</a>
+      </nav>
+      <div class="bund-header__search">
+        {{ partial "search-input.html" . }}
+      </div>
+      {{/* Handy und Tablet: Lupe im Kopf, öffnet das Suchfeld unter dem Kopf (Entscheid 3.4 A vom 09.12.2026) */ -}}
+      <button class="bund-suchknopf" type="button" aria-controls="bund-suche-mobil" aria-expanded="false"
+        aria-label="{{ T "search_label" }}" title="{{ T "search_label" }}">
+        <span class="bund-suchknopf__icon" aria-hidden="true"></span>
+      </button>
+      <button class="bund-burger" type="button" aria-controls="bund-mainnav" aria-expanded="false"
+        aria-label="{{ T "menu_label" }}" title="{{ T "menu_label" }}">
+        <span class="bund-burger__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
     </div>
-  </div>
-  <div class="header-controls">
-    <div class="d-none d-lg-block search-layout">
-      {{ partial "search-input.html" . }}
-    </div>
-    {{ partial "navbar-lang-selector.html" . -}}
   </div>
 </div>
-<div class="layout-navigation">
-  <nav>
-    <ul>
-      <li>
-        <a class="active" href="{{ .Site.Home.RelPermalink }}"
-          >{{ T "home_text" }}</a
-        >
-      </li>
+
+<div class="bund-suche-mobil" id="bund-suche-mobil" hidden>
+  {{ partial "search-input.html" . }}
+</div>
+
+<nav class="bund-mainnav collapse" id="bund-mainnav" aria-label="{{ T "main_nav_label" }}">
+  <div class="bund-container bund-mainnav__inner">
+    <ul class="bund-mainnav__list">
+      {{ range $home.Sections.ByWeight -}}
+        {{ $label := T (printf "nav_%s" (lower .Section)) | default .LinkTitle -}}
+        {{ $active := and $current.FirstSection (eq $current.FirstSection .) -}}
+        {{ $bereich := . -}}
+        {{ $kinder := where .Pages "Kind" "in" (slice "page" "section") -}}
+        <li class="bund-mainnav__item">
+          <a class="bund-mainnav__link{{ if $active }} active{{ end }}" href="{{ .RelPermalink }}"
+            {{- if eq $current . }} aria-current="page"{{ end }}
+            {{- with $kinder }} data-bund-panel="{{ partial "bund-panel-id.html" $bereich }}" aria-expanded="false" aria-controls="bund-drawer"{{ end }}>
+            {{- $label -}}
+            {{- with $kinder }}<span class="bund-mainnav__chevron" aria-hidden="true"></span>{{ end -}}
+          </a>
+        </li>
+      {{- end }}
     </ul>
-  </nav>
-</div>
+    {{/* Handymenü wie im Design System (Entscheid 3.3 A vom 09.12.2026): unter den Bereichen die Meta-Navigation
+      (grau) und die Links der Top-Bar (dunkel), die auf dem Handy sonst fehlen */ -}}
+    <ul class="bund-mainnav__zusatz bund-mainnav__zusatz--meta">
+      <li><a href="#bund-kontakt">{{ T "meta_contact" }}</a></li>
+    </ul>
+    <ul class="bund-mainnav__zusatz bund-mainnav__zusatz--topbar">
+      <li><a href="{{ T "topbar_portal_link" }}" target="_blank" rel="noopener">{{ T "topbar_portal" }}</a></li>
+    </ul>
+  </div>
+
+  {{/* Aufklappmenü (wie das Design System der Bundesverwaltung): eine Tafel je Bereich mit Unterseiten,
+    Ebene für Ebene. Ohne JavaScript führen die Links der Hauptnavigation direkt auf die Übersichtsseiten. */ -}}
+  <div class="bund-drawer" id="bund-drawer" hidden>
+    {{ range $home.Sections.ByWeight -}}
+      {{ template "bund-drawer-panel" (dict "node" . "parent" "" "current" $current "level" 1) }}
+    {{- end }}
+  </div>
+</nav>
+<div class="bund-drawer-backdrop" hidden></div>
+{{ with resources.Get "js/bund-navigation.js" -}}
+  {{ $js := . | js.Build (dict "minify" true "target" "es2018") | fingerprint "sha384" -}}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end }}
+
+{{- define "bund-drawer-panel" -}}
+  {{ $node := .node -}}
+  {{ $current := .current -}}
+  {{ $kinder := where $node.Pages.ByWeight "Kind" "in" (slice "page" "section") -}}
+  {{ if $kinder -}}
+    {{ $id := partial "bund-panel-id.html" $node -}}
+    {{ $start := or (eq $current $node) (and (eq $current.Parent $node) (not (where $current.Pages "Kind" "in" (slice "page" "section")))) -}}
+    <div class="bund-drawer__panel" id="{{ $id }}" data-section="{{ partial "bund-panel-id.html" $node.FirstSection }}"
+      {{- with .parent }} data-parent="{{ . }}"{{ end }}{{ if $start }} data-start{{ end }} role="region"
+      aria-label="{{ printf (T "menu_submenu") $node.LinkTitle }}" hidden>
+      <div class="bund-drawer__bar">
+        <button type="button" class="bund-drawer__back{{ if not .parent }} bund-drawer__back--root{{ end }}" data-bund-back="{{ .parent }}">
+          {{- T "menu_back" -}}
+        </button>
+        <button type="button" class="bund-drawer__close">{{ T "menu_close" }}</button>
+      </div>
+      {{ if .parent }}<p class="bund-drawer__kicker">{{ $node.Parent.LinkTitle }}</p>{{ end -}}
+      <p class="bund-drawer__title">{{ $node.LinkTitle }}</p>
+      <ul class="bund-drawer__list">
+        <li>
+          <a class="bund-drawer__link{{ if eq $current $node }} active{{ end }}" href="{{ $node.RelPermalink }}"
+            {{- if eq $current $node }} aria-current="page"{{ end }}>{{ T "menu_overview" }}</a>
+        </li>
+        {{ range $kinder -}}
+          {{ $aktiv := or (eq $current .) ($current.IsDescendant .) -}}
+          <li>
+            {{ if where .Pages "Kind" "in" (slice "page" "section") -}}
+              <button type="button" class="bund-drawer__link bund-drawer__next{{ if $aktiv }} active{{ end }}"
+                data-bund-panel="{{ partial "bund-panel-id.html" . }}" aria-expanded="false">{{ .LinkTitle }}</button>
+            {{- else -}}
+              <a class="bund-drawer__link{{ if $aktiv }} active{{ end }}" href="{{ .RelPermalink }}"
+                {{- if eq $current . }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+            {{- end }}
+          </li>
+        {{ end -}}
+      </ul>
+    </div>
+    {{ range $kinder -}}
+      {{ template "bund-drawer-panel" (dict "node" . "parent" $id "current" $current "level" (add $.level 1)) }}
+    {{- end }}
+  {{- end }}
+{{- end -}}

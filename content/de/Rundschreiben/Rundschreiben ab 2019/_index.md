@@ -1,7 +1,7 @@
 ---
 title: "Rundschreiben ab 2019"
 slug: introduction
-description: ""
+description: "Rundschreiben für Kodiererinnen und Kodierer 2012 bis 2019 mit Anwendungsdatum und Link zum PDF auf der Website des BFS."
 keywords: []
 weight: 113
 type: docs

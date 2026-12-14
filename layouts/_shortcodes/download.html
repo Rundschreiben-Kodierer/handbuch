@@ -1,0 +1,28 @@
+{{- /*
+  Download-Element wie «Download Item» des Design Systems der Bundesverwaltung
+  (app/components/ch/components/DownloadItem.vue: Symbol «Download», Titel, Beschreibung, Meta-Angaben Format | Datum).
+  Entscheid D vom 10.12.2026: Das Register CHOP 2027 – 01.01.2027 zeigt die zugehörige Excel.
+
+  Aufruf auf einer eigenen Zeile:
+    {{< download url="https://…" titel="Aktualisierungen Nr. 1 zur CHOP 2027" text="do-t-14.04.01-chop2027-up-01"
+                 format="XLSX (DE/FR/IT)" datum="14.12.2026" >}}
+  Externe Adressen öffnen in einem neuen Fenster (wie die übrigen Links auf Dateien von statistik.admin.ch).
+*/ -}}
+{{- $url := .Get "url" -}}
+{{- $extern := hasPrefix $url "http" -}}
+<div class="bund-download">
+  <a class="bund-download__item" href="{{ $url }}"{{ if $extern }} target="_blank" rel="noopener noreferrer"{{ end }}>
+    <svg class="bund-download__symbol" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="m19.419 13.698-.375-.649-6.294 3.634v-12.228h-.75v12.228l-6.294-3.634-.375.649 7.044 4.067z"/><path d="m6.00576 19.91649h12.76855v.75h-12.76855z"/></svg>
+    <span class="bund-download__inhalt">
+      <span class="bund-download__titel">{{ .Get "titel" }}</span>
+      {{- with .Get "text" }}
+      <span class="bund-download__text">{{ . }}</span>
+      {{- end }}
+      <span class="bund-download__meta">
+        {{- /* Trennstrich «|» nur sichtbar (CSS); für Screenreader ein unsichtbares Komma zwischen den Angaben */ -}}
+        {{- with .Get "format" }}<span class="bund-download__angabe">{{ . }}{{ if $.Get "datum" }}<span class="visually-hidden">, </span>{{ end }}</span>{{ end -}}
+        {{- with .Get "datum" }}<span class="bund-download__angabe">{{ . }}</span>{{ end -}}
+      </span>
+    </span>
+  </a>
+</div>

@@ -7,11 +7,11 @@ type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
   
 Die nachfolgenden Aktualisierungen **«Kodierungshandbuch»** sind ab dem 01.01.2026 gültig. 
   
-{{<markdown>}}Legende: <font color="green">Neuerungen in grün</font>, <font color="red">~~Löschungen in rot~~</font>
+{{<markdown>}}{{< legende >}}
   
 
 
@@ -21,7 +21,7 @@ Die nachfolgenden Aktualisierungen **«Kodierungshandbuch»** sind ab dem 01.01.
 Betrifft alle Sprachversionen
   
 […]
-Das BFS weist darauf hin, dass es nicht in der Lage ist, anstelle einer Ärztin oder eines Arztes eine Diagnose zu stellen. Es obliegt dem medizinischen ärztlichen Personal zu definieren, welche Eingriffe vorgenommen wurden und die Kodiererinnen und Kodierer darüber zu informieren<font color="green">.</font><font color="red">~~,wobei die Informationen zu den Diagnosen und erfolgten Prozeduren vollständig und schriftlich in den jeweiligen Berichten zur Verfügung gestellt werden müssen.~~</font> 
+Das BFS weist darauf hin, dass es nicht in der Lage ist, anstelle einer Ärztin oder eines Arztes eine Diagnose zu stellen. Es obliegt dem medizinischen ärztlichen Personal zu definieren, welche Eingriffe vorgenommen wurden und die Kodiererinnen und Kodierer darüber zu informieren<ins class="neu">.</ins><del>,wobei die Informationen zu den Diagnosen und erfolgten Prozeduren vollständig und schriftlich in den jeweiligen Berichten zur Verfügung gestellt werden müssen.</del>
 […]
 
 

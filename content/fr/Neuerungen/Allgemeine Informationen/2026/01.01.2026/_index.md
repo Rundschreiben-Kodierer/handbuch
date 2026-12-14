@@ -7,7 +7,7 @@ type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
   
 Les **«Informations générales»** suivantes sont valables à partir du 1er janvier 2026. 
   
@@ -16,19 +16,17 @@ Les **«Informations générales»** suivantes sont valables à partir du 1er ja
 **Instruments de codage en vigueur**<br><br>
 À compter du 1er janvier 2026, les instruments de codage suivants s’appliquent :
 
-<body>
-    <ul>
-        <li>Manuel de codage médical : Le manuel officiel des règles de codage en Suisse. Version 2026 </li>
-        <li>Actualisations des publications des classifications médicales de l'OFS – 01.01.2026</li>
-        <li>Classification suisse des interventions chirurgicales (CHOP) : Index systématique – Version 2026 </li>
-        <li>CIM-10-GM 2024 Index systématique : Classification statistique internationale des maladies et des problèmes de santé connexes, 10ème révision, German Modification</li>
-        <li>CIM-10-GM 2024 Index alphabétique : Classification statistique internationale des maladies et des problèmes de santé connexes, 10ème révision, German Modification</li>        
-    </ul>
-</body>
+<ul>
+<li>Manuel de codage médical : Le manuel officiel des règles de codage en Suisse. Version 2026 </li>
+<li>Actualisations des publications des classifications médicales de l'OFS – 01.01.2026</li>
+<li>Classification suisse des interventions chirurgicales (CHOP) : Index systématique – Version 2026 </li>
+<li>CIM-10-GM 2024 Index systématique : Classification statistique internationale des maladies et des problèmes de santé connexes, 10ème révision, German Modification</li>
+<li>CIM-10-GM 2024 Index alphabétique : Classification statistique internationale des maladies et des problèmes de santé connexes, 10ème révision, German Modification</li>  
+</ul>
   
 Les fichiers de la CIM-10-GM en langue allemande sont établis par le Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) et mis à disposition sur le site Internet <a href="https://www.bfarm.de"
    target="_blank"
-   rel="noopener noreferrer">www.bfarm.de</a> :  
+   rel="noopener noreferrer">www&#46;bfarm.de</a> :  
 Kodiersysteme => Services => Downloads => ICD-10-GM
   
 La statistique SpiGes – qui recense les hospitalisations stationnaires – est une enquête exhaustive annuelle obligatoire. Cette collecte de données suit le principe «once-only», qui consiste à utiliser les données une seule fois, et comprendra également à partir de 2025 les données sur les coûts par cas ainsi que certaines parties de la statistique des hôpitaux (KS). L’objectif est d’utiliser, pour tous les traitements de données ultérieurs, un ensemble cohérent de données standard et de définir les exigences minimales de qualité en matière d’utilisation multiple des données. Les données seront relevées à partir du 1er janvier 2024 (voir projet SpiGes). 
@@ -36,13 +34,11 @@ La statistique SpiGes – qui recense les hospitalisations stationnaires – est
 Les instruments de codage désignés ci-dessus valent pour le codage de toutes les hospitalisations dans les hôpitaux et cliniques de Suisse, y compris les cliniques de réadaptation, psychiatriques et cliniques spécialisées ainsi que les maisons de naissance.
   
 Les bases légales sont :
-<body>
-    <ul>
-        <li>la loi sur la statistique fédérale du 9 octobre 1992 (LSF)</li>
-        <li>la loi fédérale sur l’assurance-maladie du 18 mars 1994 (LAMal)</li>
-        <li>Ordonnance sur la statistique fédérale du 30 avril 2025 (OStatF)</li>
-    </ul>
-</body>
+<ul>
+<li>la loi sur la statistique fédérale du 9 octobre 1992 (LSF)</li>
+<li>la loi fédérale sur l’assurance-maladie du 18 mars 1994 (LAMal)</li>
+<li>Ordonnance sur la statistique fédérale du 30 avril 2025 (OStatF)</li>
+</ul>
 
 **Versions de référence**  
 Pour les classifications, le manuel de codage et les Actualisations des publications des classifications médicales de l'OFS, en cas de divergence entre les versions linguistiques, les versions originales (versions en langue allemande) font foi.
@@ -53,13 +49,11 @@ Les «Actualisations des publications des classifications médicales de l'OFS» 
    rel="noopener noreferrer">
     Instruments pour le codage médical | Office fédéral de la statistique - OFS :
 </a>
-<body>
-    <ul>
-        <li>Manuel de codage médical</li>
-        <li>Classification suisse des interventions chirurgicales (CHOP)</li>
-        <li>CIM-10-GM</li>
-    </ul>
-</body>
+<ul>
+<li>Manuel de codage médical</li>
+<li>Classification suisse des interventions chirurgicales (CHOP)</li>
+<li>CIM-10-GM</li>
+</ul>
 
 Le chapitre «FAQ/Clarifications» remplace l'ancien chapitre 5 de la circulaire précédente. Le contenu de l'ancien chapitre 5 «Annexe» a été transféré dans le nouveau chapitre «FAQ/Clarifications».<br>
 Les «FAQ/clarifications» découlent de demandes (répétées) adressées au secrétariat de codage concernant un sujet spécifique ou général et ont été discutées au sein des comités d'experts.
@@ -94,14 +88,12 @@ Pour toutes les questions sans documentation ou avec une documentation insuffisa
 **Anonymisation**  
 Les informations suivantes du patient et des proches doivent être retirées pour rendre les documents anonymes :
 
-<body>
-    <ul>
-        <li>Nom, prénom</li>
-        <li>Jour et mois de naissance (à l’exception des nouveau-nés jusqu’à l’âge d’un an (< 1 an))</li>
-        <li>Adresse du domicile</li>
-        <li>Coordonnées (numéro de téléphone, adresse e-mail, etc.)</li>
-    </ul>
-</body>
+<ul>
+<li>Nom, prénom</li>
+<li>Jour et mois de naissance (à l’exception des nouveau-nés jusqu’à l’âge d’un an (< 1 an))</li>
+<li>Adresse du domicile</li>
+<li>Coordonnées (numéro de téléphone, adresse e-mail, etc.)</li>
+</ul>
 
 Le personnel de l’OFS est soumis au secret statistique (conformément à l’art. 14 de la loi sur la statistique fédérale) et à la loi fédérale sur la protection des données.
   

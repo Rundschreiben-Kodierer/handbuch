@@ -1,0 +1,32 @@
+{{/* Unterseiten als Karten «Hub Page Item» des Design Systems (Card highlight in der SubpagesSection,
+     github.com/swiss/designsystem 1.0.47; Entscheide 4.2–4.4 A vom 09.12.2026): weisse Karte ohne Rahmen mit versetzter
+     grauer Fläche, auf grauer Fläche über die ganze Breite; Pfeilknopf rot umrandet. Die ganze Karte ist anklickbar
+     (Link auf dem Titel, über die Karte gezogen).
+     Text in der Karte: «kartentext», sonst die Kurzbeschreibung «description» (Karten für Jahre und Daten ohne Text).
+     Titel über den Karten nur auf der Startseite; auf den Übersichtsseiten benennt aria-label den Abschnitt, und die
+     Kartentitel sind Überschriften der zweiten Ebene. */ -}}
+{{/* Seiten mit bund_ausblenden (Trefferseite der Suche) erscheinen nicht als Karte. */ -}}
+{{ $kinder := where (where .Pages.ByWeight "Kind" "in" (slice "page" "section")) "Params.bund_ausblenden" "!=" true -}}
+{{ $start := .IsHome -}}
+{{ with $kinder -}}
+<section class="bund-subpages d-print-none"{{ if not $start }} aria-label="{{ T "subpages_title" }}"{{ end }}>
+  {{ if $start }}<h2 class="bund-subpages__title">{{ T "home_subpages_title" }}</h2>{{ end }}
+  <ul class="bund-subpages__grid">
+    {{ range . -}}
+    <li class="bund-hubkarte">
+      <div class="bund-hubkarte__inhalt">
+        <div class="bund-hubkarte__body">
+          {{ if $start -}}
+          <h3 class="bund-hubkarte__titel"><a class="bund-hubkarte__link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+          {{- else -}}
+          <h2 class="bund-hubkarte__titel"><a class="bund-hubkarte__link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+          {{- end }}
+          {{ with or .Params.kartentext .Description }}<p class="bund-hubkarte__text">{{ . | markdownify | plainify }}</p>{{ end }}
+        </div>
+        <div class="bund-hubkarte__fuss"><span class="bund-hubkarte__pfeil" aria-hidden="true"></span></div>
+      </div>
+    </li>
+    {{ end -}}
+  </ul>
+</section>
+{{- end }}

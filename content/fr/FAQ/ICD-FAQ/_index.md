@@ -1,17 +1,17 @@
 ---
 title: "CIM-FAQ"
 slug: ICDFAQ
-description: ""
+description: "Questions fréquentes et clarifications de l’OFS sur le codage avec la CIM-10-GM, avec mot-clé, date de création et actualisations."
 weight: 30
 type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
 
 <p style="text-align: left;">
 
-{{<markdown>}}Legende: <font color="green">Nouveautés en vert</font>, <font color="red">~~Suppressions en rouge~~</font> {{</markdown>}}
+{{<markdown>}}{{< legende >}} {{</markdown>}}
 
 <br>  
 <br>
@@ -34,7 +34,7 @@ keywords: []
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;">J98.11 / J98.12</td>
   </tr>
   <tr>
@@ -86,7 +86,7 @@ L'absence de ventilation de certaines parties du poumon (segments pulmonaires, l
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;">T82.5 / I71.-</td>
   </tr>
   <tr>
@@ -153,7 +153,7 @@ Une endofuite de **type V** est également appelée endotension. Dans ce cas, on
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;">B67.0† / K77.0*</td>
   </tr>
   <tr>
@@ -204,7 +204,7 @@ Si des composants d'Echinococcus sont également présents dans les tissus envir
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;">I65.2 / I65.3</td>
   </tr>
   <tr>
@@ -222,16 +222,14 @@ Comment enregistrer une sténose carotidienne bilatérale ? Comment enregistrer 
 <br><br>
 <b>Problème/explication:</b><br>
 En principe, il convient de toujours choisir le code CIM le plus spécifique qui décrit le plus précisément le diagnostic documenté.  
-<body>
-    <ul>
-        <li><b>L'occlusion bilatérale d'une seule artère précérébrale</b> (par exemple, l'artère carotide) est codée avec le code spécifique <b>I65.-</b> en indiquant la latéralité. <br>
+<ul>
+<li><b>L'occlusion bilatérale d'une seule artère précérébrale</b> (par exemple, l'artère carotide) est codée avec le code spécifique <b>I65.-</b> en indiquant la latéralité. <br>
 <b>Exemple</b> : occlusion / sténose bilatérale de l'artère carotide → <b>I65.2</b> <i>Occlusion et sténose de l’artère carotide gauche et droite.</i> 
 </li>
-        <li><b>L'occlusion / sténose de plusieurs artères précérébrales différentes </b>est codée avec le code <b>I65.3</b>.<br>
+<li><b>L'occlusion / sténose de plusieurs artères précérébrales différentes </b>est codée avec le code <b>I65.3</b>.<br>
 <b>Exemple</b>: sténose unilatérale ou bilatérale de l'artère vertébrale ainsi qu'une sténose unilatérale ou bilatérale supplémentaire de l'artère carotide interne → <b>I65.3</b> <i>Occlusion et sténose des artères précérébrales, multiples et bilatérales L = R, L ou B.</i> 
 </li>
-    </ul>
-</body>
+</ul>
 <br>
 <br>
 <br>
@@ -254,7 +252,7 @@ En principe, il convient de toujours choisir le code CIM le plus spécifique qui
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;">I10.- / I15.-† L97 / L99.8</td>
   </tr>
   <tr>
@@ -302,7 +300,7 @@ Cette classification permet de distinguer l'ulcère hypertonique des autres type
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;">B02.2† / B02.3 / B02.9</td>
   </tr>
   <tr>
@@ -348,7 +346,7 @@ Un herpès zoster se manifestant dans la zone d'innervation de la première bran
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;">I50.- / I51.-</td>
   </tr>
   <tr>
@@ -397,7 +395,7 @@ Si les symptômes/la dyspnée sont documentés de manière appropriée, les code
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;">Z22.- / U80.-! - U85! / B95! - B98!</td>
   </tr>
   <tr>
@@ -449,8 +447,8 @@ Jusqu’au moment où trois tests de dépistage négatifs consécutifs par local
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
-    <td style="border: 1px solid black;">M80.- / M49.5-</td>
+    <th style="border: 1px solid black;">CIM</th>
+    <td style="border: 1px solid black;">M80.- / M49.5-*</td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
@@ -497,7 +495,7 @@ En complément, un code du groupe CIM-10-GM 2024 M49.5-* <i>Tassement vertébral
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;">J15.8 / J15.9</td>
   </tr>
   <tr>
@@ -550,7 +548,7 @@ Le fait qu'il s'agisse d'une infection d'origine bactérienne ne justifie pas au
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;">I48.- / I47.- / I49.-</td>
   </tr>
   <tr>
@@ -599,7 +597,7 @@ La tachyarythmie / tachycardie ne doit pas être codée en plus de la fibrillati
     <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
-    <th style="border: 1px solid black;">ICD</th>
+    <th style="border: 1px solid black;">CIM</th>
     <td style="border: 1px solid black;">N13.6.- / N13.21 / N39.0 </td>
   </tr>
   <tr>

@@ -1,7 +1,7 @@
 ---
 title: "Circulaire 2025 / 1"
 slug: introduction
-description: ""
+description: "Circulaire pour les codeuses et les codeurs 2025 / 1, à appliquer aux cas dont la date de sortie est postérieure au 01.01.2025 (archives, PDF sur le site web de l’OFS)."
 keywords: []
 weight: 102
 type: docs
@@ -13,7 +13,7 @@ type: docs
 <a href="https://www.bfs.admin.ch/bfs/fr/home/statistiken/gesundheit/nomenklaturen/medkk/instrumente-medizinische-kodierung.assetdetail.33349852.html"
    target="_blank"
    rel="noopener noreferrer">
-    Lien vers la circulaire
+    Circulaire pour les codeuses et les codeurs 2025 / 1 (PDF, site web de l’OFS)
 </a>
 
 

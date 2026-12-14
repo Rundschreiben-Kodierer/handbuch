@@ -6,14 +6,135 @@
 {{- $datei := printf "static/kdh%s/%s/Kodierungshandbuch_%saktuell.html" (substr $jahr 2 2) $lang $jahr -}}
 {{- if fileExists $datei -}}
   {{- $html := readFile $datei -}}
-  {{- with findRE `(?s)<style>.*?</style>` $html 1 }}{{ index . 0 | safeHTML }}{{ end -}}
+  {{- with findRE `(?s)<style>.*?</style>` $html 1 -}}
+    {{- /* Schriftbild der Website (Design der Bundesverwaltung) statt der PDF-Gestaltung:
+           Noto Sans nur Regular und Bold (selbst gehostet, keine Google-Schrift), Farben aus dem Design System.
+           Die Datei des Handbuchs selbst bleibt unverändert. */ -}}
+    {{- $css := index . 0 -}}
+    {{- $css = replaceRE `@import url\([^)]*fonts\.googleapis\.com[^)]*\);?` "" $css -}}
+    {{- $css = replaceRE `--font-nav:[^;]*;` "--font-nav: var(--font-text);" $css -}}
+    {{- $css = replaceRE `font-weight:\s*300` "font-weight: 400" $css -}}
+    {{- $css = replaceRE `font-weight:\s*(500|600)` "font-weight: 700" $css -}}
+    {{- $css = replaceRE `font:\s*(300|500) ` "font: 400 " $css -}}
+    {{- range $alt, $neu := dict
+          "#4F8FD0" "#2f4356" "#2f6aa8" "#2f4356" "#6190cb" "#2f4356" "#8ba2c0" "#6b7280"
+          "#DCE9F6" "#f0f4f7" "#231f20" "#1f2937" "#dc0018" "#d8232a" "#f2f2f2" "#f0f4f7" "#e8e8e8" "#dfe4e9" -}}
+      {{- $css = replaceRE (printf "(?i)%s" $alt) $neu $css -}}
+    {{- end -}}
+    {{ $css | safeHTML }}
+  {{- end -}}
   {{- with findRESubmatch `(?s)<body[^>]*>(.*)</body>` $html 1 -}}
     {{- $body := index (index . 0) 1 -}}
     {{- /* Die Navigation liegt später ausserhalb des Handbuchs: Suche darauf anpassen */ -}}
     {{- $body = replace $body `wrap.querySelectorAll('.khb-nav li')` `document.querySelectorAll('.khb-nav li')` -}}
     {{- $body = replace $body `wrap.querySelector('.khb-nav li[` `document.querySelector('.khb-nav li[` -}}
+    {{- /* Struktur der Seite (Entscheid 09.12.2026, WCAG 1.3.1): Die Seite hat schon ein main (Docsy); das Handbuch wird
+           darin als div eingebettet (Stile und Skript des Handbuchs verwenden nur die Klasse khb-main). Der Sprunglink des
+           Handbuchs («Zum Inhalt springen», href="#") wird ausgeschaltet; «Zum Hauptinhalt springen» der Website führt
+           zum Handbuch. Die Datei des Handbuchs selbst bleibt unverändert. */ -}}
+    {{- $body = replace $body `<main class="khb-main">` `<div class="khb-main">` -}}
+    {{- $body = replace $body `</main>` `</div>` -}}
+    {{- $body = replaceRE `"skip":\s*1` `"skip": 0` $body -}}
     {{- /* Tabellen des Handbuchs von der Docsy-Tabellengestaltung ausnehmen */ -}}
     {{- $body = replace $body `<table class="` `<table class="td-initial ` -}}
+    {{- /* «Auf dieser Seite»: rechte Spalte bündig mit dem rechten Rand des Inhaltsbereichs (wie Kopf und Suche);
+           der Text des Handbuchs endet davor und läuft nie darunter. Das Handbuch rechnete mit 16 px Schrift und
+           setzte die Spalte direkt hinter die Zeilenlänge – mit der Schrift der Website (18/20 px) lag sie im Text. */ -}}
+    {{- $platzAlt := `  function platz() {
+    if (!zwischentitel.length) { seitenAside.hidden = true; return; }
+    var r = main.getBoundingClientRect();
+    var rechts = ZEILE ? Math.min(r.right, r.left + parseFloat(ZEILE) * 16) : r.right;
+    rechts = Math.max(rechts, Math.min(r.right, inhaltRechts(rechts)));
+    var frei = window.innerWidth - rechts - 40;
+    if (frei < 230) { seitenAside.hidden = true; document.documentElement.classList.remove('khb-aufseite-rechts'); return; }
+    seitenAside.style.left = (rechts + 40) + 'px';
+    seitenAside.style.width = Math.min(300, frei - 16) + 'px';
+    seitenAside.hidden = false;
+    document.documentElement.classList.add('khb-aufseite-rechts');
+    spion();
+  }` -}}
+    {{- $platzNeu := `  function platz() {
+    var rechtsSpalte = document.documentElement.classList;
+    function ohne() { seitenAside.hidden = true; rechtsSpalte.remove('khb-aufseite-rechts'); main.style.paddingRight = ''; }
+    if (!zwischentitel.length) { ohne(); return; }
+    var r = main.getBoundingClientRect();
+    var rahmen = document.querySelector('.bund-mainnav__inner');
+    var rand = r.right;
+    if (rahmen) { var rb = rahmen.getBoundingClientRect(); rand = Math.min(window.innerWidth - 16, rb.right - (parseFloat(getComputedStyle(rahmen).paddingRight) || 0)); }
+    var breite = 260, abstand = 56;
+    var links = rand - breite;
+    if (links - abstand - r.left < 600) { ohne(); return; }
+    main.style.paddingRight = Math.max(0, r.right - (links - abstand)) + 'px';
+    seitenAside.style.left = links + 'px';
+    seitenAside.style.width = breite + 'px';
+    seitenAside.hidden = false;
+    rechtsSpalte.add('khb-aufseite-rechts');
+    spion();
+  }` -}}
+    {{- if not (strings.Contains $body $platzAlt) -}}
+      {{- warnf "kodierungshandbuch: Funktion platz() im Handbuch %s nicht gefunden – rechte Spalte «Auf dieser Seite» unverändert" $datei -}}
+    {{- end -}}
+    {{- $body = replace $body $platzAlt $platzNeu -}}
+    {{- /* Sprachwechsel behält die Seite (Funktion 16 des Handbuchs): Das Handbuch ergänzt die Adressen der
+           Sprachlinks im Kopf um die aktuelle Stelle (#…). Die Sprachwahl der Website ist seit dem 09.12.2026 ein
+           Auswahlfeld (Language Switcher des Design Systems); die Stelle kommt darum in die Werte der Optionen
+           (data-basis + #Stelle). Die Datei des Handbuchs selbst bleibt unverändert. */ -}}
+    {{- $sprAlt := `sprachLinks.forEach(function (a) { a.setAttribute('href', a.getAttribute('data-basis') + (id ? '#' + id : '')); });` -}}
+    {{- $sprNeu := printf "%s document.querySelectorAll('#bund-lang-select option[data-basis]').forEach(function (o) { o.value = o.getAttribute('data-basis') + (id ? '#' + id : ''); });" $sprAlt -}}
+    {{- if not (strings.Contains $body $sprAlt) -}}
+      {{- warnf "kodierungshandbuch: Sprachwechsel im Handbuch %s nicht gefunden – Sprachwechsel führt auf die Startseite" $datei -}}
+    {{- end -}}
+    {{- $body = replace $body $sprAlt $sprNeu -}}
+    {{- /* Symbole des Design Systems im Handbuch (Entscheide I1 A und I2 A vom 10.12.2026; Icons aus
+           github.com/swiss/designsystem, app/assets/icons/*.svg,
+           Kopie in assets/icons/ds): Link, Printer, Menu, Search, Duplicate, ArrowUp, ChevronLeft/Right/Up/Down, Cancel,
+           ArrowDown, ArrowLeft/Right, Checkmark (CSS). Ersetzt werden nur die Symbole im eingebetteten Handbuch; die Datei
+           des Handbuchs selbst bleibt unverändert. Fehlt eine Stelle (andere Handbuchdatei), erscheint eine Warnung und das
+           bisherige Symbol bleibt. */ -}}
+    {{- $ic := dict -}}
+    {{- range $k, $v := dict "link" (slice "Link" 20) "druck" (slice "Printer" 20) "menu" (slice "Menu" 24) "lupe" (slice "Search" 24)
+          "kopie" (slice "Duplicate" 18) "hoch" (slice "ArrowUp" 24) "zurueck" (slice "ChevronLeft" 20) "weiter" (slice "ChevronRight" 20)
+          "vor" (slice "ChevronUp" 20) "nach" (slice "ChevronDown" 20) "zu" (slice "Cancel" 22) "runter" (slice "ArrowDown" 18)
+          "links" (slice "ArrowLeft" 18) "rechts" (slice "ArrowRight" 18) -}}
+      {{- $ic = merge $ic (dict $k (partial "khb-ds-icon.html" (dict "name" (index $v 0) "w" (index $v 1)))) -}}
+    {{- end -}}
+    {{- $svgNeu := printf "  var SVG = {\n    link: '%s',\n    druck: '%s',\n    menu: '%s',\n    kopie: '%s',\n    hoch: '%s',\n    lupe: '%s'\n  };"
+          $ic.link $ic.druck $ic.menu $ic.kopie $ic.hoch $ic.lupe -}}
+    {{- $ersatz := slice
+          (slice "(?s)  var SVG = \\{\\n    link: .*?\\n  \\};" $svgNeu)
+          (slice "\">‹</button>" (printf "\">%s</button>" $ic.zurueck))
+          (slice "\">›</button>" (printf "\">%s</button>" $ic.weiter))
+          (slice "'‹ ' + kurz" (printf "'%s ' + kurz" $ic.zurueck))
+          (slice "kurz + ' ›'" (printf "kurz + ' %s'" $ic.weiter))
+          (slice "<span class=\"sep\" aria-hidden=\"true\">›</span>" (printf "<span class=\"sep\" aria-hidden=\"true\">%s</span>" $ic.weiter))
+          (slice "\">▲</button>" (printf "\">%s</button>" $ic.vor))
+          (slice "\">▼</button>" (printf "\">%s</button>" $ic.nach))
+          (slice "hidden>&times;</button>" (printf "hidden>%s</button>" $ic.zu))
+          (slice "'khb-overlay-zu', '&times;'" (printf "'khb-overlay-zu', '%s'" $ic.zu))
+          (slice "aria-label=\"' + T.zu + '\">&times;</button>" (printf "aria-label=\"' + T.zu + '\">%s</button>" $ic.zu))
+          (slice "T.fn + ' ↓</a>'" (printf "T.fn + ' %s</a>'" $ic.runter))
+          (slice "\">&larr; " (printf "\">%s " $ic.links))
+          (slice " &rarr;</a>" (printf " %s</a>" $ic.rechts)) -}}
+    {{- range $i, $e := $ersatz -}}
+      {{- if eq $i 0 -}}
+        {{- if not (findRE (index $e 0) $body 1) -}}
+          {{- warnf "kodierungshandbuch: Symbole (var SVG) im Handbuch %s nicht gefunden – Symbole unverändert" $datei -}}
+        {{- end -}}
+        {{- $body = replaceRE (index $e 0) (index $e 1) $body 1 -}}
+      {{- else -}}
+        {{- if not (strings.Contains $body (index $e 0)) -}}
+          {{- warnf "kodierungshandbuch: Symbol «%s» im Handbuch %s nicht gefunden – bleibt unverändert" (index $e 0) $datei -}}
+        {{- end -}}
+        {{- $body = replace $body (index $e 0) (index $e 1) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- /* Name der Handbuch-Navigation in der Sprache der Seite (Entscheid 7.11 A vom 10.12.2026): Das Handbuch nennt sie
+           in allen Sprachen «Inhaltsnavigation». Die Datei des Handbuchs selbst bleibt unverändert. */ -}}
+    {{- $navAlt := `<nav class="khb-nav" aria-label="Inhaltsnavigation">` -}}
+    {{- if not (strings.Contains $body $navAlt) -}}
+      {{- warnf "kodierungshandbuch: Navigation im Handbuch %s nicht gefunden – Name der Navigation unverändert" $datei -}}
+    {{- end -}}
+    {{- $body = replace $body $navAlt (printf `<nav class="khb-nav" aria-label="%s">` (T "khb_inhaltsnavigation")) -}}
     {{ $body | safeHTML }}
   {{- end -}}
   <script>
@@ -46,7 +167,6 @@
       if (treffer && kasten) treffer.style.marginLeft = kasten.style.marginLeft;
     })();
   </script>
-   <style>main h1:not(.khb h1) { display: none; }</style>
 {{- else -}}
   {{- if hugo.IsServer }}<p style="color:red">Kodierungshandbuch: Datei {{ $datei }} nicht gefunden</p>{{ end -}}
 {{- end -}}

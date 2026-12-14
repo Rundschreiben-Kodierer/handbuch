@@ -1,16 +1,16 @@
 ---
 title: "CHOP-FAQ"
 slug: CHOPFAQ
-description: ""
+description: "Domande frequenti e chiarimenti dell’UST sull’applicazione della Classificazione svizzera degli interventi chirurgici (CHOP), con parola chiave, data di creazione e aggiornamenti."
 weight: 20
 type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
 
 <p style="text-align: left;">
-{{<markdown>}}Legende: <font color="green">Novità in verde</font>, <font color="red">~~Cancellazioni in rosso~~</font> {{</markdown>}}
+{{<markdown>}}{{< legende >}} {{</markdown>}}
 
 
 <br>  
@@ -88,13 +88,11 @@ Un intervento a cielo aperto per una coartazione aortica congenita viene codific
 <b>Problema/Spiegazione:</b><br>
 Per la registrazione della trombectomia percutanea transluminale di vasi polmonari tramite sistema di rimozione di trombi vanno impiegati un codice e due codici supplementari:
 <br>
-<body>
-    <ul>
-        <li>39.75.17 <i>Trombectomia percutanea transluminale, altri vasi</i></li>
-        <li>00.4B.13 <i>PCI dei vasi polmonari</i></li>
-        <li>Codici supplementari pertinenti del gruppo di elementi 00.4F.2- <i>Impiego di sistemi di rimozione di trombi e corpi estranei catetere-guidati, secondo il numero di sistemi</i></li>
-    </ul>
-</body>
+<ul>
+<li>39.75.17 <i>Trombectomia percutanea transluminale, altri vasi</i></li>
+<li>00.4B.13 <i>PCI dei vasi polmonari</i></li>
+<li>Codici supplementari pertinenti del gruppo di elementi 00.4F.2- <i>Impiego di sistemi di rimozione di trombi e corpi estranei catetere-guidati, secondo il numero di sistemi</i></li>
+</ul>
 (A seconda dei casi, vanno presi in considerazione ulteriori codici CHOP)
 <br>
 <br>
@@ -124,7 +122,7 @@ Per la registrazione della trombectomia percutanea transluminale di vasi polmona
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
-    <td style="border: 1px solid black;">39.71.- / 39.78.5.- / 39.73.4-</td>
+    <td style="border: 1px solid black;">39.71.- / <del>39.78.5.-</del> <ins class="neu">39.78.5-</ins> / 39.73.4-</td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Regola di codifica</th>
@@ -138,17 +136,15 @@ Per i codici della sottocategoria 39.71.- <i>Impianto endovascolare di stent gra
 <br>
 <br>
 Il gruppo di elementi 39.78.5- comprende tre codici supplementari:
-<body>
-    <ul>
-        <li>39.78.51 <i>Estremità dello stent graft [stent ricoperto] inferiore, aortico</i></li>
-        <li>39.78.52 <i>Estremità dello stent graft [stent ricoperto] inferiore, aorto-mono-iliaco</i></li>
-        <li>39.78.53 <i>Estremità degli stent grafts [stents ricoperti] inferiori, aorto-bi-iliaci</i></li>
-    </ul>
-</body>
+<ul>
+<li>39.78.51 <i>Estremità dello stent graft [stent ricoperto] inferiore, aortico</i></li>
+<li>39.78.52 <i>Estremità dello stent graft [stent ricoperto] inferiore, aorto-mono-iliaco</i></li>
+<li>39.78.53 <i>Estremità degli stent grafts [stents ricoperti] inferiori, aorto-bi-iliaci</i></li>
+</ul>
 Nella seguente tabella è illustrato graficamente il significato del codice supplementare corrispondente a ciascun corpo principale (in blu).
 <br>
 <br>
-{{<insertImage image="FAQCHOP0003Tabelle1IT.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0003Tabelle1IT.png" class="edge max-w-90" description="Schema dei codici supplementari 39.78.51, 39.78.52 e 39.78.53: posizione degli stent graft più distali">}}
 <br>
 <br>
 Gli stent graft che terminano aortomonoiliacali o aortobiiliacali (corpo principale (blu)) possono essere prolungati con stent graft nell'arteria iliaca comune sinistra e/o destra (vengono quindi modellati ulteriori stent graft, verde). In questo caso, devono essere codificati anche i codici corrispondenti della sottocategoria 39.7B.- <i>Impianto endovascolare di stent grafts [stents ricoperti] nelle arterie iliache comune ed esterna</i>.<br>
@@ -156,19 +152,38 @@ Gli stent graft che terminano aortomonoiliacali o aortobiiliacali (corpo princip
 La tabella seguente illustra le diverse situazioni di una protesi addominale principale senza aperture (indicata in blu nello schema):
 <br>
 <br>
-{{<insertImage image="FAQCHOP0003Tabelle2IT.png" class="edge max-w-90">}}
+<div class="bund-faq-beispiele">
+<figure class="bund-faq-beispiel">
+<figcaption class="bund-faq-beispiel__titel">39.78.52 «aorto-mono-iliaco»</figcaption>
+{{<insertImage image="FAQCHOP0003Kodierbeispiel1.png" class="bund-faq-beispiel__bild" description="">}}
+<p>Codifica:</p>
+<ul><li>39.71.21<br>Tutti i fori alle estremità prossimale e distale dello stent grafts [stents ricoperti] nonché gli scallops non sono enumerati tra le aperture.</li><li>39.78.52</li><li>Un codice da 39.7B.- (39.7B.11 (senza apertura), 39.7B.12 (con apertura) (apertura non indicata))</li></ul>
+</figure>
+<figure class="bund-faq-beispiel">
+<figcaption class="bund-faq-beispiel__titel">39.78.53 «aorto-bi-iliaci»</figcaption>
+{{<insertImage image="FAQCHOP0003Kodierbeispiel2.png" class="bund-faq-beispiel__bild" description="">}}
+<p>Codifica:</p>
+<ul><li>39.71.21<br>Tutti i fori alle estremità prossimale e distale dello stent grafts [stents ricoperti] nonché gli scallops non sono enumerati tra le aperture.</li><li>39.78.53</li><li>Due codici da 39.7B.- (39.7B.11 (senza apertura), 39.7B.12 (con apertura) (apertura non indicata))</li></ul>
+</figure>
+<figure class="bund-faq-beispiel">
+<figcaption class="bund-faq-beispiel__titel">39.78.53 «aorto-bi-iliaci»</figcaption>
+{{<insertImage image="FAQCHOP0003Kodierbeispiel3.png" class="bund-faq-beispiel__bild" description="">}}
+<p>Codifica:</p>
+<ul><li>39.71.21<br>Tutte le fori alle estremità prossimale e distale dello stent grafts [stents ricoperti] nonché gli scallops non sono enumerati tra le aperture.</li><li>39.78.53</li><li>Un codice da 39.7B.- (39.7B.11 (senza apertura), 39.7B.12 (con apertura) (apertura non indicata))</li></ul>
+</figure>
+</div>
 <br>
 <br>
 <br>
 {{</article>}}
 
 
-{{<article number="0004"  numberColor="black" title="CHOP - Codifica di stents / protesi non vascolari" collapsibleClass="d-inline-block" groupId="chopfaq">}}
+{{<article number="0004" numberColor="green" title="CHOP - Rilevazione della quantità di stents/protesi non vascolari" collapsibleClass="d-inline-block" groupId="chopfaq">}}
 
 <table border="1" style="border-collapse: collapse;">
   <tr>
     <th style="border: 1px solid black;">Parola chiave</th>
-    <td style="border: 1px solid black;">Stent / Protesi / non vascolari</td>
+    <td style="border: 1px solid black;">Stents / Protesi / Non vascolari</td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Creato</th>
@@ -176,7 +191,7 @@ La tabella seguente illustra le diverse situazioni di una protesi addominale pri
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aggiornato</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
@@ -184,14 +199,78 @@ La tabella seguente illustra le diverse situazioni di una protesi addominale pri
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
-    <td style="border: 1px solid black;">42.81.-/ 51.87.- / 51.9A / 09.83 / 31.93 / 31.96 / 33.91.2- / 44.99.5- /<br> 46.99.6 / 48.99.- / 52.93.- / 52.95.4- / 52.95.5- / 58.99.- / 60.99.31
-</td>
+    <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Regola di codifica</th>
     <td style="border: 1px solid black;"></td>
   </tr>
 </table>
+
+<ins class="neu bund-fassung-neu">
+
+<b>Problema/Spiegazione:</b><br>
+Diversi metodi permettono di registrare indicazioni quantitative nella CHOP. Per quanto riguarda la rilevazione di stents/protesi non vascolari vi sono le seguenti possibilità:
+<ul>
+<li>l’indicazione della quantità è inclusa nel codice primario</li>
+<li>l’indicazione della quantità si effettua registrando più volte un codice.</li>
+</ul>
+
+<b>Esempi:</b><br>
+<br>
+<b>L’indicazione della quantità è inclusa nel codice primario:</b><br>
+Il giorno X vengono inserite <u>due</u> protesi autoespandenti nell’esofago per via endoscopica. Il giorno Y viene sostituita <u>una</u> protesi autoespandente per via endoscopica.
+<br><br>
+{{<grid class="ps-0">}}
+    {{<grid/column>}}
+Giorno X:
+    {{</grid/column>}}
+    {{<grid/column>}}
+42.81.41 <i>Inserzione e sostituzione di <u>due</u> protesi autoespandenti (tubo permanente) nell’esofago, per via endoscopica</i>
+    {{</grid/column>}}
+{{</grid>}}
+
+{{<grid class="ps-0">}}
+    {{<grid/column>}}
+Giorno Y:
+    {{</grid/column>}}
+    {{<grid/column>}}
+42.81.40 <i>Inserzione e sostituzione di <u>una</u> protesi autoespandente (tubo permanente) nell’esofago, per via endoscopica</i>
+    {{</grid/column>}}
+{{</grid>}}
+<br>
+<b>L’indicazione della quantità si effettua registrando più volte un codice:</b><br>
+Il giorno X vengono inserite <u>due</u> protesi non autoespandenti nell’intestino con tecnica chirurgica a cielo aperto. Il giorno Y sono rimosse <u>entrambe</u> con tecnica chirurgica a cielo aperto e sostituite da <u>una</u> protesi autoespandente.
+<br><br>
+{{<grid class="ps-0">}}
+    {{<grid/column>}}
+Giorno X:
+    {{</grid/column>}}
+    {{<grid/column>}}
+46.99.51 <i>Inserzione o sostituzione di una protesi non autoespandente nell’intestino, chirurgica a cielo aperto</i><br>
+46.99.51 <i>Inserzione o sostituzione di una protesi non autoespandente nell’intestino, chirurgica a cielo aperto</i>
+    {{</grid/column>}}
+{{</grid>}}
+
+{{<grid class="ps-0">}}
+    {{<grid/column>}}
+Giorno Y:
+    {{</grid/column>}}
+    {{<grid/column>}}
+46.99.71 <i>Rimozione di protesi dell’intestino, chirurgica a cielo aperto</i><br>
+46.99.71 <i>Rimozione di protesi dell’intestino, chirurgica a cielo aperto</i><br>
+46.99.61 <i>Inserzione o sostituzione di una protesi autoespandente nell’intestino, chirurgica a cielo aperto</i>
+    {{</grid/column>}}
+{{</grid>}}
+<br>
+Da notare che nella CHOP, per le protesi di forma tubolare, sono utilizzate diverse denominazioni come tubo, stent o stent graft.
+
+</ins>
+<br>
+
+<strong>Versione valida dal 01.01.2026 al 31.12.2026</strong>
+
+<del class="bund-fassung-alt">
 
 <b>Problema/Spiegazione:</b><br>
 I seguenti codici sono strutturati in base al numero di stents/protesi impiantati. 
@@ -318,7 +397,8 @@ Giorno Y:
 46.99.61 <i>Inserzione o sostituzione di una protesi autoespandente nell’intestino, chirurgica a cielo aperto</i> va indicato<b> una volta</b>.
     {{</grid/column>}}
 {{</grid>}}
-<br>
+
+</del>
 <br>
 {{</article>}}
 
@@ -358,7 +438,22 @@ La tabella seguente fornisce una panoramica approssimativa della rappresentazion
   
 {{</markdown>}}
 <br><br>
-{{<insertImage image="FAQCHOP0005TabelleIT.png" class="edge max-w-90">}}
+<div class="bund-faq-tabelle" role="region" aria-label="Tabella delle sezioni di classificazione per stent e stent graft (39.71.- e 39.73.-, 39.7B.-, 36.03.- e 36.08.-, 39.B-): localizzazione, tipo di materiale, accesso e codici supplementari" tabindex="0">
+<table class="bund-faq-tabelle__tabelle bund-faq-tabelle--0005">
+<thead>
+<tr><th scope="col"><b>Sezione di classificazione</b></th><th scope="col" class="bund-faq-tabelle__blau"><b>39.71.- e 39.73.-</b></th><th scope="col" class="bund-faq-tabelle__hellblau"><b>39.7B.-</b></th><th scope="col" class="bund-faq-tabelle__orange"><b>36.03.- e 36.08.-</b></th><th scope="col" class="bund-faq-tabelle__gelb"><b>39.B-</b></th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><b>Localizzazione</b></th><td class="bund-faq-tabelle__blau"><b>Aorta</b></td><td class="bund-faq-tabelle__hellblau"><b>Arterie iliache comune ed esterna</b></td><td class="bund-faq-tabelle__orange"><b>Arterie coronarie</b></td><td class="bund-faq-tabelle__gelb"><b>Diversi vasi sanguigni</b></td></tr>
+<tr><th scope="row">Localizzazione ulteriormente differenziata nella sottocategoria corrispondente</th><td class="bund-faq-tabelle__blau">Sì</td><td class="bund-faq-tabelle__hellblau">No</td><td class="bund-faq-tabelle__orange">No (Nota: Differenziazione una o più arterie coronarie)</td><td class="bund-faq-tabelle__gelb">Sì</td></tr>
+<tr><th scope="row"><b>Tipo di materiale</b></th><td class="bund-faq-tabelle__blau"><b>Stent grafts [stents ricoperti]</b></td><td class="bund-faq-tabelle__hellblau"><b>Stent grafts [stents ricoperti]</b></td><td class="bund-faq-tabelle__orange"><b>Stents e stent grafts [stents ricoperti]</b></td><td class="bund-faq-tabelle__gelb"><b>Stents e stent grafts [stents ricoperti]</b></td></tr>
+<tr><th scope="row">Tipo di materiale ulteriormente differenziato nella sottocategoria corrispondente</th><td class="bund-faq-tabelle__blau">Sì</td><td class="bund-faq-tabelle__hellblau">Sì</td><td class="bund-faq-tabelle__orange">Sì</td><td class="bund-faq-tabelle__gelb">Sì</td></tr>
+<tr><th scope="row"><b>Accesso</b></th><td class="bund-faq-tabelle__blau"><b>Endovascolare</b></td><td class="bund-faq-tabelle__hellblau"><b>Endovascolare</b></td><td class="bund-faq-tabelle__orange"><b>chirurgico a cielo aperto</b> (nel titolo del codice superiore: torace aperto)<br><b>percutaneo transluminale</b></td><td class="bund-faq-tabelle__gelb"><b>Endovascolare</b></td></tr>
+<tr><th scope="row">Nota</th><td class="bund-faq-tabelle__blau">39.71.- e 39.73.- non comprendono:<br>- stents non ricoperti impiantati nell’aorta e stent Cheatham-Platinum ricoperti <span class="bund-nobr">--&gt;</span> 39.B-<br>- stents per flusso laminare in caso di aneurismi impiantati nell’aorta <span class="bund-nobr">--&gt;</span> 39.B-</td><td class="bund-faq-tabelle__hellblau">39.7B.- non comprende:<br>- stents non ricoperti impiantati nell’arteria iliaca <span class="bund-nobr">--&gt;</span> 39.B-<br>- stents Cheatham-Platinum ricoperti <span class="bund-nobr">--&gt;</span> 39.B-<br>- stents in nitinol a maglia monofilamento impiantati nell’arteria iliaca <span class="bund-nobr">--&gt;</span> 39.B-<br>- stents per flusso laminare in caso di aneurismi impiantati nell’arteria iliaca <span class="bund-nobr">--&gt;</span> 39.B-<br>- stents ricoperti impiantati nell’arteria iliaca interna <span class="bund-nobr">--&gt;</span> 39.B-</td><td class="bund-faq-tabelle__orange"></td><td class="bund-faq-tabelle__gelb">39.B- non comprende:<br>- stent grafts [stent ricoperti] impiantati nell’aorta <span class="bund-nobr">--&gt;</span> 39.71.- e 39.73.-<br>- stent grafts [stent ricoperti] impiantati nell’arterie iliache comune ed esterna <span class="bund-nobr">--&gt;</span> 39.7B.-<br>- stents e stent grafts [stent ricoperti] impiantati nell’arterie coronarie <span class="bund-nobr">--&gt;</span> 36.03.- e 36.08.-</td></tr>
+<tr><th scope="row">Codici supplementari per la registrazione di informazioni aggiuntive relative agli stent o stent grafts [stents ricoperti] impiantati</th><td class="bund-faq-tabelle__blau">39.78.5-</td><td class="bund-faq-tabelle__grau">Nessuno</td><td class="bund-faq-tabelle__hellgelb">39.C2.- e 39.C3.-</td><td class="bund-faq-tabelle__hellgelb">39.C-</td></tr>
+</tbody>
+</table>
+</div>
 <br><br>
 Per riportare il numero di stents/stent grafts impiantati, è necessario inserire il codice corrispondente per ogni stent / stent graft impiantato.
 I codici aggiuntivi che consentivano di registrare il totale degli stents/stent grafts impiantati durante la degenza sono stati eliminati dalla CHOP.
@@ -467,16 +562,14 @@ I codici 38.7X.11 <i>Inserzione di sistema di protezione da embolia nella vena c
 
 <b>Problema/Spiegazione:</b><br>
 I seguenti codici della sottocategoria 51.99.- <i>Altre operazioni sulle vie biliari</i> devono essere riportati solo per interventi chirurgici a cielo aperto o laparoscopici:
-<body>
-    <ul>
-        <li>51.99.00 <i>Altri interventi sulle vie biliari, NAS</i> e 51.99.99 <i>Altri interventi sulle vie biliari, altro</i></li>
-        <li>51.99.11 <i>Distruzione in dotti biliari</i></li>
-        <li>51.99.12 <i>Inserimento di drenaggio nel dotto biliare</i></li>
-        <li>51.99.13 <i>Emostasi di dotti biliari</i></li>
-        <li>51.99.14 <i>Revisione di dotti biliari</i></li>
-        <li>51.99.91 <i>Altre ricostruzioni delle vie biliari</i></li>
-    </ul>
-</body>
+<ul>
+<li>51.99.00 <i>Altri interventi sulle vie biliari, NAS</i> e 51.99.99 <i>Altri interventi sulle vie biliari, altro</i></li>
+<li>51.99.11 <i>Distruzione in dotti biliari</i></li>
+<li>51.99.12 <i>Inserimento di drenaggio nel dotto biliare</i></li>
+<li>51.99.13 <i>Emostasi di dotti biliari</i></li>
+<li>51.99.14 <i>Revisione di dotti biliari</i></li>
+<li>51.99.91 <i>Altre ricostruzioni delle vie biliari</i></li>
+</ul>
 Il codice 51.99.90 <i>Altri interventi endoscopici sulle vie biliari</i>, come indicato nel titolo, deve essere utilizzato solo per gli interventi endoscopici.
 <br>
 <br>
@@ -560,7 +653,34 @@ Analogamente, se in occasione di una sostituzione di endoprotesi di ginocchio vi
 <b>Problema/Spiegazione:</b><br>
 La seguente tabella precisa l’utilizzo del codice e del codice supplementare per gli interventi multipli in un solo tempo operatorio sulla base dell’esempio della mano.
 <br><br>
-{{<insertImage image="FAQCHOP0009TabelleIT.png" class="edge max-w-90">}}
+<div class="bund-faq-tabelle" role="region" aria-label="Tabella di esempi di interventi su più raggi della mano (casi 1–9) con codici, lateralità e codice supplementare 00.9C.-" tabindex="0">
+<table class="bund-faq-tabelle__tabelle bund-faq-tabelle--0009">
+<caption>Interventi multipli in un solo tempo operatorio su mani – Esempi</caption>
+<thead>
+<tr><td colspan="2"></td><th scope="colgroup" colspan="2">Intervento</th><th scope="colgroup" colspan="3">00.9C.1- Interventi multipli in un solo tempo operatorio su raggi metacarpali e digitali</th></tr>
+<tr><th scope="col">Caso</th><th scope="col">Descrizione</th><th scope="col">Codice intervento</th><th scope="col">Lateralità</th><th scope="col">Codice supplementare</th><th scope="col">Titolo</th><th scope="col">Lateralità</th></tr>
+</thead>
+<tbody>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="1">Caso 1</th><td rowspan="1"><p>Intervento di tipo A al dito del secondo raggio della mano sinistra</p></td><td>Codice dell’intervento di tipo A</td><td>Monolaterale<br>sinistra</td><td colspan="3" class="bund-faq-tabelle__kein">Nessun codice</td></tr>
+<tr><th scope="rowgroup" rowspan="2">Caso 2</th><td rowspan="2"><p>Intervento di tipo A al dito del secondo raggio della mano sinistra</p><p>Intervento di tipo B al dito del terzo raggio della mano destra</p></td><td>Codice dell’intervento di tipo A</td><td>Monolaterale<br>sinistra</td><td colspan="3" rowspan="2" class="bund-faq-tabelle__kein">Nessun codice</td></tr>
+<tr><td>Codice dell’intervento di tipo B</td><td>Monolaterale<br>destra</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="2">Caso 3</th><td rowspan="2"><p>Intervento di tipo A al dito del secondo raggio della mano sinistra</p><p>Intervento di tipo B al metacarpo, secondo raggio della mano sinistra</p></td><td>Codice dell’intervento di tipo A</td><td>Monolaterale<br>sinistra</td><td colspan="3" rowspan="2" class="bund-faq-tabelle__kein">Nessun codice</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><td>Codice dell’intervento di tipo B</td><td>Monolaterale<br>sinistra</td></tr>
+<tr><th scope="rowgroup" rowspan="2">Caso 4</th><td rowspan="2"><p>Intervento di tipo A alle dita del secondo e terzo raggio della mano sinistra</p><p>Intervento di tipo B al dito del terzo raggio della mano sinistra</p></td><td>Codice dell’intervento di tipo A</td><td>Monolaterale<br>sinistra</td><td>00.9C.11</td><td>Interventi multipli in un solo tempo operatorio su 2 raggi metacarpali e digitali</td><td>Monolaterale<br>sinistra</td></tr>
+<tr><td>Codice dell’intervento di tipo B</td><td>Monolaterale<br>sinistra</td><td colspan="3" class="bund-faq-tabelle__kein">Nessun codice</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="1">Caso 5</th><td rowspan="1"><p>Intervento di tipo A alle dita del secondo, terzo e quarto raggio della mano sinistra</p></td><td>Codice dell’intervento di tipo A</td><td>Monolaterale<br>sinistra</td><td>00.9C.12</td><td>Interventi multipli in un solo tempo operatorio su 3 raggi metacarpali e digitali</td><td>Monolaterale<br>sinistra</td></tr>
+<tr><th scope="rowgroup" rowspan="2">Caso 6</th><td rowspan="2"><p>Intervento di tipo A alle dita del secondo, terzo e quarto raggio della mano sinistra, nonché alle dita del quarto e quinto raggio della mano destra</p></td><td>Codice dell’intervento di tipo A</td><td>Bilaterale</td><td>00.9C.12</td><td>Interventi multipli in un solo tempo operatorio su 3 raggi metacarpali e digitali</td><td>Monolaterale<br>sinistra</td></tr>
+<tr><td></td><td></td><td>00.9C.11</td><td>Interventi multipli in un solo tempo operatorio su 2 raggi metacarpali e digitali</td><td>Monolaterale<br>destra</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="3">Caso 7</th><td rowspan="3"><p>Intervento di tipo A al dito del secondo raggio della mano sinistra</p><p>Intervento di tipo B all’osso metacarpale del terzo raggio della mano sinistra</p><p>Intervento di tipo C alle dita del terzo e quarto raggio della mano sinistra</p></td><td>Codice dell’intervento di tipo A</td><td>Monolaterale<br>sinistra</td><td colspan="3" class="bund-faq-tabelle__kein">Nessun codice</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><td>Codice dell’intervento di tipo B</td><td>Monolaterale<br>sinistra</td><td colspan="3" class="bund-faq-tabelle__kein">Nessun codice</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><td>Codice dell’intervento di tipo C</td><td>Monolaterale<br>sinistra</td><td>00.9C.11</td><td>Interventi multipli in un solo tempo operatorio su 2 raggi metacarpali e digitali</td><td>Monolaterale<br>sinistra</td></tr>
+<tr><th scope="rowgroup" rowspan="2">Caso 8</th><td rowspan="2"><p>Intervento di tipo A alle dita del secondo e terzo raggio della mano sinistra</p><p>Intervento di tipo B alle dita del secondo e terzo raggio della mano destra</p></td><td>Codice dell’intervento di tipo A</td><td>Monolaterale<br>sinistra</td><td>00.9C.11</td><td>Interventi multipli in un solo tempo operatorio su 2 raggi metacarpali e digitali</td><td>Monolaterale<br>sinistra</td></tr>
+<tr><td>Codice dell’intervento di tipo B</td><td>Monolaterale<br>destra</td><td>00.9C.11</td><td>Interventi multipli in un solo tempo operatorio su 2 raggi metacarpali e digitali</td><td>Monolaterale<br>destra</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="2">Caso 9</th><td rowspan="2"><p>Intervento di tipo A alle dita del secondo e terzo raggio della mano sinistra</p><p>Intervento di tipo B al dito del secondo raggio della mano destra</p></td><td>Codice dell’intervento di tipo A</td><td>Monolaterale<br>sinistra</td><td>00.9C.11</td><td>Interventi multipli in un solo tempo operatorio su 2 raggi metacarpali e digitali</td><td>Monolaterale<br>sinistra</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><td>Codice dell’intervento di tipo B</td><td>Monolaterale<br>destra</td><td colspan="3" class="bund-faq-tabelle__kein">Nessun codice</td></tr>
+</tbody>
+</table>
+</div>
 <br>
 <br>
 <br>
@@ -871,20 +991,18 @@ Esempio: nella «Nota» al codice 99.A6.- <i>Diagnostica neurologica complessa</
 <br>
 Nota:&nbsp	&nbsp	&nbsp 	[…]<br>
 almeno 3 delle seguenti misure: 
-<body>
-    <ul>
-      <li>puntura lombare (prelievo di liquido tramite punzione lombare)</li>
-      <li>RMN cranica e spinale</li>
-      <li>diagnostica per immagini funzionale (es. PET, SPECT)</li>
-      <li>diffusion imaging, perfusion imaging</li>
-      <li>analisi volumetrica e morfometrica delle immagini</li>
-      <li>diagnostica elettrofisiologica (neurofisiologica)</li>
-      <li>diagnostica neurosonografica/psicologica/psichiatrica</li>
-      <li>diagnostica neuropsicologica</li>
-      <li>elettroencefalografia [EEG] (EEG prolungata mobile per almeno 24 ore o più e EEG poligrafico nel sonno notturno e monitoraggio elettroencefalografico video e radio-telemetrico per almeno 4 ore e EEG ortostatica)
-    </li>
-  </ul>
-</body>
+<ul>
+<li>puntura lombare (prelievo di liquido tramite punzione lombare)</li>
+<li>RMN cranica e spinale</li>
+<li>diagnostica per immagini funzionale (es. PET, SPECT)</li>
+<li>diffusion imaging, perfusion imaging</li>
+<li>analisi volumetrica e morfometrica delle immagini</li>
+<li>diagnostica elettrofisiologica (neurofisiologica)</li>
+<li>diagnostica neurosonografica/psicologica/psichiatrica</li>
+<li>diagnostica neuropsicologica</li>
+<li>elettroencefalografia [EEG] (EEG prolungata mobile per almeno 24 ore o più e EEG poligrafico nel sonno notturno e monitoraggio elettroencefalografico video e radio-telemetrico per almeno 4 ore e EEG ortostatica)
+</li>
+</ul>
 Se viene svolta un’elettroencefalografia per tre volte senza altre due delle misure elencate, i requisiti minimi non sono soddisfatti e non è possibile registrare un codice della sottocategoria 99.A6.-.
 Se invece vengono somministrati una RMN cranica, una diagnostica neuropsicologica come pure una EEG prolungata mobile per almeno 24 ore o più e gli altri requisiti minimi sono soddisfatti, allora può essere registrato un codice della sottocategoria 99.A6.-.
 <br>
@@ -1153,9 +1271,9 @@ I due esempi che seguono illustrano le modalità di registrazione dei codici sup
 
 {{</markdown>}}
 <br><br>
-{{<insertImage image="FAQCHOP0021Beispiel1IT.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0021Beispiel1IT.png" class="edge max-w-90" description="Esempio 1: trattamento in un reparto specializzato di cure palliative per 22 giorni con prestazione supplementare rilevata (settimane di trattamento, caratteristiche minime, codifica)">}}
 <br><br>
-{{<insertImage image="FAQCHOP0021Beispiel2IT.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0021Beispiel2IT.png" class="edge max-w-90" description="Esempio 2: trattamento in un reparto specializzato di cure palliative per 22 giorni senza prestazione supplementare rilevata (settimane di trattamento, caratteristiche minime, codifica)">}}
 <br>
 <br>
 {{</article>}}
@@ -1289,7 +1407,7 @@ Nell’esempio di cui alla seguente figura, è stata eseguita una spondilodesi c
   
 {{</markdown>}}
 <br><br>
-{{<insertImage image="FAQCHOP0024Tabelle.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0024TabelleIT.png" class="edge max-w-90" description="Schema della colonna vertebrale con i corpi vertebrali V1–V6, i segmenti 1–5 e gli accessi ventrale e dorsale o dorsolaterale">}}
 <br>
 <br>
 <br>
@@ -1332,14 +1450,12 @@ sostituzione ossea alla colonna vertebrale, misure stabilizzanti
 <b>Problema/Spiegazione:</b> <br>
 Il codice <b>7A.71.-</b> Fusione di vertebre con stabilizzazione della colonna vertebrale deve essere utilizzato quando viene eseguita una <b>fusione / irrigidimento</b> vertebrale con stabilizzazione che soddisfa inoltre una delle seguenti caratteristiche:<br>
 
-<body>
-    <ul>
-        <li>Impianto di materiali stabilizzanti (ad es. cage, sistemi di viti e barre, placche) così come una delle seguenti misure</li>
-        <li>Decorticazione delle superfici articolari o</li>
-        <li>Osteotomia o</li>
-        <li>Accrescimento o trapianto osseo</li>
-    </ul>
-</body>
+<ul>
+<li>Impianto di materiali stabilizzanti (ad es. cage, sistemi di viti e barre, placche) così come una delle seguenti misure</li>
+<li>Decorticazione delle superfici articolari o</li>
+<li>Osteotomia o</li>
+<li>Accrescimento o trapianto osseo</li>
+</ul>
 <br>
 <b>Non</b> è <b>possibile mantenere il movimento</b> nel segmento interessato.
 <br>
@@ -1438,7 +1554,7 @@ Tipicamente, questo codice viene utilizzato per **patologie traumatiche**, in pa
 
 
 
-{{<article number="0028"  title="CHOP - Osteosintesi dell'acetabolo, sostituzione di articolazione delle estremità inferiori" collapsibleClass="d-inline-block" groupId="chopfaq">}}
+{{<article number="0028"  numberColor="black" title="CHOP - Osteosintesi dell'acetabolo, sostituzione di articolazione delle estremità inferiori" collapsibleClass="d-inline-block" groupId="chopfaq">}}
 
 <table border="1" style="border-collapse: collapse;">
   <tr>
@@ -1482,7 +1598,7 @@ Se effettuati, gli interventi sull'acetabolo devono essere codificati separatame
 
 
 
-{{<article number="0029"  title="CHOP - Esempio di codifica – Impianto di stent grafts nell’aorta addominale e nelle arterie iliache" collapsibleClass="d-inline-block" groupId="chopfaq">}}
+{{<article number="0029"  numberColor="black" title="CHOP - Esempio di codifica – Impianto di stent grafts nell’aorta addominale e nelle arterie iliache" collapsibleClass="d-inline-block" groupId="chopfaq">}}
 
 <table border="1" style="border-collapse: collapse;">
   <tr>
@@ -1516,7 +1632,7 @@ Se effettuati, gli interventi sull'acetabolo devono essere codificati separatame
 **Problema/Spiegazione:**  
 La seguente figura illustra il risultato di un intervento vascolare con impianto di stent grafts nell’aorta addominale e nelle arterie iliache.
 
-{{<insertImage image="FAQCHOP0029IMG.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0029IMG.png" class="edge max-w-90" description="Schema dell’aorta addominale e delle arterie iliache con gli stent graft numerati da 1 a 6">}}
 <br><br>
 La configurazione di stent grafts rappresentata va codificata come indicato qui di seguito.
 <br><br>
@@ -1532,42 +1648,30 @@ La parte della nota di cui alle sottocategorie 39.73.- e 39.71.- che spiega la p
 «<i>[…] La biforcazione a Y della protesi principale non va codificata come diramazione. Solo ulteriori stent grafts [stents ricoperti] applicati alle branche della protesi a Y devono essere codificati in aggiunta. L’informazione che si tratta di una protesi a Y viene indicata con il codice supplementare 39.78.53 «Estremità degli stent grafts [stents ricoperti] inferiori, aorto-bi-iliaci». […]</i>».<br>
 In conformità a queste indicazioni va quindi utilizzato il codice 39.78.53. La protesi principale permette la rivascolarizzazione bi-iliaca attraverso le branche distali. 
 <br><br>
-<body>
-    <ul>
-        <li><b><i>39.71.21</i></b><i> «Impianto endovascolare di uno stent graft [stent ricoperto] nell’aorta addominale, senza apertura»</i></li>
-        <li><b><i>39.78.53</i></b><i> «Estremità degli stent grafts [stents ricoperti] inferiori, aorto-bi-iliaci»</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.71.21</i></b><i> «Impianto endovascolare di uno stent graft [stent ricoperto] nell’aorta addominale, senza apertura»</i></li>
+<li><b><i>39.78.53</i></b><i> «Estremità degli stent grafts [stents ricoperti] inferiori, aorto-bi-iliaci»</i></li>
+</ul>
 Nella figura, l’arteria iliaca comune destra viene rivascolarizzata tramite uno stent graft modellato sulla protesi principale (contrassegnato dal numero 2 e da un bordo di colore verde). Si tratta di uno stent graft senza aperture. 
-<body>
-    <ul>
-        <li><b><i>39.7B.11</i></b><i> «Impianto endovascolare di uno stent graft [stent ricoperto] nelle arterie iliache comune ed esterna, senza apertura» - destra</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.7B.11</i></b><i> «Impianto endovascolare di uno stent graft [stent ricoperto] nelle arterie iliache comune ed esterna, senza apertura» - destra</i></li>
+</ul>
 Nella figura, l’arteria iliaca comune sinistra viene rivascolarizzata tramite uno stent graft modellato sulla protesi principale (contrassegnato dal numero 3 e da un bordo di colore azzurro). 
-<body>
-    <ul>
-        <li><b><i>39.7B.11</i></b><i> «Impianto endovascolare di uno stent graft [stent ricoperto] nelle arterie iliache comune ed esterna, senza apertura» - sinistra</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.7B.11</i></b><i> «Impianto endovascolare di uno stent graft [stent ricoperto] nelle arterie iliache comune ed esterna, senza apertura» - sinistra</i></li>
+</ul>
 Viene inoltre modellato uno stent graft con apertura per l’accesso all’arteria iliaca esterna sinistra (contrassegnato dal numero 4 e da un bordo di colore giallo).
-<body>
-    <ul>
-        <li><b><i>39.7B.12</i></b><i> «Impianto endovascolare di uno stent graft [stent ricoperto] nelle arterie iliache comune ed esterna, con apertura» - sinistra</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.7B.12</i></b><i> «Impianto endovascolare di uno stent graft [stent ricoperto] nelle arterie iliache comune ed esterna, con apertura» - sinistra</i></li>
+</ul>
 A partire da questo stent graft l’arteria iliaca viene rivascolarizzata tramite una diramazione (contrassegnata dal numero 5 e da un bordo di colore verde scuro).
-<body>
-    <ul>
-        <li><b><i>39.B3.C6</i></b><i> «Impianto endovascolare di uno stent graft [stent ricoperto] senza liberazione di sostanza medicamentosa, arteria iliaca interna» o  <b>39.B4.C6</b> «Impianto endovascolare di uno stent graft [stent ricoperto] con liberazione di sostanza medicamentosa, arteria iliaca interna» - sinistra</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.B3.C6</i></b><i> «Impianto endovascolare di uno stent graft [stent ricoperto] senza liberazione di sostanza medicamentosa, arteria iliaca interna» o  <b>39.B4.C6</b> «Impianto endovascolare di uno stent graft [stent ricoperto] con liberazione di sostanza medicamentosa, arteria iliaca interna» - sinistra</i></li>
+</ul>
 Su questa diramazione viene modellato un ulteriore stent graft nell’arteria iliaca interna (contrassegnato dal numero 6 e da un bordo di colore rosa). 
-<body>
-    <ul>
-        <li><b><i>39.B3.C6</i></b><i> «Impianto endovascolare di uno stent graft [stent ricoperto] senza liberazione di sostanza medicamentosa, arteria iliaca interna» o <b>39.B4.C6</b> «Impianto endovascolare di uno stent graft [stent ricoperto] con liberazione di sostanza medicamentosa, arteria iliaca interna» - sinistra</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.B3.C6</i></b><i> «Impianto endovascolare di uno stent graft [stent ricoperto] senza liberazione di sostanza medicamentosa, arteria iliaca interna» o <b>39.B4.C6</b> «Impianto endovascolare di uno stent graft [stent ricoperto] con liberazione di sostanza medicamentosa, arteria iliaca interna» - sinistra</i></li>
+</ul>
 {{</markdown>}}
 <br>
 <br>

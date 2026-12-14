@@ -61,4 +61,207 @@ other = "Ufficio federale di statistica\nSezione Salute della popolazione\nCodif
 [impressum_text]
 other = "Impressum"
 [impressum_link]
-other = "https://statistik.admin.ch/it/impressum"
+other = "https://www.bfs.admin.ch/it/impressum-it"
+[nutzung_text]
+other = "Condizioni d'uso"
+[nutzung_link]
+other = "https://www.bfs.admin.ch/it/condizioni-duso"
+
+# Kopf- und Fusszeile im Design der Bundesverwaltung
+[skip_to_content]
+other = "Vai al contenuto principale"
+[topbar_authorities]
+other = "Tutte le autorità federali svizzere"
+[topbar_authorities_link]
+other = "https://www.admin.ch/it"
+[topbar_portal]
+other = "Al Portale statistica svizzera"
+[topbar_portal_link]
+other = "https://statistik.admin.ch/it"
+[office_short]
+other = "UST"
+[lang_label]
+other = "Scegliere la lingua"
+[main_nav_label]
+other = "Navigazione principale"
+[menu_label]
+other = "Menu"
+[menu_close_label]
+other = "Chiudere il menu"
+[search_label]
+other = "Ricerca"
+[meta_contact]
+other = "Contatto"
+[breadcrumb_home]
+other = "Pagina iniziale"
+[footer_about_title]
+other = "Chi siamo"
+[footer_about_text]
+other = "Il settore Classificazioni e codifica mediche dell'Ufficio federale di statistica pubblica e aggiorna gli strumenti di codifica medica in vigore in Svizzera: il Manuale di codifica medica, la CHOP e le versioni francese e italiana dell'ICD-10-GM."
+[footer_more_title]
+other = "Ulteriori informazioni"
+[footer_bfs_text]
+other = "Ufficio federale di statistica"
+[footer_bfs_link]
+other = "https://www.bfs.admin.ch/it"
+[footer_portal_text]
+other = "Portale statistica svizzera"
+[footer_mail_text]
+other = "E-mail a Codeinfo"
+# Kurzbezeichnungen der Bereiche in der Hauptnavigation (Schlüssel = Ordnername)
+[nav_kodierungshandbuch]
+other = "Manuale di codifica"
+[nav_neuerungen]
+other = "Aggiornamenti"
+[nav_faq]
+other = "FAQ/Chiarimenti"
+[nav_revisorenliste]
+other = "Elenco dei revisori"
+[nav_rundschreiben]
+other = "Archivio"
+
+# Aufklappmenü der Hauptnavigation und Unterseiten-Kacheln (ersetzen die linke Seitennavigation)
+[menu_overview]
+other = "Panoramica"
+[menu_back]
+other = "Indietro"
+[menu_close]
+other = "Chiudi"
+[menu_submenu]
+other = "Sottopagine di «%s»"
+[subpages_title]
+other = "In questa sezione"
+[home_subpages_title]
+other = "Contenuti di questo sito"
+[print_button_label]
+other = "Stampa la pagina"
+
+# Aufklapptafel «Alle Schweizer Bundesbehörden» (Liste in data/bundesbehoerden.yaml)
+[authorities_where]
+other = "Dove mi trovo?"
+[authorities_other]
+other = "Visitare un’altra autorità federale"
+[authorities_government]
+other = "Governo"
+[authorities_departments]
+other = "Dipartimenti"
+[authorities_all]
+other = "Tutte le autorità federali su admin.ch"
+[external_link]
+other = "si apre in una nuova finestra"
+[notfound_title]
+other = "Pagina non trovata"
+[notfound_text]
+other = "Questa pagina non esiste. Torna alla"
+[notfound_home]
+other = "pagina iniziale"
+[back_to_top]
+other = "Torna su"
+
+# Revisorenliste (Shortcode revisorenliste)
+[rl_titel]
+other = "Elenco dei revisori svizzeri in codifica medica"
+[rl_suchen]
+other = "Cerca nell'elenco"
+[rl_suchen_hinweis]
+other = "Nome, luogo o e-mail"
+[rl_sprachfilter]
+other = "Lingua di revisione"
+[rl_alle]
+other = "Tutte"
+[rl_anzahl]
+other = "voci"
+[rl_anzahl_von]
+other = "voci"
+[rl_von]
+other = "di"
+[rl_keine_treffer]
+other = "Nessuna voce trovata."
+[rl_stand]
+other = "Stato dei dati:"
+[rl_quelle]
+other = "Fonte: Ufficio federale di statistica, Segreteria di codifica"
+[rl_amt]
+other = "UST"
+[rl_sp_name]
+other = "Cognome, nome"
+[rl_sp_kontakt]
+other = "Indirizzo e contatto"
+[rl_sp_sprachen]
+other = "Lingua/e di revisione"
+[rl_sp_kanton]
+other = "Cantone/i desiderato/i"
+[rl_sp_fach_wb]
+other = "Attestato / formazione continua"
+[rl_sp_spez_tarpsy]
+other = "Formazione psichiatria"
+[rl_sp_beruf_tarpsy]
+other = "Esperienza psichiatria"
+[rl_sp_spez_streha]
+other = "Formazione riabilitazione"
+[rl_sp_beruf_streha]
+other = "Esperienza riabilitazione"
+[rl_sp_aufnahme]
+other = "Ammissione"
+[rl_tel]
+other = "Tel."
+[rl_erl_titel]
+other = "Spiegazioni delle colonne"
+[rl_erl_fach]
+other = "Attestato professionale federale di specialista in codifica medica o certificato di equivalenza"
+[rl_erl_wb]
+other = "Conferma che il revisore si impegna a seguire regolarmente corsi di formazione continua"
+[rl_erl_kanton]
+other = "Cantone/i dove il revisore è disposto a lavorare (facoltativo)"
+[rl_erl_aufnahme]
+other = "Data di ammissione nell'elenco"
+[rl_erl_spez_tarpsy]
+other = "Formazione complementare specifica alla codifica in psichiatria"
+[rl_erl_beruf_tarpsy]
+other = "Esperienza professionale di almeno 1 anno in psichiatria"
+[rl_erl_spez_streha]
+other = "Perfezionamento professionale specifico per la riabilitazione nel campo della codifica (applicazione delle regole di codifica per gli strumenti di misurazione nella riabilitazione: ADL, CIRS, test del cammino in 6 minuti (codici CHOP AA.-) / requisiti ANQ per gli strumenti di misurazione nella riabilitazione)"
+[rl_erl_beruf_streha]
+other = "Esperienza professionale di almeno 1 anno (grado di occupazione del 100%) nel campo della riabilitazione"
+[rl_bestaetigt]
+other = "Confermato"
+[rl_ja]
+other = "Sì"
+[rl_keine_angabe]
+other = "non indicato"
+[rl_sprache_de]
+other = "Tedesco"
+[rl_sprache_fr]
+other = "Francese"
+[rl_sprache_it]
+other = "Italiano"
+
+# Legende der Markierungen (Shortcode legende)
+[legende]
+other = 'Legenda: <ins class="neu">Novità in verde</ins>, <del>Cancellazioni in rosso</del>'
+
+# Trefferseite der Suche (Entscheid 6.4 A vom 10.12.2026); {n} = Anzahl, {q} = Suchbegriff
+[suche_feld_label]
+other = "Cerca in questo sito"
+[suche_knopf]
+other = "Cerca"
+[suche_treffer_eins]
+other = "{n} risultato per «{q}»"
+[suche_treffer_mehr]
+other = "{n} risultati per «{q}»"
+[suche_treffer_keine]
+other = "Nessun risultato per «{q}»"
+[suche_tipp]
+other = "Verificare l’ortografia o provare con un altro termine o un termine più breve, ad esempio l’inizio di una parola come «seps»."
+[suche_leer]
+other = "Inserire un termine di ricerca."
+[suche_laedt]
+other = "Ricerca in corso…"
+[suche_noscript]
+other = "La ricerca richiede JavaScript."
+
+# Namen der Seitenbereiche auf der Seite des Kodierungshandbuchs (Entscheid 7.11 A vom 10.12.2026)
+[khb_seitenleiste]
+other = "Contenuto del manuale"
+[khb_inhaltsnavigation]
+other = "Navigazione del contenuto"

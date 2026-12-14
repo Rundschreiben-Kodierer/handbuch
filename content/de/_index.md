@@ -1,7 +1,7 @@
 ---
-title: Bundesamt für Statistik – Bereich Medizinische Klassifikationen
+title: Bundesamt für Statistik – Bereich Medizinische Kodierung und Klassifikationen
 slug: introduction
-description: ""
+description: "Medizinische Kodierung in der Schweiz: Kodierungshandbuch, Aktualisierungen zu KHB, CHOP und ICD-10-GM, FAQ/Klarstellungen und Revisorenliste des Bundesamtes für Statistik."
 keywords: []
 weight: 0
 type: docs
@@ -15,5 +15,3 @@ Der Bereich Medizinische Kodierung und Klassifikationen publiziert und aktualisi
 Diese Kodierungsinstrumente sind für die Datenerhebung der in der Schweiz hospitalisierten Patientinnen und Patienten notwendig (Erhebung von Diagnosen und Behandlungen der stationären Fälle im Rahmen der Erhebung Spitalstationäre Gesundheitsversorgung (SpiGes)). Die erhobenen Daten werden sowohl für epidemiologische Studien als auch im Rahmen der Tarifsysteme SwissDRG, TARPSY und ST Reha des schweizerischen Gesundheitswesens verwendet.
 
 {{</markdown>}}
-
-{{<contactBlock>}}

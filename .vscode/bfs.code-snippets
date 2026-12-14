@@ -1,0 +1,510 @@
+{
+    "Neuerung (grün)": {
+        "scope": "markdown",
+        "prefix": [
+            "neu",
+            "ins"
+        ],
+        "body": [
+            "<ins class=\"neu\">${TM_SELECTEDTEXT:${1:neuer Text}}</ins>$0"
+        ],
+        "description": "Neuer Text, grün. Mit markiertem Text: Strg+Umschalt+P › «Snippet einfügen» › «Neuerung (grün)»."
+    },
+    "Löschung (rot)": {
+        "scope": "markdown",
+        "prefix": [
+            "geloescht",
+            "del"
+        ],
+        "body": [
+            "<del>${TM_SELECTEDTEXT:${1:gelöschter Text}}</del>$0"
+        ],
+        "description": "Gelöschter Text, rot durchgestrichen. Mit markiertem Text über «Snippet einfügen»."
+    },
+    "Ersetzung (alt rot, neu grün)": {
+        "scope": "markdown",
+        "prefix": [
+            "ersetzt"
+        ],
+        "body": [
+            "<del>${1:alt}</del> <ins class=\"neu\">${2:neu}</ins>$0"
+        ],
+        "description": "Alter Text rot durchgestrichen, neuer Text grün"
+    },
+    "Legende": {
+        "scope": "markdown",
+        "prefix": [
+            "legende"
+        ],
+        "body": [
+            "{{< legende >}}"
+        ],
+        "description": "Legende der Markierungen in der Sprache der Seite"
+    },
+    "Druckknopf": {
+        "scope": "markdown",
+        "prefix": [
+            "druckknopf"
+        ],
+        "body": [
+            "{{<printButton>}}"
+        ],
+        "description": "Knopf «Drucken» oben rechts (zuoberst auf jeder Seite)"
+    },
+    "Markdown-Block": {
+        "scope": "markdown",
+        "prefix": [
+            "markdown"
+        ],
+        "body": [
+            "{{<markdown>}}",
+            "${TM_SELECTEDTEXT:$1}",
+            "{{</markdown>}}$0"
+        ],
+        "description": "Macht **fett**, Listen usw. innerhalb von HTML wirksam"
+    },
+    "Kommentar": {
+        "scope": "markdown",
+        "prefix": [
+            "kommentar"
+        ],
+        "body": [
+            "<!-- ${1:Notiz für die Redaktion} -->$0"
+        ],
+        "description": "Notiz, die auf der Website nicht erscheint"
+    },
+    "Seitenkopf Register": {
+        "scope": "markdown",
+        "prefix": [
+            "kopf-register"
+        ],
+        "body": [
+            "---",
+            "title: \"${1:01.01.2028}\"",
+            "slug: ${2:2028}${3|a,b|}",
+            "description: \"\"",
+            "weight: ${4|1,2|}",
+            "type: docs",
+            "keywords: []",
+            "---",
+            "",
+            "{{<printButton>}}",
+            "",
+            "$0"
+        ],
+        "description": "Register: a und 1 = 01.01., b und 2 = 01.07. Ohne Aktualisierungen: Titel mit « Ø»"
+    },
+    "Seitenkopf Jahresseite": {
+        "scope": "markdown",
+        "prefix": [
+            "kopf-jahr"
+        ],
+        "body": [
+            "---",
+            "title: \"${1:Allgemeine Informationen 2028}\"",
+            "slug: ${2:2028}",
+            "description: \"\"",
+            "weight: -${2}",
+            "type: docs",
+            "keywords: []",
+            "---",
+            "",
+            "{{<printButton>}}",
+            "",
+            "Bitte wählen Sie unten das Register mit dem gewünschten Datum.$0"
+        ],
+        "description": "Jahres- bzw. Versionsseite; weight = minus Jahr (neuestes zuoberst)"
+    },
+    "ICD-Register ohne Aktualisierungen DE": {
+        "scope": "markdown",
+        "prefix": [
+            "icd-leer-de"
+        ],
+        "body": [
+            "Auf der ICD-10-GM ${1:2026} gibt es keine neuen Aktualisierungen, die ab dem ${2:01.07.2027} zu berücksichtigen sind.$0"
+        ],
+        "description": "Satz für ein Register «… Ø» der ICD-10-GM (deutsch)"
+    },
+    "ICD-Register ohne Aktualisierungen FR": {
+        "scope": "markdown",
+        "prefix": [
+            "icd-leer-fr"
+        ],
+        "body": [
+            "Aucune nouvelle actualisation de la CIM-10-GM ${1:2026} n’est à prendre en compte à partir du ${2:1er juillet 2027}.$0"
+        ],
+        "description": "Satz für ein Register «… Ø» der ICD-10-GM (französisch)"
+    },
+    "ICD-Register ohne Aktualisierungen IT": {
+        "scope": "markdown",
+        "prefix": [
+            "icd-leer-it"
+        ],
+        "body": [
+            "Nell’ICD-10-GM ${1:2026} non sono previsti nuovi aggiornamenti da tenere in considerazione a partire dal ${2:01.07.2027}.$0"
+        ],
+        "description": "Satz für ein Register «… Ø» der ICD-10-GM (italienisch)"
+    },
+    "FAQ neu DE": {
+        "scope": "markdown",
+        "prefix": [
+            "faq-de"
+        ],
+        "body": [
+            "{{<article number=\"${1:0030}\" numberColor=\"green\" title=\"${2|CHOP,ICD|} - ${3:Titel der FAQ}\" collapsibleClass=\"d-inline-block\" groupId=\"${4|chopfaq,icdfaq|}\">}}",
+            "",
+            "<table border=\"1\" style=\"border-collapse: collapse;\">",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">Schlagwort</th>",
+            "    <td style=\"border: 1px solid black;\">${5:Stichwort 1 / Stichwort 2}</td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">Erstellt</th>",
+            "    <td style=\"border: 1px solid black;\">${6:01.07.2027}</td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">Aktualisiert</th>",
+            "    <td style=\"border: 1px solid black;\"></td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">ICD</th>",
+            "    <td style=\"border: 1px solid black;\">$7</td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">CHOP</th>",
+            "    <td style=\"border: 1px solid black;\">$8</td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">Kodierregel</th>",
+            "    <td style=\"border: 1px solid black;\">$9</td>",
+            "  </tr>",
+            "</table>",
+            "",
+            "{{<markdown>}}",
+            "**Fragestellung:**  ",
+            "${10:…}",
+            "",
+            "**Problem/Erläuterung:**  ",
+            "${11:…}",
+            "",
+            "**Kodierempfehlung:**  ",
+            "${0:…}",
+            "{{</markdown>}}",
+            "<br>",
+            "{{</article>}}"
+        ],
+        "description": "Neue FAQ (deutsch) mit Tabelle und Text; Nummer grün. groupId: chopfaq für CHOP-FAQ, icdfaq für ICD-FAQ"
+    },
+    "FAQ neu FR": {
+        "scope": "markdown",
+        "prefix": [
+            "faq-fr"
+        ],
+        "body": [
+            "{{<article number=\"${1:0030}\" numberColor=\"green\" title=\"${2|CHOP,CIM|} - ${3:Titre de la FAQ}\" collapsibleClass=\"d-inline-block\" groupId=\"${4|chopfaq,icdfaq|}\">}}",
+            "",
+            "<table border=\"1\" style=\"border-collapse: collapse;\">",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">Mot-clé</th>",
+            "    <td style=\"border: 1px solid black;\">${5:Mot-clé 1 / Mot-clé 2}</td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">Créé</th>",
+            "    <td style=\"border: 1px solid black;\">${6:01.07.2027}</td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">Mise à jour</th>",
+            "    <td style=\"border: 1px solid black;\"></td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">CIM</th>",
+            "    <td style=\"border: 1px solid black;\">$7</td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">CHOP</th>",
+            "    <td style=\"border: 1px solid black;\">$8</td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">Règle de codage</th>",
+            "    <td style=\"border: 1px solid black;\">$9</td>",
+            "  </tr>",
+            "</table>",
+            "",
+            "{{<markdown>}}",
+            "**Question:**  ",
+            "${10:…}",
+            "",
+            "**Problème/explication:**  ",
+            "${11:…}",
+            "",
+            "**Recommandation de codage:**  ",
+            "${0:…}",
+            "{{</markdown>}}",
+            "<br>",
+            "{{</article>}}"
+        ],
+        "description": "Neue FAQ (französisch) mit Tabelle und Text; Nummer grün. groupId: chopfaq für CHOP-FAQ, icdfaq für ICD-FAQ"
+    },
+    "FAQ neu IT": {
+        "scope": "markdown",
+        "prefix": [
+            "faq-it"
+        ],
+        "body": [
+            "{{<article number=\"${1:0030}\" numberColor=\"green\" title=\"${2|CHOP,ICD|} - ${3:Titolo della FAQ}\" collapsibleClass=\"d-inline-block\" groupId=\"${4|chopfaq,icdfaq|}\">}}",
+            "",
+            "<table border=\"1\" style=\"border-collapse: collapse;\">",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">Parola chiave</th>",
+            "    <td style=\"border: 1px solid black;\">${5:Parola chiave 1 / Parola chiave 2}</td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">Creato</th>",
+            "    <td style=\"border: 1px solid black;\">${6:01.07.2027}</td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">Aggiornato</th>",
+            "    <td style=\"border: 1px solid black;\"></td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">ICD</th>",
+            "    <td style=\"border: 1px solid black;\">$7</td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">CHOP</th>",
+            "    <td style=\"border: 1px solid black;\">$8</td>",
+            "  </tr>",
+            "  <tr>",
+            "    <th style=\"border: 1px solid black;\">Regola di codifica</th>",
+            "    <td style=\"border: 1px solid black;\">$9</td>",
+            "  </tr>",
+            "</table>",
+            "",
+            "{{<markdown>}}",
+            "**Domanda:**  ",
+            "${10:…}",
+            "",
+            "**Problema/Spiegazione:**  ",
+            "${11:…}",
+            "",
+            "**Raccomandazione di codifica:**  ",
+            "${0:…}",
+            "{{</markdown>}}",
+            "<br>",
+            "{{</article>}}"
+        ],
+        "description": "Neue FAQ (italienisch) mit Tabelle und Text; Nummer grün. groupId: chopfaq für CHOP-FAQ, icdfaq für ICD-FAQ"
+    },
+    "FAQ neue und bisherige Fassung DE": {
+        "scope": "markdown",
+        "prefix": [
+            "faq-fassung-de"
+        ],
+        "body": [
+            "<ins class=\"neu bund-fassung-neu\">",
+            "",
+            "${1:Neue Fassung}",
+            "",
+            "</ins>",
+            "<br>",
+            "",
+            "<strong>Fassung gültig vom ${2:01.01.2026} bis ${3:31.12.2026}</strong>",
+            "",
+            "<del class=\"bund-fassung-alt\">",
+            "",
+            "${4:Bisherige Fassung}",
+            "",
+            "</del>$0"
+        ],
+        "description": "Neue Fassung grün, darunter die bisherige Fassung rot durchgestrichen (deutsch)"
+    },
+    "FAQ neue und bisherige Fassung FR": {
+        "scope": "markdown",
+        "prefix": [
+            "faq-fassung-fr"
+        ],
+        "body": [
+            "<ins class=\"neu bund-fassung-neu\">",
+            "",
+            "${1:Neue Fassung}",
+            "",
+            "</ins>",
+            "<br>",
+            "",
+            "<strong>Version valable du ${2:01.01.2026} au ${3:31.12.2026}</strong>",
+            "",
+            "<del class=\"bund-fassung-alt\">",
+            "",
+            "${4:Bisherige Fassung}",
+            "",
+            "</del>$0"
+        ],
+        "description": "Neue Fassung grün, darunter die bisherige Fassung rot durchgestrichen (französisch)"
+    },
+    "FAQ neue und bisherige Fassung IT": {
+        "scope": "markdown",
+        "prefix": [
+            "faq-fassung-it"
+        ],
+        "body": [
+            "<ins class=\"neu bund-fassung-neu\">",
+            "",
+            "${1:Neue Fassung}",
+            "",
+            "</ins>",
+            "<br>",
+            "",
+            "<strong>Versione valida dal ${2:01.01.2026} al ${3:31.12.2026}</strong>",
+            "",
+            "<del class=\"bund-fassung-alt\">",
+            "",
+            "${4:Bisherige Fassung}",
+            "",
+            "</del>$0"
+        ],
+        "description": "Neue Fassung grün, darunter die bisherige Fassung rot durchgestrichen (italienisch)"
+    },
+    "CHOP-Tabellenzeile DE": {
+        "scope": "markdown",
+        "prefix": [
+            "chop-zeile-de"
+        ],
+        "body": [
+            "| ${1:01.07.2027} | <a href=\"${2:https://www.bfs.admin.ch/bfs/de/home/…assetdetail.NNNNNNNN.html}\" target=\"_blank\" rel=\"noopener noreferrer\">do-t-14.04.01-chop${3:2027}-up-${4|02,01|}</a> | xlsx (DE/FR/IT) | ${5:Ende Juni 2027} |$0"
+        ],
+        "description": "Zeile der Tabelle «Aktualisierungen zur CHOP» (deutsch); Link von der Detailseite der Datei auf bfs.admin.ch"
+    },
+    "CHOP-Tabellenzeile FR": {
+        "scope": "markdown",
+        "prefix": [
+            "chop-zeile-fr"
+        ],
+        "body": [
+            "| ${1:01.07.2027} | <a href=\"${2:https://www.bfs.admin.ch/bfs/fr/home/…assetdetail.NNNNNNNN.html}\" target=\"_blank\" rel=\"noopener noreferrer\">do-t-14.04.01-chop${3:2027}-up-${4|02,01|}</a> | xlsx (DE/FR/IT) | ${5:fin juin 2027} |$0"
+        ],
+        "description": "Zeile der Tabelle «Aktualisierungen zur CHOP» (französisch); Link von der Detailseite der Datei auf bfs.admin.ch"
+    },
+    "CHOP-Tabellenzeile IT": {
+        "scope": "markdown",
+        "prefix": [
+            "chop-zeile-it"
+        ],
+        "body": [
+            "| ${1:01.07.2027} | <a href=\"${2:https://www.bfs.admin.ch/bfs/it/home/…assetdetail.NNNNNNNN.html}\" target=\"_blank\" rel=\"noopener noreferrer\">do-t-14.04.01-chop${3:2027}-up-${4|02,01|}</a> | xlsx (DE/FR/IT) | ${5:fine giugno 2027} |$0"
+        ],
+        "description": "Zeile der Tabelle «Aktualisierungen zur CHOP» (italienisch); Link von der Detailseite der Datei auf bfs.admin.ch"
+    },
+    "KHB-Register Übersichtszeile CHOP-Teil": {
+        "scope": "markdown",
+        "prefix": [
+            "khb-zeile"
+        ],
+        "body": [
+            "<tr><td>{{<link url=\"#${1:chop-sdnnnn}\">}}<strong>${2:SDnnnn}</strong> ${3:Titel der Kodierregel}{{</link>}}</td><td>${4:123}</td><td>${5|alle,DE,FR,IT,FR\\, IT|}</td><td>${0:Änderungen}</td></tr>"
+        ],
+        "description": "Zeile der Übersicht im Teil «Neuerungen zur CHOP»; die Sprungmarke muss zum Abschnitt passen"
+    },
+    "KHB-Register Abschnitt DE": {
+        "scope": "markdown",
+        "prefix": [
+            "khb-abschnitt-de"
+        ],
+        "body": [
+            "### ${1:SDnnnn Titel der Kodierregel} {#${2:chop-sdnnnn} .khb-akt__regel}",
+            "",
+            "Betrifft ${3|alle Sprachversionen,nur die deutsche Sprachversion,nur die französische Sprachversion,nur die italienische Sprachversion,nur die französische und die italienische Sprachversion|}",
+            "",
+            "<span class=\"khb-akt__ref\"><strong>KHB S. ${4:123}</strong> <span class=\"khb-akt__i\">– ${5:Abschnitt}</span></span>",
+            "",
+            "[…] ${0:Text mit <del>alt</del> <ins class=\"neu\">neu</ins>} […]"
+        ],
+        "description": "Abschnitt zu einer Kodierregel im KHB-Register (deutsch); Sprungmarke wie in der Übersichtszeile"
+    },
+    "KHB-Register Abschnitt FR": {
+        "scope": "markdown",
+        "prefix": [
+            "khb-abschnitt-fr"
+        ],
+        "body": [
+            "### ${1:SDnnnn Titel der Kodierregel} {#${2:chop-sdnnnn} .khb-akt__regel}",
+            "",
+            "${3|Concerne toutes les versions linguistiques,Concerne uniquement la version allemande,Concerne uniquement la version française,Concerne uniquement la version italienne,Concerne uniquement les versions française et italienne|}",
+            "",
+            "<span class=\"khb-akt__ref\"><strong>Manuel de codage, p. ${4:123}</strong> <span class=\"khb-akt__i\">– ${5:Abschnitt}</span></span>",
+            "",
+            "[…] ${0:Text mit <del>alt</del> <ins class=\"neu\">neu</ins>} […]"
+        ],
+        "description": "Abschnitt zu einer Kodierregel im KHB-Register (französisch); Sprungmarke wie in der Übersichtszeile"
+    },
+    "KHB-Register Abschnitt IT": {
+        "scope": "markdown",
+        "prefix": [
+            "khb-abschnitt-it"
+        ],
+        "body": [
+            "### ${1:SDnnnn Titel der Kodierregel} {#${2:chop-sdnnnn} .khb-akt__regel}",
+            "",
+            "${3|Riguarda tutte le versioni linguistiche,Riguarda solo la versione tedesca,Riguarda solo la versione francese,Riguarda solo la versione italiana,Riguarda solo le versioni francese e italiana|}",
+            "",
+            "<span class=\"khb-akt__ref\"><strong>Manuale di codifica, pag. ${4:123}</strong> <span class=\"khb-akt__i\">– ${5:Abschnitt}</span></span>",
+            "",
+            "[…] ${0:Text mit <del>alt</del> <ins class=\"neu\">neu</ins>} […]"
+        ],
+        "description": "Abschnitt zu einer Kodierregel im KHB-Register (italienisch); Sprungmarke wie in der Übersichtszeile"
+    },
+    "Link extern": {
+        "scope": "markdown",
+        "prefix": [
+            "link-extern"
+        ],
+        "body": [
+            "<a href=\"${1:https://}\" target=\"_blank\" rel=\"noopener noreferrer\">${2:Linktext}</a>$0"
+        ],
+        "description": "Link auf eine andere Website, öffnet in neuem Fenster"
+    },
+    "Link intern": {
+        "scope": "markdown",
+        "prefix": [
+            "link-intern"
+        ],
+        "body": [
+            "[${1:Linktext}]({{< relref \"${2:/Neuerungen}\" >}})$0"
+        ],
+        "description": "Link auf eine Seite dieser Website (Pfad ab content/<sprache>, ohne _index.md)"
+    },
+    "Bild": {
+        "scope": "markdown",
+        "prefix": [
+            "bild"
+        ],
+        "body": [
+            "{{<insertImage image=\"${1:Dateiname.png}\" class=\"edge max-w-90\" description=\"${2:Beschreibung des Bildes}\">}}$0"
+        ],
+        "description": "Bild aus static/img mit Beschreibung für Screenreader"
+    },
+    "Aufklappbarer Abschnitt": {
+        "scope": "markdown",
+        "prefix": [
+            "aufklappbar"
+        ],
+        "body": [
+            "<details class=\"bund-details\">",
+            "<summary>${1:Titel}</summary>",
+            "",
+            "${2:Text}",
+            "",
+            "</details>$0"
+        ],
+        "description": "Abschnitt, der sich auf- und zuklappen lässt"
+    },
+    "Kode mit Titel": {
+        "scope": "markdown",
+        "prefix": [
+            "kode"
+        ],
+        "body": [
+            "${1:00.00.00} <i>${2:Titel des Kodes}</i>$0"
+        ],
+        "description": "Kode und kursiver Kodetitel"
+    }
+}

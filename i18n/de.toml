@@ -26,7 +26,7 @@ other = "Drucken"
 other = "Medical Classifications"
 
 [dfi]
-other = "Eidgenössische Departement des Innern EDI"
+other = "Eidgenössisches Departement des Innern EDI"
 [bfs]
 other = "Bundesamt für Statistik"
 
@@ -60,4 +60,208 @@ other = "Bundesamt für Statistik\nSektion Gesundheit der Bevölkerung\nMedizini
 [impressum_text]
 other = "Impressum"
 [impressum_link]
-other = "https://statistik.admin.ch/de/impressum"
+other = "https://www.bfs.admin.ch/de/impressum-de"
+[nutzung_text]
+other = "Nutzungsbedingungen"
+[nutzung_link]
+other = "https://www.bfs.admin.ch/de/nutzungsbedingungen"
+
+# Kopf- und Fusszeile im Design der Bundesverwaltung
+[skip_to_content]
+other = "Zum Hauptinhalt springen"
+[topbar_authorities]
+other = "Alle Schweizer Bundesbehörden"
+[topbar_authorities_link]
+other = "https://www.admin.ch/de"
+[topbar_portal]
+other = "Zum Portal Statistik Schweiz"
+[topbar_portal_link]
+other = "https://statistik.admin.ch/de"
+[office_short]
+other = "BFS"
+[lang_label]
+other = "Sprache wählen"
+[main_nav_label]
+other = "Hauptnavigation"
+[menu_label]
+other = "Menü"
+[menu_close_label]
+other = "Menü schliessen"
+[search_label]
+other = "Suche"
+[meta_contact]
+other = "Kontakt"
+[breadcrumb_home]
+other = "Startseite"
+[footer_about_title]
+other = "Über uns"
+[footer_about_text]
+other = "Der Bereich Medizinische Kodierung und Klassifikationen des Bundesamts für Statistik publiziert und aktualisiert die in der Schweiz gültigen medizinischen Kodierungsinstrumente: das Medizinische Kodierungshandbuch, die CHOP und die französisch- und italienischsprachigen Versionen der ICD-10-GM."
+[footer_more_title]
+other = "Weitere Informationen"
+[footer_bfs_text]
+other = "Bundesamt für Statistik"
+[footer_bfs_link]
+other = "https://www.bfs.admin.ch/de"
+[footer_portal_text]
+other = "Portal Statistik Schweiz"
+[footer_mail_text]
+other = "E-Mail an Codeinfo"
+# Kurzbezeichnungen der Bereiche in der Hauptnavigation (Schlüssel = Ordnername)
+[nav_kodierungshandbuch]
+other = "Kodierungshandbuch"
+[nav_neuerungen]
+other = "Aktualisierungen"
+[nav_faq]
+other = "FAQ/Klarstellungen"
+[nav_revisorenliste]
+other = "Revisorenliste"
+[nav_rundschreiben]
+other = "Archiv"
+
+# Aufklappmenü der Hauptnavigation und Unterseiten-Kacheln (ersetzen die linke Seitennavigation)
+[menu_overview]
+other = "Überblick"
+[menu_back]
+other = "Zurück"
+[menu_close]
+other = "Schliessen"
+[menu_submenu]
+other = "Unterseiten von «%s»"
+[subpages_title]
+other = "In diesem Bereich"
+[home_subpages_title]
+other = "Inhalte dieser Website"
+[print_button_label]
+other = "Seite drucken"
+
+# Aufklapptafel «Alle Schweizer Bundesbehörden» (Liste in data/bundesbehoerden.yaml)
+[authorities_where]
+other = "Wo befinde ich mich?"
+[authorities_other]
+other = "Eine andere Bundesbehörde besuchen"
+[authorities_government]
+other = "Regierung"
+[authorities_departments]
+other = "Departemente"
+[authorities_all]
+other = "Alle Bundesbehörden auf admin.ch"
+[external_link]
+other = "öffnet in neuem Fenster"
+[notfound_title]
+other = "Seite nicht gefunden"
+[notfound_text]
+other = "Diese Seite existiert nicht. Zurück zur"
+[notfound_home]
+other = "Startseite"
+[back_to_top]
+other = "Nach oben"
+
+# Revisorenliste (Shortcode revisorenliste)
+[rl_titel]
+other = "Liste der schweizerischen Revisorinnen und Revisoren in der medizinischen Kodierung"
+[rl_suchen]
+other = "In der Liste suchen"
+[rl_suchen_hinweis]
+other = "Name, Ort oder E-Mail"
+[rl_sprachfilter]
+other = "Revisionssprache"
+[rl_alle]
+other = "Alle"
+[rl_anzahl]
+other = "Einträge"
+[rl_anzahl_von]
+other = "Einträgen"
+[rl_von]
+other = "von"
+[rl_keine_treffer]
+other = "Keine Einträge gefunden."
+[rl_stand]
+other = "Stand der Daten:"
+[rl_quelle]
+other = "Quelle: Bundesamt für Statistik, Kodierungssekretariat"
+[rl_amt]
+other = "BFS"
+# Spaltenköpfe: \u00AD = Trennstelle (Entscheid 3.9 A vom 09.12.2026), damit die Tabelle ab 1024 px in die Spalte passt
+[rl_sp_name]
+other = "Name, Vorname"
+[rl_sp_kontakt]
+other = "Adresse und Kontakt"
+[rl_sp_sprachen]
+other = "Revisions\u00ADsprache(n)"
+[rl_sp_kanton]
+other = "Gewünschter Arbeits\u00ADkanton"
+[rl_sp_fach_wb]
+other = "Fach\u00ADausweis / Weiter\u00ADbildungen"
+[rl_sp_spez_tarpsy]
+other = "Weiter\u00ADbildung Psychiatrie"
+[rl_sp_beruf_tarpsy]
+other = "Berufs\u00ADerfahrung Psychiatrie"
+[rl_sp_spez_streha]
+other = "Weiter\u00ADbildung Rehabili\u00ADtation"
+[rl_sp_beruf_streha]
+other = "Berufs\u00ADerfahrung Rehabili\u00ADtation"
+[rl_sp_aufnahme]
+other = "Aufnahme"
+[rl_tel]
+other = "Tel."
+[rl_erl_titel]
+other = "Erläuterungen zu den Spalten"
+[rl_erl_fach]
+other = "Eidg. Fachausweis Medizinische Kodiererin / Medizinischer Kodierer bzw. Gleichwertigkeitsbescheinigung"
+[rl_erl_wb]
+other = "Regelmässige Teilnahme an Weiterbildungen"
+[rl_erl_kanton]
+other = "Gewünschter Arbeitskanton (freiwillig)"
+[rl_erl_aufnahme]
+other = "Datum der Aufnahme in die Liste"
+[rl_erl_spez_tarpsy]
+other = "Psychiatriespezifische Weiterbildung im Bereich Kodierung"
+[rl_erl_beruf_tarpsy]
+other = "Mindestens 1-jährige Berufserfahrung in der Psychiatrie"
+[rl_erl_spez_streha]
+other = "Rehabilitationsspezifische Weiterbildung im Bereich Kodierung (Anwendung der Kodierungsregeln für die Messinstrumente in der Rehabilitation: ADL, CIRS, 6-Minuten-Gehtest (CHOP-Kodes AA.-) // ANQ-Anforderung an die Messinstrumente in der Rehabilitation)"
+[rl_erl_beruf_streha]
+other = "Mindestens 1-jährige (100% Anstellungsgrad) Berufserfahrung in der Rehabilitation"
+[rl_bestaetigt]
+other = "Bestätigt"
+[rl_ja]
+other = "Ja"
+[rl_keine_angabe]
+other = "keine Angabe"
+[rl_sprache_de]
+other = "Deutsch"
+[rl_sprache_fr]
+other = "Französisch"
+[rl_sprache_it]
+other = "Italienisch"
+
+# Legende der Markierungen (Shortcode legende)
+[legende]
+other = 'Legende: <ins class="neu">Neuerungen in grün</ins>, <del>Löschungen in rot</del>'
+
+# Trefferseite der Suche (Entscheid 6.4 A vom 10.12.2026); {n} = Anzahl, {q} = Suchbegriff
+[suche_feld_label]
+other = "Suche in dieser Website"
+[suche_knopf]
+other = "Suchen"
+[suche_treffer_eins]
+other = "{n} Suchergebnis für «{q}»"
+[suche_treffer_mehr]
+other = "{n} Suchergebnisse für «{q}»"
+[suche_treffer_keine]
+other = "Keine Suchergebnisse für «{q}»"
+[suche_tipp]
+other = "Prüfen Sie die Schreibweise oder suchen Sie mit einem anderen oder kürzeren Begriff, zum Beispiel mit einem Wortanfang wie «Seps»."
+[suche_leer]
+other = "Geben Sie einen Suchbegriff ein."
+[suche_laedt]
+other = "Die Suche läuft …"
+[suche_noscript]
+other = "Die Suche braucht JavaScript."
+
+# Namen der Seitenbereiche auf der Seite des Kodierungshandbuchs (Entscheid 7.11 A vom 10.12.2026)
+[khb_seitenleiste]
+other = "Inhalt des Handbuchs"
+[khb_inhaltsnavigation]
+other = "Inhaltsnavigation"

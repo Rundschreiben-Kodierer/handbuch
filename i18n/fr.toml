@@ -1,7 +1,7 @@
 [copyright]
 other = "Office fédéral de la statistique"
 [legal_text]
-other = "Conditions d'utilisation"
+other = "Informations juridiques"
 [legal_link]
 other = "https://www.admin.ch/fr/conditions-utilisation"
 [home_text]
@@ -61,4 +61,207 @@ other = "Office fédéral de la statistique\nSection Santé de la population\nCo
 [impressum_text]
 other = "Impressum"
 [impressum_link]
-other = "https://statistik.admin.ch/fr/impressum"
+other = "https://www.bfs.admin.ch/fr/impressum-fr"
+[nutzung_text]
+other = "Conditions d'utilisation"
+[nutzung_link]
+other = "https://www.bfs.admin.ch/fr/conditions-dutilisation"
+
+# Kopf- und Fusszeile im Design der Bundesverwaltung
+[skip_to_content]
+other = "Aller au contenu principal"
+[topbar_authorities]
+other = "Toutes les autorités fédérales suisses"
+[topbar_authorities_link]
+other = "https://www.admin.ch/fr"
+[topbar_portal]
+other = "Vers le Portail Statistique Suisse"
+[topbar_portal_link]
+other = "https://statistik.admin.ch/fr"
+[office_short]
+other = "OFS"
+[lang_label]
+other = "Choisir la langue"
+[main_nav_label]
+other = "Navigation principale"
+[menu_label]
+other = "Menu"
+[menu_close_label]
+other = "Fermer le menu"
+[search_label]
+other = "Recherche"
+[meta_contact]
+other = "Contact"
+[breadcrumb_home]
+other = "Page d'accueil"
+[footer_about_title]
+other = "À propos de nous"
+[footer_about_text]
+other = "Le domaine Classifications et codage médicaux de l'Office fédéral de la statistique publie et met à jour les instruments de codage médical en vigueur en Suisse: le Manuel de codage médical, la CHOP ainsi que les versions française et italienne de la CIM-10-GM."
+[footer_more_title]
+other = "Plus d'informations"
+[footer_bfs_text]
+other = "Office fédéral de la statistique"
+[footer_bfs_link]
+other = "https://www.bfs.admin.ch/fr"
+[footer_portal_text]
+other = "Portail Statistique Suisse"
+[footer_mail_text]
+other = "Courriel à Codeinfo"
+# Kurzbezeichnungen der Bereiche in der Hauptnavigation (Schlüssel = Ordnername)
+[nav_kodierungshandbuch]
+other = "Manuel de codage"
+[nav_neuerungen]
+other = "Actualisations"
+[nav_faq]
+other = "FAQ/Clarifications"
+[nav_revisorenliste]
+other = "Liste des réviseurs"
+[nav_rundschreiben]
+other = "Archives"
+
+# Aufklappmenü der Hauptnavigation und Unterseiten-Kacheln (ersetzen die linke Seitennavigation)
+[menu_overview]
+other = "Aperçu"
+[menu_back]
+other = "Retour"
+[menu_close]
+other = "Fermer"
+[menu_submenu]
+other = "Sous-pages de « %s »"
+[subpages_title]
+other = "Dans cette rubrique"
+[home_subpages_title]
+other = "Contenu de ce site"
+[print_button_label]
+other = "Imprimer la page"
+
+# Aufklapptafel «Alle Schweizer Bundesbehörden» (Liste in data/bundesbehoerden.yaml)
+[authorities_where]
+other = "Où suis-je ?"
+[authorities_other]
+other = "Visiter une autre autorité fédérale"
+[authorities_government]
+other = "Gouvernement"
+[authorities_departments]
+other = "Départements"
+[authorities_all]
+other = "Toutes les autorités fédérales sur admin.ch"
+[external_link]
+other = "s’ouvre dans une nouvelle fenêtre"
+[notfound_title]
+other = "Page introuvable"
+[notfound_text]
+other = "Cette page n’existe pas. Retour à la"
+[notfound_home]
+other = "page d’accueil"
+[back_to_top]
+other = "Haut de page"
+
+# Revisorenliste (Shortcode revisorenliste)
+[rl_titel]
+other = "Liste des réviseuses et réviseurs suisses en codage médical"
+[rl_suchen]
+other = "Rechercher dans la liste"
+[rl_suchen_hinweis]
+other = "Nom, lieu ou e-mail"
+[rl_sprachfilter]
+other = "Langue de révision"
+[rl_alle]
+other = "Toutes"
+[rl_anzahl]
+other = "entrées"
+[rl_anzahl_von]
+other = "entrées"
+[rl_von]
+other = "sur"
+[rl_keine_treffer]
+other = "Aucune entrée trouvée."
+[rl_stand]
+other = "État des données :"
+[rl_quelle]
+other = "Source : Office fédéral de la statistique, Secrétariat de codage"
+[rl_amt]
+other = "OFS"
+[rl_sp_name]
+other = "Nom, prénom"
+[rl_sp_kontakt]
+other = "Adresse et contact"
+[rl_sp_sprachen]
+other = "Langue(s) de révision"
+[rl_sp_kanton]
+other = "Canton(s) souhaité(s)"
+[rl_sp_fach_wb]
+other = "Brevet / formation continue"
+[rl_sp_spez_tarpsy]
+other = "Formation psychiatrie"
+[rl_sp_beruf_tarpsy]
+other = "Expérience psychiatrie"
+[rl_sp_spez_streha]
+other = "Formation réadaptation"
+[rl_sp_beruf_streha]
+other = "Expérience réadaptation"
+[rl_sp_aufnahme]
+other = "Inscription"
+[rl_tel]
+other = "Tél."
+[rl_erl_titel]
+other = "Explications des colonnes"
+[rl_erl_fach]
+other = "Brevet fédéral de spécialiste en codage médical ou preuve d’équivalence"
+[rl_erl_wb]
+other = "Confirmation que le réviseur/la réviseuse s’engage à suivre une formation continue"
+[rl_erl_kanton]
+other = "Cantons où le réviseur/la réviseuse est prête à travailler (facultatif)"
+[rl_erl_aufnahme]
+other = "Date d’inscription sur la liste"
+[rl_erl_spez_tarpsy]
+other = "Formation complémentaire spécifique au codage dans la psychiatrie"
+[rl_erl_beruf_tarpsy]
+other = "Expérience professionnelle de 1 an au moins dans la psychiatrie"
+[rl_erl_spez_streha]
+other = "Formation complémentaire spécifique au codage dans la réadaptation (application des règles de codage pour les instruments de codage utilisés en réadaptation: ADL, CIRS, test de marche de 6 minutes (codes CHOP AA.-) / exigences de l’ANQ relatives aux instruments de mesure utilisés en réadaptation)"
+[rl_erl_beruf_streha]
+other = "Expérience professionnelle de 1 an au moins dans la réadaptation (dans le cadre d’un poste à plein temps)"
+[rl_bestaetigt]
+other = "Confirmé"
+[rl_ja]
+other = "Oui"
+[rl_keine_angabe]
+other = "non indiqué"
+[rl_sprache_de]
+other = "Allemand"
+[rl_sprache_fr]
+other = "Français"
+[rl_sprache_it]
+other = "Italien"
+
+# Legende der Markierungen (Shortcode legende)
+[legende]
+other = 'Légende : <ins class="neu">Nouveautés en vert</ins>, <del>Suppressions en rouge</del>'
+
+# Trefferseite der Suche (Entscheid 6.4 A vom 10.12.2026); {n} = Anzahl, {q} = Suchbegriff
+[suche_feld_label]
+other = "Rechercher dans ce site"
+[suche_knopf]
+other = "Rechercher"
+[suche_treffer_eins]
+other = "{n} résultat pour « {q} »"
+[suche_treffer_mehr]
+other = "{n} résultats pour « {q} »"
+[suche_treffer_keine]
+other = "Aucun résultat pour « {q} »"
+[suche_tipp]
+other = "Vérifiez l’orthographe ou essayez un autre terme ou un terme plus court, par exemple le début d’un mot comme « seps »."
+[suche_leer]
+other = "Saisissez un terme de recherche."
+[suche_laedt]
+other = "Recherche en cours…"
+[suche_noscript]
+other = "La recherche nécessite JavaScript."
+
+# Namen der Seitenbereiche auf der Seite des Kodierungshandbuchs (Entscheid 7.11 A vom 10.12.2026)
+[khb_seitenleiste]
+other = "Contenu du manuel"
+[khb_inhaltsnavigation]
+other = "Navigation du contenu"

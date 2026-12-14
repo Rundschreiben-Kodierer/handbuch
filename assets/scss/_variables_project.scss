@@ -4,10 +4,46 @@ Add styles or override variables from the theme here.
 
 */
 
-// Noto Sans with the weights used by the site (300 to 700) and the italics of the body text
-$td-enable-google-fonts: true;
-$td-google-font-name: 'Noto Sans';
-$td-google-font-family: 'Noto+Sans:300,300i,400,400i,500,600,700,700i';
+// Noto Sans wie im Design der Bundesverwaltung: selbst gehostet (static/fonts/noto-sans), keine Anfragen an Google Fonts
+$td-enable-google-fonts: false;
+$font-family-sans-serif: "Noto Sans", "Helvetica Neue", arial, sans-serif;
+
+// Farben des Design Systems der Bundesverwaltung (github.com/swiss/designsystem, Skin «default»)
+$bund-primary-50: #ffedee;
+$bund-primary-500: #e53940;
+$bund-primary-600: #d8232a;
+$bund-primary-700: #bf1f25;
+$bund-primary-800: #99191e;
+$bund-secondary-50: #f0f4f7;
+$bund-secondary-100: #dfe4e9;
+$bund-secondary-200: #acb4bd;
+$bund-secondary-300: #828e9a;
+$bund-secondary-500: #46596b;
+$bund-secondary-600: #2f4356;
+$bund-secondary-700: #263645;
+$bund-secondary-800: #1c2834;
+$bund-text-200: #e5e7eb;
+$bund-text-300: #d1d5db;
+$bund-text-500: #6b7280;
+$bund-text-600: #4b5563;
+$bund-text-700: #374151;
+$bund-text-800: #1f2937;
+$bund-text-900: #111827;
+
+// Barrierefreiheit (Rückmeldung CD Bund/Accessibility, Entscheide 09.12.2026)
+$bund-del: $bund-primary-700; // Streichungen: 6.1:1 auf Weiss, 4.77:1 auf Grau #dfe4e9 (WCAG 1.4.3)
+$bund-ins: #007a33; // Neuerungen: 5.4:1 auf Weiss
+$bund-ins-grau: #00702f; // Neuerungen in grauen Tabellenköpfen: 4.89:1 auf #dfe4e9
+$bund-focus: #8655f6; // Fokusring des Design Systems (purple-500): 4.52:1 auf Weiss
+$bund-focus-dunkel: #c4b5fd; // Fokusring auf dunklen Flächen (purple-300): 5.53:1 auf #2f4356
+
+// Bootstrap-Variablen (Docsy) an das Design der Bundesverwaltung angleichen
+$primary: $bund-primary-600;
+$secondary: $bund-secondary-600;
+$body-color: $bund-text-800;
+$link-color: $bund-secondary-600; // Entscheid 01.12.2026: dunkelblau, Rot bleibt den Löschungen vorbehalten
+$link-hover-color: $bund-primary-600;
+$border-color: $bund-text-200;
 
 /* used Oblique variables */
 $ob-spacing-xs: 4px;
@@ -15,17 +51,17 @@ $ob-spacing-sm: 8px;
 $ob-spacing-default: 16px;
 $ob-spacing-lg: 24px;
 $ob-spacing-xl: 32px;
-$ob-venetian-red: #dc0018;
+$ob-venetian-red: $bund-primary-600;
 $ob-white: #ffffff;
-$ob-primary-500: #006699;
-$ob-primary-700: #14516f;
+$ob-primary-500: $bund-primary-600;
+$ob-primary-700: $bund-primary-800;
 $ob-gray-100: #f5f5f5;
 $ob-gray-200: #e5e5e5;
 $ob-gray-300: #d5d5d5;
 $ob-gray-500: #757575;
 $ob-gray-700: #333333;
-$ob-gray-800: #171717;
+$ob-gray-800: $bund-text-800;
 
 /* footer colors */
-$footer-contact-bg: #edf1f5;
-$footer-bar-bg: #263645;
+$footer-contact-bg: $bund-secondary-50;
+$footer-bar-bg: $bund-secondary-700;

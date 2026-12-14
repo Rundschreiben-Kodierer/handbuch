@@ -1,6 +1,7 @@
 {{/* Override of the Docsy 0.16.0 partial: the only change is the "not site.Params.noindex" condition of the
   robots meta tag, so that the test website (params.noindex set to true by the CI, see hugo.toml) gets a single
-  "noindex, nofollow" tag. Compare this override with the upstream partial when upgrading Docsy. */ -}}
+  "noindex, nofollow" tag. Compare this override with the upstream partial when upgrading Docsy.
+  Additionally (10.12.2026): pages with "noindex: true" in their front matter (search results page) get "noindex, nofollow". */ -}}
 {{/* cSpell:ignore docsearch opengraph outputformat */ -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -45,18 +46,39 @@
 {{ end -}}
 
 {{ $outputFormat := partial "outputformat.html" . -}}
-{{ if and hugo.IsProduction (not site.Params.noindex) (ne $outputFormat "print") (ne .Site.Language.Name "xx") -}}
+{{ if and hugo.IsProduction (not site.Params.noindex) (not .Params.noindex) (ne $outputFormat "print") (ne .Site.Language.Name "xx") -}}
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="{{ .Permalink }}">
 {{ else -}}
 <meta name="robots" content="noindex, nofollow">
 {{ end -}}
 
 {{ partialCached "favicons.html" . }}
+{{- /* Seitentitel eindeutig (Entscheid 7.7 A vom 10.12.2026, WCAG 2.4.2): Ist der Titel nur ein Datum (Register,
+       auch mit «Ø») oder nur eine Jahreszahl, kommt der Bereich dazu – der Titel der übergeordneten Seite ohne Zusatz
+       «(gültig …)»; ist auch dieser nur eine Jahreszahl, mit dem Titel darüber. Beispiele: «01.01.2027 – CHOP 2027»,
+       «Aktualisierungen zum Kodierungshandbuch 2027», «01.01.2027 – Aktualisierungen zum Kodierungshandbuch 2027».
+       Überschrift, Navigation und Brotkrumen bleiben unverändert. */ -}}
+{{- $titel := .Title -}}
+{{- $nurJahr := `^[0-9]{4}$` -}}
+{{- if and (not .IsHome) (findRE `^[0-9]{2}\.[0-9]{2}\.[0-9]{4}( Ø)?$|^[0-9]{4}$` $titel) -}}
+  {{- with .Parent -}}
+    {{- $bereich := trim (replaceRE `\s*\([^)]*\)\s*$` "" .Title) " " -}}
+    {{- if findRE $nurJahr $bereich -}}
+      {{- with .Parent }}{{ $bereich = printf "%s %s" .Title $bereich }}{{ end -}}
+    {{- end -}}
+    {{- if findRE $nurJahr $titel -}}
+      {{- $titel = printf "%s %s" $bereich $titel -}}
+    {{- else -}}
+      {{- $titel = printf "%s – %s" $titel $bereich -}}
+    {{- end -}}
+  {{- end -}}
+{{- end }}
 <title>
   {{- if .IsHome -}}
     {{ .Site.Title -}}
   {{ else -}}
-    {{ with .Title }}{{ . }} | {{ end -}}
+    {{ with $titel }}{{ . }} | {{ end -}}
     {{ .Site.Title -}}
   {{ end -}}
 </title>

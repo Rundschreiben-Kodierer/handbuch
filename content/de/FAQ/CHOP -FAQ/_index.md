@@ -1,16 +1,16 @@
 ---
 title: "CHOP-FAQ"
 slug: CHOPFAQ
-description: ""
+description: "Häufige Fragen und Klarstellungen des BFS zur Anwendung der Schweizerischen Operationsklassifikation (CHOP), mit Schlagwort, Erstellungsdatum und Aktualisierungen."
 weight: 20
 type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
 
 <p style="text-align: left;">
-{{<markdown>}}Legende: <font color="green">Neuerungen in grün</font>, <font color="red">~~Löschungen in rot~~</font> {{</markdown>}}
+{{<markdown>}}{{< legende >}} {{</markdown>}}
 
 
 <br>  
@@ -48,7 +48,7 @@ keywords: []
   </tr>
 </table>
 
-<b>Problem/Erläuterung:</b></br>
+<b>Problem/Erläuterung:</b><br>
 Eine offene Operation einer kongenitalen Aortenisthmusstenose wird je nach Methode mit einem präzisen Kode aus Kapitel 7 Operationen am kardiovaskulären System abgebildet. Gibt es einen präzisen Kode, wird 39.99.21 <i>Operationen bei kongenitaler Anomalie des Aortenisthmus (Stenose) oder bei unterbrochenem Aortenbogen</i> nicht kodiert. 
 <br>
 <br>
@@ -89,13 +89,11 @@ Eine offene Operation einer kongenitalen Aortenisthmusstenose wird je nach Metho
 <b>Problem/Erläuterung:</b><br>
 Eine perkutan-transluminale Thrombektomie an Lungengefässen mittels Thrombusentfernungssystem lässt sich anhand von einem Kode und zwei Zusatzkodes erfassen: 
 <br>
-<body>
-    <ul>
-        <li>39.75.17 <i>Perkutan-transluminale Thrombektomie, sonstige Gefässe</i></li>
-        <li>00.4B.13 <i>PTKI an Lungengefässen</i></li>
-        <li>Zutreffende Zusatzkodes der Elementegruppe 00.4F.2- <i>Einsatz von kathetergeführten Thrombus- und Fremdkörperentfernungs-Systemen, nach Anzahl Systeme</i></li>
-    </ul>
-</body>
+<ul>
+<li>39.75.17 <i>Perkutan-transluminale Thrombektomie, sonstige Gefässe</i></li>
+<li>00.4B.13 <i>PTKI an Lungengefässen</i></li>
+<li>Zutreffende Zusatzkodes der Elementegruppe 00.4F.2- <i>Einsatz von kathetergeführten Thrombus- und Fremdkörperentfernungs-Systemen, nach Anzahl Systeme</i></li>
+</ul>
 (Je nach Fall sind weitere CHOP-Kodes zu berücksichtigen)
 <br>
 <br>
@@ -125,7 +123,7 @@ Eine perkutan-transluminale Thrombektomie an Lungengefässen mittels Thrombusent
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
-    <td style="border: 1px solid black;">39.71.- / 39.78.5.- / 39.73.4-</td>
+    <td style="border: 1px solid black;">39.71.- / <del>39.78.5.-</del> <ins class="neu">39.78.5-</ins> / 39.73.4-</td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Kodierregel</th>
@@ -139,17 +137,15 @@ Bei den Kodes der Subkategorie 39.71.- <i>Endovaskuläre Implantation von Stent-
 <br>
 <br>
 Die Elementegruppe 39.78.5- umfasst drei Zusatzkodes:
-<body>
-    <ul>
-        <li>39.78.51 <i>Ende des untersten Stent-Grafts [gecoverten Stents], aortal</i></li>
-        <li>39.78.52 <i>Ende des untersten Stent-Grafts [gecoverten Stents], aortomonoiliakal</i></li>
-        <li>39.78.53 <i>Ende der untersten Stent-Grafts [gecoverten Stents], aortobiiliakal</i></li>
-    </ul>
-</body>
+<ul>
+<li>39.78.51 <i>Ende des untersten Stent-Grafts [gecoverten Stents], aortal</i></li>
+<li>39.78.52 <i>Ende des untersten Stent-Grafts [gecoverten Stents], aortomonoiliakal</i></li>
+<li>39.78.53 <i>Ende der untersten Stent-Grafts [gecoverten Stents], aortobiiliakal</i></li>
+</ul>
 In der folgenden Tabelle wurde die Bedeutung des jeweiligen Zusatzkodes für den Hauptkörper (blau) graphisch dargestellt.
 <br>
 <br>
-{{<insertImage image="FAQCHOP0003Tabelle1.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0003Tabelle1.png" class="edge max-w-90" description="Schema der Zusatzkodes 39.78.51 «aortal», 39.78.52 «aortomonoiliakal» und 39.78.53 «aortobiiliakal»: Lage der untersten Stent-Grafts">}}
 <br>
 <br>
 Die aortomonoiliakal oder aortobiiliakal endenden Stent-Grafts (Hauptkörper (blau)) können mit Stent-Grafts in der linken und/oder rechten A. iliaca communis verlängert werden (weitere Stent-Grafts werden dann anmodelliert, grün). Die entsprechenden Kodes der Subkategorie 39.7B.- <i>Endovaskuläre Implantation von Stent-Grafts [gecoverten Stents] in die Aa. iliacae communis und externa</i> sind in diesem Fall zusätzlich zu kodieren.<br>
@@ -157,14 +153,33 @@ Die aortomonoiliakal oder aortobiiliakal endenden Stent-Grafts (Hauptkörper (bl
 Folgende Tabelle illustriert die verschiedenen Situationen einer abdominalen Hauptprothese ohne Öffnungen (blau im Schema):
 <br>
 <br>
-{{<insertImage image="FAQCHOP0003Tabelle2.png" class="edge max-w-90">}}
+<div class="bund-faq-beispiele">
+<figure class="bund-faq-beispiel">
+<figcaption class="bund-faq-beispiel__titel">39.78.52 «aortomonoiliakal»</figcaption>
+{{<insertImage image="FAQCHOP0003Kodierbeispiel1.png" class="bund-faq-beispiel__bild" description="">}}
+<p>Kodierung:</p>
+<ul><li>39.71.21<br>Alle Foramina am proximalen und an den distalen Enden des Stent-Grafts [gecoverten Stents] sowie die Scallops zählen nicht zu den Öffnungen.</li><li>39.78.52</li><li>Ein Kode aus 39.7B.- (39.7B.11 (ohne Öffnung), 39.7B.12 (mit Öffnung) (Öffnung nicht eingezeichnet))</li></ul>
+</figure>
+<figure class="bund-faq-beispiel">
+<figcaption class="bund-faq-beispiel__titel">39.78.53 «aortobiiliakal»</figcaption>
+{{<insertImage image="FAQCHOP0003Kodierbeispiel2.png" class="bund-faq-beispiel__bild" description="">}}
+<p>Kodierung:</p>
+<ul><li>39.71.21<br>Alle Foramina am proximalen und an den distalen Enden des Stent-Grafts [gecoverten Stents] sowie die Scallops zählen nicht zu den Öffnungen.</li><li>39.78.53</li><li>Zwei Kodes aus 39.7B.- (39.7B.11 (ohne Öffnung), 39.7B.12 (mit Öffnung) (Öffnung nicht eingezeichnet))</li></ul>
+</figure>
+<figure class="bund-faq-beispiel">
+<figcaption class="bund-faq-beispiel__titel">39.78.53 «aortobiiliakal»</figcaption>
+{{<insertImage image="FAQCHOP0003Kodierbeispiel3.png" class="bund-faq-beispiel__bild" description="">}}
+<p>Kodierung:</p>
+<ul><li>39.71.21<br>Alle Foramina am proximalen und an den distalen Enden des Stent-Grafts [gecoverten Stents] sowie die Scallops zählen nicht zu den Öffnungen.</li><li>39.78.53</li><li>Ein Kode aus 39.7B.- (39.7B.11 (ohne Öffnung), 39.7B.12 (mit Öffnung) (Öffnung nicht eingezeichnet))</li></ul>
+</figure>
+</div>
 <br>
 <br>
 <br>
 {{</article>}}
 
 
-{{<article number="0004" numberColor="black" title="CHOP - Erfassung von nicht-vaskulären Stents/Prothesen" collapsibleClass="d-inline-block" groupId="chopfaq">}}
+{{<article number="0004" numberColor="green" title="CHOP - Erfassung der Menge von nicht-vaskulären Stents/Prothesen" collapsibleClass="d-inline-block" groupId="chopfaq">}}
 
 <table border="1" style="border-collapse: collapse;">
   <tr>
@@ -177,7 +192,7 @@ Folgende Tabelle illustriert die verschiedenen Situationen einer abdominalen Hau
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aktualisiert</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
@@ -185,14 +200,78 @@ Folgende Tabelle illustriert die verschiedenen Situationen einer abdominalen Hau
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
-    <td style="border: 1px solid black;">42.81.-/ 51.87.- / 51.9A / 09.83 / 31.93 / 31.96 / 33.91.2- / 44.99.5- /<br> 46.99.6 / 48.99.- / 52.93.- / 52.95.4- / 52.95.5- / 58.99.- / 60.99.31
-</td>
+    <td style="border: 1px solid black;"></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Kodierregel</th>
     <td style="border: 1px solid black;"></td>
   </tr>
 </table>
+
+<ins class="neu bund-fassung-neu">
+
+<b>Problem/Erläuterung:</b><br>
+Die CHOP kennt verschiedene Methoden zur Abbildung von Mengenangaben. Im Rahmen der Erfassung von nicht-vaskulären Stents/Prothesen gibt es folgende Möglichkeiten:
+<ul>
+<li>die Mengenangabe ist im Primärkode selbst enthalten</li>
+<li>die Mengenangabe erfolgt über die mehrfache Erfassung eines Kodes.</li>
+</ul>
+
+<b>Beispiele:</b><br>
+<br>
+<b>Die Mengenangabe ist im Primärkode selbst enthalten:</b><br>
+Am Tag X werden <u>zwei</u> selbstexpandierende Prothesen endoskopisch in den Ösophagus eingesetzt. Am Tag Y wird <u>eine</u> selbstexpandierende Prothese endoskopisch ausgewechselt.
+<br><br>
+{{<grid class="ps-0">}}
+    {{<grid/column>}}
+Tag X:
+    {{</grid/column>}}
+    {{<grid/column>}}
+42.81.41 <i>Einsetzen und Wechsel von <u>zwei</u> selbstexpandierenden Prothesen (permanenter Tubus) in den Ösophagus, endoskopisch</i>
+    {{</grid/column>}}
+{{</grid>}}
+
+{{<grid class="ps-0">}}
+    {{<grid/column>}}
+Tag Y:
+    {{</grid/column>}}
+    {{<grid/column>}}
+42.81.40 <i>Einsetzen und Wechsel <u>einer</u> selbstexpandierenden Prothese (permanenter Tubus) in den Ösophagus, endoskopisch</i>
+    {{</grid/column>}}
+{{</grid>}}
+<br>
+<b>Die Mengenangabe erfolgt über die mehrfache Erfassung eines Kodes:</b><br>
+Am Tag X werden <u>zwei</u> nicht selbstexpandierende Prothesen am Darm offen chirurgisch eingelegt. Am Tag Y werden <u>beide</u> offen chirurgisch entfernt und durch <u>eine</u> selbstexpandierende Prothese ersetzt.
+<br><br>
+{{<grid class="ps-0">}}
+    {{<grid/column>}}
+Tag X:
+    {{</grid/column>}}
+    {{<grid/column>}}
+46.99.51 <i>Einlegen oder Wechsel einer nicht selbstexpandierenden Prothese am Darm, offen chirurgisch</i><br>
+46.99.51 <i>Einlegen oder Wechsel einer nicht selbstexpandierenden Prothese am Darm, offen chirurgisch</i>
+    {{</grid/column>}}
+{{</grid>}}
+
+{{<grid class="ps-0">}}
+    {{<grid/column>}}
+Tag Y:
+    {{</grid/column>}}
+    {{<grid/column>}}
+46.99.71 <i>Entfernen einer Prothese am Darm, offen chirurgisch</i><br>
+46.99.71 <i>Entfernen einer Prothese am Darm, offen chirurgisch</i><br>
+46.99.61 <i>Einlegen oder Wechsel einer selbstexpandierenden Prothese am Darm, offen chirurgisch</i>
+    {{</grid/column>}}
+{{</grid>}}
+<br>
+Zudem gibt es in der CHOP verschiedene Bezeichnungen für röhrenförmige Prothesen, wie beispielsweise Tubus, Stent, Stent-Graft.
+
+</ins>
+<br>
+
+<strong>Fassung gültig vom 01.01.2026 bis 31.12.2026</strong>
+
+<del class="bund-fassung-alt">
 
 <b>Problem/Erläuterung:</b><br>
 Folgende Kodes haben eine Unterteilung nach Anzahl der implantierten Stents/Prothesen.
@@ -302,7 +381,7 @@ Kodierung:
 Tag X:
     {{</grid/column>}}
     {{<grid/column>}}
-46.99.51 <i>Einlegen oder Wechsel einer nicht selbstexpandierenden Prothese am Darm, offen chirurgisch wird</i><b> zweimal</b> kodiert.
+46.99.51 <i>Einlegen oder Wechsel einer nicht selbstexpandierenden Prothese am Darm, offen chirurgisch</i> <i>wird</i><b> zweimal</b> kodiert.
     {{</grid/column>}}
 {{</grid>}}
 {{<grid class="ps-0">}}
@@ -314,6 +393,8 @@ Tag Y:
 46.99.61 <i>Einlegen oder Wechsel einer selbstexpandierenden Prothese am Darm, offen chirurgisch</i> wird <b>einmal</b> erfasst.
     {{</grid/column>}}
 {{</grid>}}
+
+</del>
 <br>
 {{</article>}}
 
@@ -353,10 +434,25 @@ Folgende Tabelle gibt eine grobe Übersicht der Abbildung der vaskulären Stents
   
 {{</markdown>}}
 <br><br>
-{{<insertImage image="FAQCHOP0005Tabelle.png" class="edge max-w-90">}}
+<div class="bund-faq-tabelle" role="region" aria-label="Tabelle der Klassifikationsabschnitte für Stents und Stent-Grafts (39.71.- und 39.73.-, 39.7B.-, 36.03.- und 36.08.-, 39.B-) mit Lokalisation, Materialtyp, Zugang und Zusatzkodes" tabindex="0">
+<table class="bund-faq-tabelle__tabelle bund-faq-tabelle--0005">
+<thead>
+<tr><th scope="col"><b>Klassifikationsabschnitt</b></th><th scope="col" class="bund-faq-tabelle__blau"><b>39.71.- und 39.73.-</b></th><th scope="col" class="bund-faq-tabelle__hellblau"><b>39.7B.-</b></th><th scope="col" class="bund-faq-tabelle__orange"><b>36.03.- und 36.08.-</b></th><th scope="col" class="bund-faq-tabelle__gelb"><b>39.B-</b></th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><b>Lokalisation</b></th><td class="bund-faq-tabelle__blau"><b>Aorta</b></td><td class="bund-faq-tabelle__hellblau"><b>Aa. iliacae communis und externa</b></td><td class="bund-faq-tabelle__orange"><b>Aa. coronariae</b></td><td class="bund-faq-tabelle__gelb"><b>Diverse Blutgefässe</b></td></tr>
+<tr><th scope="row">Lokalisation in der entsprechenden Subkategorie weiter differenziert</th><td class="bund-faq-tabelle__blau">Ja</td><td class="bund-faq-tabelle__hellblau">Nein</td><td class="bund-faq-tabelle__orange">Nein (Bemerkung: Differenzierung eine oder mehrere Aa. coronariae)</td><td class="bund-faq-tabelle__gelb">Ja</td></tr>
+<tr><th scope="row"><b>Material-Typ</b></th><td class="bund-faq-tabelle__blau"><b>Stent-Grafts [gecoverte Stents]</b></td><td class="bund-faq-tabelle__hellblau"><b>Stent-Grafts [gecoverte Stents]</b></td><td class="bund-faq-tabelle__orange"><b>Stents und Stent-Grafts [gecoverte Stents]</b></td><td class="bund-faq-tabelle__gelb"><b>Stents und Stent-Grafts [gecoverte Stents]</b></td></tr>
+<tr><th scope="row">Material-Typ in der entsprechenden Subkategorie weiter differenziert</th><td class="bund-faq-tabelle__blau">Ja</td><td class="bund-faq-tabelle__hellblau">Ja</td><td class="bund-faq-tabelle__orange">Ja</td><td class="bund-faq-tabelle__gelb">Ja</td></tr>
+<tr><th scope="row"><b>Zugang</b></th><td class="bund-faq-tabelle__blau"><b>Endovaskulär</b></td><td class="bund-faq-tabelle__hellblau"><b>Endovaskulär</b></td><td class="bund-faq-tabelle__orange"><b>offen chirurgisch</b> (im Titel des übergeordneten Kodes: am offenen Thorax)<br><b>perkutan-transluminal</b></td><td class="bund-faq-tabelle__gelb"><b>Endovaskulär</b></td></tr>
+<tr><th scope="row">Bemerkung</th><td class="bund-faq-tabelle__blau">39.71.- und 39.73.- beinhalten nicht die in die Aorta implantierten:<br>- ungecoverten Stents sowie die gecoverten Cheatham-Platinum-Stents <span class="bund-nobr">--&gt;</span> 39.B-<br>- Stents zur Strömungslaminierung bei Aneurysmen <span class="bund-nobr">--&gt;</span> 39.B-</td><td class="bund-faq-tabelle__hellblau">39.7B.- beinhaltet nicht die:<br>- in die A. iliaca implantierten ungecoverten Stents <span class="bund-nobr">--&gt;</span> 39.B-<br>- gecoverten Cheatham-Platinum-Stents <span class="bund-nobr">--&gt;</span> 39.B-<br>- in die A. iliaca implantierten aus Einzeldrähten verwobenen Nitinolstents <span class="bund-nobr">--&gt;</span> 39.B-<br>- in die A. iliaca Stents zur Strömungslaminierung bei Aneurysmen <span class="bund-nobr">--&gt;</span> 39.B-<br>- in die A. iliaca interna implantierten gecoverten Stents <span class="bund-nobr">--&gt;</span> 39.B-</td><td class="bund-faq-tabelle__orange"></td><td class="bund-faq-tabelle__gelb">39.B- beinhaltet nicht die:<br>- in die Aorta implantierten Stent-Grafts [gecoverten Stents] <span class="bund-nobr">--&gt;</span> 39.71.- und 39.73.-<br>- in die Aa. iliacae communis und externa implantierten Stent-Grafts [gecoverten Stents] <span class="bund-nobr">--&gt;</span> 39.7B.-<br>- in die Aa. coronariae implantierten Stents und Stent-Grafts [gecoverte Stents] <span class="bund-nobr">--&gt;</span> 36.03.- und 36.08.-</td></tr>
+<tr><th scope="row">Zusatzkodes für das <b>Erfassen von Zusatzinformationen zu den implantierten Stents oder Stent-Grafts [gecoverten Stents]</b></th><td class="bund-faq-tabelle__blau">39.78.5-</td><td class="bund-faq-tabelle__grau">Keiner</td><td class="bund-faq-tabelle__hellgelb">39.C2.- und 39.C3.-</td><td class="bund-faq-tabelle__hellgelb">39.C-</td></tr>
+</tbody>
+</table>
+</div>
 <br><br>
 Um die Anzahl der implantierten Stents / Stent-Grafts wiederzugeben, ist der entsprechende Kode pro implantierten Stent / Stent-Graft zu erfassen.
-Die Zusatzkodes, die es erlaubten, die Summe, der über den Aufenthalt implantierten Stents / Stent-Grafts zu erfassen, wurden aus der CHOP entfernt.
+Die Zusatzkodes, die es erlaubten, die Summe<del>,</del> der über den Aufenthalt implantierten Stents / Stent-Grafts zu erfassen, wurden aus der CHOP entfernt.
 Nota bene: Die Resektion von Blutgefässen mit Ersatz (s. 38.4-) wird in dieser Klarstellung/FAQ bewusst nicht erwähnt.
 <br><br><br>  
 <b>Kodierempfehlung:</b>
@@ -367,7 +463,7 @@ Zuerst wird der Stent-Typ gewählt, dann identifiziert, ob dieser Stent-Typ in e
 <br><br>
 Fallbeispiel:
 <br>
-Zwei medikamentenfreisetzende Stents werden perkutan-transluminal implantiert, der eine in den Ramus interventricularis anterior der A. coronaria sinistra [RIVA], der andere in den Ramus circumflexus der A. coronaria sinistra [RCX]. Zusätzlich wird ein nicht medikamentenfreisetzender Stent in A. coronaria destra [RCA] perkutan-transluminal implantiert.
+Zwei medikamentenfreisetzende Stents werden perkutan-transluminal implantiert, der eine in den Ramus interventricularis anterior der A. coronaria sinistra [RIVA], der andere in den Ramus circumflexus der A. coronaria sinistra [RCX]. Zusätzlich wird ein nicht medikamentenfreisetzender Stent in A. coronaria <del>destra</del> <ins class="neu">dextra</ins> [RCA] perkutan-transluminal implantiert.
 <br><br>
 Kodierung:
 <br>
@@ -402,7 +498,7 @@ Kodierung:
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
-    <td style="border: 1px solid black;">39.79.2- / 39.79.5- / 39.E1 / 38.7X. / 00.4A.- / 00.4G.-</td>
+    <td style="border: 1px solid black;">39.79.2- / 39.79.5- / <ins class="neu">39.79.A- /</ins> 39.E1 / <del>38.7X.</del> <ins class="neu">38.7X.11 / 38.7X.21 / 39.75.13</ins> / 00.4A.- / 00.4G.-</td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Kodierregel</th>
@@ -415,7 +511,7 @@ Kodierung:
 {{</markdown>}}
 <br>
 <u>Gefässverschliessende Operationen</u><br>
-    In der CHOP existieren Kodes für gefässverschliessende Operationen/Interventionen, die s.g. Embolisationen mit Coils, Plugs, Schirmen usw., z. B. 39.79.2- <i>Coil-Embolisation oder -Verschluss von sonstigen Gefässen</i>, <i>39.79.5- Selektive Embolisation von sonstigen Gefässen mit Schirmen</i> oder 39.79.A- <i>Selektive Embolisation von sonstigen Gefässen mit Plugs</i> usw. 
+    In der CHOP existieren Kodes für gefässverschliessende Operationen/Interventionen, die <del>s.g.</del> <ins class="neu">sog.</ins> Embolisationen mit Coils, Plugs, Schirmen usw., z. B. 39.79.2- <i>Coil-Embolisation oder -Verschluss von sonstigen Gefässen</i>, <del><i>39.79.5- Selektive</i></del> <ins class="neu">39.79.5- <i>Selektive</i></ins><i> Embolisation von sonstigen Gefässen mit Schirmen</i> oder 39.79.A- <i>Selektive Embolisation von sonstigen Gefässen mit Plugs</i> usw.
 <br><br>
 Des Weiteren stehen die Zusatzkodes aus der Subkategorie 00.4A.- <i>Anzahl verwendeter endovaskulärer Coils</i> und 00.4G.- <i>Einsetzen von Gefässverschlusskörpern</i> zur Verfügung. 
 <br><br>
@@ -465,16 +561,14 @@ Die Kodes 38.7X.11 <i>Einsetzen eines Embolie-Protektionssystems in die Vena cav
 
 <b>Problem/Erläuterung:</b><br>
 Folgende Kodes der Subkategorie 51.99.- <i>Sonstige Operationen an den Gallenwegen</i> sind nur für offen chirurgische oder laparoskopische Eingriffe abzubilden:
-<body>
-    <ul>
-        <li>51.99.00 <i>n.n.bez.</i> und 51.99.99 <i>sonstige</i></li>
-        <li>51.99.11 <i>Destruktion an den Gallengängen</i></li>
-        <li>51.99.12 <i>Einlage einer Drainage in den Gallengang</i></li>
-        <li>51.99.13 <i>Blutstillung an den Gallengängen</i></li>
-        <li>51.99.14 <i>Revision an den Gallengängen</i></li>
-        <li>51.99.91 <i>Sonstige Rekonstruktion der Gallenwegen</i></li>
-    </ul>
-</body>
+<ul>
+<li>51.99.00 <i>n.n.bez.</i> und 51.99.99 <i>sonstige</i></li>
+<li>51.99.11 <i>Destruktion an den Gallengängen</i></li>
+<li>51.99.12 <i>Einlage einer Drainage in den Gallengang</i></li>
+<li>51.99.13 <i>Blutstillung an den Gallengängen</i></li>
+<li>51.99.14 <i>Revision an den Gallengängen</i></li>
+<li>51.99.91 <i>Sonstige Rekonstruktion der <del>Gallenwegen</del> <ins class="neu">Gallenwege</ins></i></li>
+</ul>
 Der Kode 51.99.90 <i>Sonstige endoskopische Operationen an den Gallenwegen</i>, wie im Titel angegeben, ist nur für endoskopische Interventionen zu erfassen.
 <br>
 <br>
@@ -559,7 +653,34 @@ Wird bei einem Wechsel einer Knieendoprothese zum ersten Mal ein Patella-Rückfl
 <b>Problem/Erläuterung:</b><br>
 Folgende Tabelle präzisiert die Kodierung von Eingriffskode und Zusatzkode bei einzeitigen Mehrfacheingriffen, am Beispiel der Hand.
 <br><br>
-{{<insertImage image="FAQCHOP0009Tabelle.png" class="edge max-w-90">}}
+<div class="bund-faq-tabelle" role="region" aria-label="Beispieltabelle zu Eingriffen an mehreren Fingerstrahlen der Hand (Fälle 1 bis 9) mit Kodes, Lateralität und Zusatzkode 00.9C.-" tabindex="0">
+<table class="bund-faq-tabelle__tabelle bund-faq-tabelle--0009">
+<caption>Einzeitige Mehrfacheingriffe an der Hand - Beispiel</caption>
+<thead>
+<tr><td colspan="2"></td><th scope="colgroup" colspan="2">Eingriff</th><th scope="colgroup" colspan="3">00.9C.1- Einzeitige Mehrfacheingriffe an Mittelhand- und Fingerstrahlen</th></tr>
+<tr><th scope="col">Fall</th><th scope="col">Beschreibung</th><th scope="col">Eingriffskode</th><th scope="col">Lateralität</th><th scope="col">Zusatzkode</th><th scope="col">Titel</th><th scope="col">Lateralität</th></tr>
+</thead>
+<tbody>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="1">Fall 1</th><td rowspan="1"><p>Eingriff vom Typ A am Finger des 2. Strahls der linken Hand</p></td><td>Kode des Eingriffs vom Typ A</td><td>Einseitig<br>Links</td><td colspan="3" class="bund-faq-tabelle__kein">Kein Kode</td></tr>
+<tr><th scope="rowgroup" rowspan="2">Fall 2</th><td rowspan="2"><p>Eingriff vom Typ A am Finger des 2. Strahls der linken Hand</p><p>Eingriff vom Typ B am Finger des 3. Strahls der rechten Hand</p></td><td>Kode des Eingriffs vom Typ A</td><td>Einseitig<br>Links</td><td colspan="3" rowspan="2" class="bund-faq-tabelle__kein">Kein Kode</td></tr>
+<tr><td>Kode des Eingriffs vom Typ B</td><td>Einseitig<br>Rechts</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="2">Fall 3</th><td rowspan="2"><p>Eingriff vom Typ A am Finger des 2. Strahls der linken Hand</p><p>Eingriff vom Typ B an der Mittelhand, 2. Strahl der linken Hand</p></td><td>Kode des Eingriffs vom Typ A</td><td>Einseitig<br>Links</td><td colspan="3" rowspan="2" class="bund-faq-tabelle__kein">Kein Kode</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><td>Kode des Eingriffs vom Typ B</td><td>Einseitig<br>Links</td></tr>
+<tr><th scope="rowgroup" rowspan="2">Fall 4</th><td rowspan="2"><p>Eingriff vom Typ A an Fingern des 2. und 3. Strahls der linken Hand</p><p>Eingriff vom Typ B am Finger des 3. Strahls der linken Hand</p></td><td>Kode des Eingriffs vom Typ A</td><td>Einseitig<br>Links</td><td>00.9C.11</td><td>Einzeitige Mehrfacheingriffe an 2 Mittelhand- und Fingerstrahlen</td><td>Einseitig<br>Links</td></tr>
+<tr><td>Kode des Eingriffs vom Typ B</td><td>Einseitig<br>Links</td><td colspan="3" class="bund-faq-tabelle__kein">Kein Kode</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="1">Fall 5</th><td rowspan="1"><p>Eingriff vom Typ A an den Fingern der 2., 3. und 4. Strahlen der linken Hand</p></td><td>Kode des Eingriffs vom Typ A</td><td>Einseitig<br>Links</td><td>00.9C.12</td><td>Einzeitige Mehrfacheingriffe an 3 Mittelhand- und Fingerstrahlen</td><td>Einseitig<br>Links</td></tr>
+<tr><th scope="rowgroup" rowspan="2">Fall 6</th><td rowspan="2"><p>Eingriff vom Typ A an den Fingern der 2., 3. und 4. Strahlen der linken Hand, sowie an den Fingern der 4. und 5. Strahlen der rechten Hand</p></td><td>Kode des Eingriffs vom Typ A</td><td>Beidseitig</td><td>00.9C.12</td><td>Einzeitige Mehrfacheingriffe an 3 Mittelhand- und Fingerstrahlen</td><td>Einseitig<br>Links</td></tr>
+<tr><td></td><td></td><td>00.9C.11</td><td>Einzeitige Mehrfacheingriffe an 2 Mittelhand- und Fingerstrahlen</td><td>Einseitig<br>Rechts</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="3">Fall 7</th><td rowspan="3"><p>Eingriff vom Typ A am Finger des 2. Strahls der linken Hand</p><p>Eingriff vom Typ B am Mittelhandknochen des 3. Strahls der linken Hand</p><p>Eingriff vom Typ C an den Fingern des 3. und 4. Strahls der linken Hand</p></td><td>Kode des Eingriffs vom Typ A</td><td>Einseitig<br>Links</td><td colspan="3" class="bund-faq-tabelle__kein">Kein Kode</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><td>Kode des Eingriffs vom Typ B</td><td>Einseitig<br>Links</td><td colspan="3" class="bund-faq-tabelle__kein">Kein Kode</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><td>Kode des Eingriffs vom Typ C</td><td>Einseitig<br>Links</td><td>00.9C.11</td><td>Einzeitige Mehrfacheingriffe an 2 Mittelhand- und Fingerstrahlen</td><td>Einseitig<br>Links</td></tr>
+<tr><th scope="rowgroup" rowspan="2">Fall 8</th><td rowspan="2"><p>Eingriff vom Typ A an den Fingern des 2. und 3. Strahls der linken Hand</p><p>Eingriff vom Typ B an den Fingern des 2. und 3. Strahls der rechten Hand</p></td><td>Kode des Eingriffs vom Typ A</td><td>Einseitig<br>Links</td><td>00.9C.11</td><td>Einzeitige Mehrfacheingriffe an 2 Mittelhand- und Fingerstrahlen</td><td>Einseitig<br>Links</td></tr>
+<tr><td>Kode des Eingriffs vom Typ B</td><td>Einseitig<br>Rechts</td><td>00.9C.11</td><td>Einzeitige Mehrfacheingriffe an 2 Mittelhand- und Fingerstrahlen</td><td>Einseitig<br>Rechts</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><th scope="rowgroup" rowspan="2">Fall 9</th><td rowspan="2"><p>Eingriff vom Typ A an den Fingern des 2. und 3. Strahls der linken Hand</p><p>Eingriff vom Typ B am Finger des 2. Strahls der rechten Hand</p></td><td>Kode des Eingriffs vom Typ A</td><td>Einseitig<br>Links</td><td>00.9C.11</td><td>Einzeitige Mehrfacheingriffe an 2 Mittelhand- und Fingerstrahlen</td><td>Einseitig<br>Links</td></tr>
+<tr class="bund-faq-tabelle__fallgrau"><td>Kode des Eingriffs vom Typ B</td><td>Einseitig<br>Rechts</td><td colspan="3" class="bund-faq-tabelle__kein">Kein Kode</td></tr>
+</tbody>
+</table>
+</div>
 <br>
 <br>
 <br>
@@ -640,7 +761,7 @@ Die Angabe der Lateralität ist nur bei paarigen Organen ein Muss (entsprechende
 **Problem/Erläuterung:**  
 Bei einer Gruppentherapie ist die gesamte Therapiedauer zu zählen, an der die Patientin / der Patient anwesend ist. Z. B. wenn fünf Patient/innen an einer Stunde Gruppentherapie mit einer Dauer von 60 Minuten teilgenommen haben, werden bei jeder Patientin/jedem Patienten 60 Minuten Therapiedauer angerechnet. Bei einer Therapiedauer von 50 Minuten werden 50 Minuten angerechnet.  
 Wird bei einer Gruppen- oder Einzeltherapie die gleiche Therapieart / Therapieleistung durch zwei oder mehr Therapeuten / Pflegefachpersonen erbracht, ist die erbrachte Therapiezeit einmal zu zählen.  
-Es gilt unabhängig von der Anzahl der Therapeuten, die Therapiezeit am/an den Patienten.
+<del>Es gilt unabhängig von der Anzahl der Therapeuten, die Therapiezeit am/an den Patienten.</del> <ins class="neu">Massgebend ist, unabhängig von der Anzahl der Therapeutinnen und Therapeuten, die Therapiezeit an der Patientin / am Patienten.</ins>
    
 Ausnahme: Es bestehen CHOP-Kodes, bei denen im Beachte angegeben ist, dass die gleiche Therapieart / Therapieleistung, die durch zwei oder mehr Therapeutinnen / Therapeuten / Pflegefachpersonen erbracht wird, die Zeit pro Therapeutin / Therapeut / Pflegefachperson zu zählen ist.
 {{</markdown>}}
@@ -747,7 +868,7 @@ Zur Berechnung der Behandlungstage für die CHOP-Kodes der Elementegruppe 93.59.
 
 
 
-{{<article number="0014"  numberColor="black" title="CHOP - Komplexbehandlungen - Kode «[…], bis 6 Behandlungstage" collapsibleClass="d-inline-block" groupId="chopfaq">}}
+{{<article number="0014"  numberColor="black" title="CHOP - Komplexbehandlungen - Kode «[…], bis 6 Behandlungstage<ins class=neu>»</ins>" collapsibleClass="d-inline-block" groupId="chopfaq">}}
 
 <table border="1" style="border-collapse: collapse;">
   <tr>
@@ -872,19 +993,17 @@ Beispiel: Unter 99.A6.- <i>Neurologische Komplexdiagnostik</i> wird im «Beachte
 <br>
 Beachte:&nbsp	&nbsp	&nbsp 	[…]<br>
 mind. 3 der folgenden Massnahmen:
-<body>
-    <ul>
-        <li>LP (Liquorentnahme über Lumbalpunktion),</li>
-        <li>craniale und spinale MRI,</li>
-        <li>funktionelle Bildgebung (z. B. PET, SPECT),</li>
-        <li>Diffusion Imaging, Perfusion Imaging</li>
-        <li>volumetrische und morphometrische Bildanalyse,</li>
-        <li>elektrophysiologische (neurophysiologische) Diagnostik,</li>
-        <li>neurosonologische/psychologische/psychiatrische Diagnostik,</li>
-        <li>neuropsychologische Diagnostik,</li>
-        <li>Elektroenzephalographie [EEG] (mobiles Langzeit-EEG über mindestens 24 Stunden oder mehr und polygraphisches Nachtschlaf-EEG und video- und radiotelemetriertes elektroenzephalographisches Monitoring über mindestens 4 Stunden und Orthostase-EEG)</li>
-    </ul>
-</body>
+<ul>
+<li>LP (Liquorentnahme über Lumbalpunktion),</li>
+<li>craniale und spinale MRI,</li>
+<li>funktionelle Bildgebung (z. B. PET, SPECT),</li>
+<li>Diffusion Imaging, Perfusion Imaging</li>
+<li>volumetrische und morphometrische Bildanalyse,</li>
+<li>elektrophysiologische (neurophysiologische) Diagnostik,</li>
+<li>neurosonologische/psychologische/psychiatrische Diagnostik,</li>
+<li>neuropsychologische Diagnostik,</li>
+<li>Elektroenzephalographie [EEG] (mobiles Langzeit-EEG über mindestens 24 Stunden oder mehr und polygraphisches Nachtschlaf-EEG und video- und radiotelemetriertes elektroenzephalographisches Monitoring über mindestens 4 Stunden und Orthostase-EEG)</li>
+</ul>
 Wird dreimal ein EEG durchgeführt ohne zwei weitere der aufgelisteten Massnahmen sind die Mindestmerkmale nicht erfüllt und ein Kode der Subkategorie 99.A6.- kann nicht erfasst werden.
 Werden hingegen ein craniales MRI, eine neurophysiologische Diagnostik sowie ein mobiles Langzeit-EEG über mindestens 24 Stunden durchgeführt mit Erfüllen der anderen Mindestmerkmale, kann ein Kode der Subkategorie 99.A6.- erfasst werden.
 <br>
@@ -993,7 +1112,7 @@ Bei einer Fallzusammenführung mit palliativmedizinischer Komplexbehandlung im e
 <table border="1" style="border-collapse: collapse;">
   <tr>
     <th style="border: 1px solid black;">Schlagwort</th>
-    <td style="border: 1px solid black;">Interprofessionelle Teambesprechung / palliativmedizinische Komplexbehandlung / Palliative care</td>
+    <td style="border: 1px solid black;">Interprofessionelle Teambesprechung / palliativmedizinische Komplexbehandlung / Palliative <del>care</del> <ins class="neu">Care</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Erstellt</th>
@@ -1030,7 +1149,7 @@ Die Aufzählung der Therapiebereiche (Sozialarbeit/-pädagogik, Psychologie, Phy
 <br>  
 Grundvoraussetzung für die Kodierung ist die Dokumentation der Gespräche und Therapien. Die Art der Therapie, deren Dauer und das Datum der Durchführung müssen von allen beteiligten Berufsgruppen nachvollziehbar dokumentiert sein.<br>
 Es gibt keine Festlegung für die Mindesttherapiedauer einer Therapieeinheit.<br>
-Die dokumentierten Patienten-, Angehörigen- und Familiengespräche können von allen aufgeführten Berufsgruppen (Arzt, Pflege, Sozialarbeit/-pädagogik, Psychologie, Physiotherapie, Ergotherapie, Logopädie, Ernährungsberatung/-therapie, Seel-sorge, Kunsttherapie) erbracht werden. Zu diesen gehört ebenfalls die Information des Patienten und dessen Angehörigen im Rahmen der Therapie.<br>
+Die dokumentierten Patienten-, Angehörigen- und Familiengespräche können von allen aufgeführten Berufsgruppen (Arzt, Pflege, Sozialarbeit/-pädagogik, Psychologie, Physiotherapie, Ergotherapie, Logopädie, Ernährungsberatung/-therapie, <del>Seel-sorge</del> <ins class="neu">Seelsorge</ins>, Kunsttherapie) erbracht werden. Zu diesen gehört ebenfalls die Information des Patienten und dessen Angehörigen im Rahmen der Therapie.<br>
 Die dokumentierten und spezifischen Koordinationsaufgaben in direktem Zusammenhang mit dem Behandlungs- und Beratungsprozess sowie die Patienten-, Angehörigen- und Familiengespräche werden den 6 Stunden angerechnet. 
 <br>
 <br>
@@ -1152,9 +1271,9 @@ Folgende zwei Beispiele veranschaulichen die gemeinte Erfassungsweise der Zusatz
 
 {{</markdown>}}
 <br><br>
-{{<insertImage image="FAQCHOP0021Beispiel1.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0021Beispiel1.png" class="edge max-w-90" description="Beispiel 1: Behandlung auf der spezialisierten Palliative Care Station mit 22 Behandlungstagen und erfasster Zusatzleistung (Behandlungswochen, Mindestmerkmale, Kodierung)">}}
 <br><br>
-{{<insertImage image="FAQCHOP0021Beispiel2.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0021Beispiel2.png" class="edge max-w-90" description="Beispiel 2: Behandlung auf der spezialisierten Palliative Care Station mit 22 Behandlungstagen ohne erfasste Zusatzleistung (Behandlungswochen, Mindestmerkmale, Kodierung)">}}
 <br>
 <br>
 <br>
@@ -1290,7 +1409,7 @@ Im Beispiel der folgenden Abbildung erfolgte eine Spondylodese über sechs Wirbe
   
 {{</markdown>}}
 <br><br>
-{{<insertImage image="FAQCHOP0024Tabelle.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0024Tabelle.png" class="edge max-w-90" description="Schema der Wirbelsäule mit Wirbelkörpern W1 bis W6, Segmenten 1 bis 5 sowie ventralem und dorsalem bzw. dorsolateralem Zugang">}}
 <br>
 <br>
 <br>
@@ -1331,14 +1450,15 @@ Im Beispiel der folgenden Abbildung erfolgte eine Spondylodese über sechs Wirbe
 <b>Problem/Erläuterung:</b> <br>
 Der Kode <b>7A.71.-</b> <i>Fusion von Wirbeln mit Stabilisierung der Wirbelsäule</i> ist anzuwenden, wenn eine <b>Wirbelfusion / Versteifung</b> mit Stabilisierung durchgeführt wird, die zusätzlich eines der folgenden Merkmale erfüllt:<br>
 
-<body>
-    <ul>
-        <li>Implantation von stabilisierenden Materialien (z. B. Cage, Schrauben-Stab-Systeme, Platten) sowie eine der folgenden Massnahmen  </li>
-        <li>Dekortikation der Gelenkflächen oder</li>
-        <li>Osteotomie oder</li>
-        <li>Anbringen von Knochen(ersatz)material</li>
-    </ul>
-</body>
+<ul>
+<li>Implantation von stabilisierenden Materialien (z. B. Cage, Schrauben-Stab-Systeme, Platten) sowie eine der folgenden Massnahmen<ins class="neu">:</ins>
+<ul>
+<li>Dekortikation der Gelenkflächen oder</li>
+<li>Osteotomie oder</li>
+<li>Anbringen von Knochen(ersatz)material</li>
+</ul>
+</li>
+</ul>
 <br>
 Es liegt keine <b>potenzielle Bewegungserhaltung</b> im betroffenen Segment vor.
 <br>
@@ -1436,7 +1556,7 @@ Typischerweise wird dieser Kode bei **traumatischen Pathologien**, insbesondere 
 
 
 
-{{<article number="0028"  title="CHOP - Osteosynthese Acetabulum, Gelenkersatz untere Extremitäten" collapsibleClass="d-inline-block" groupId="chopfaq">}}
+{{<article number="0028"  numberColor="black" title="CHOP - Osteosynthese Acetabulum, Gelenkersatz untere Extremitäten" collapsibleClass="d-inline-block" groupId="chopfaq">}}
 
 <table border="1" style="border-collapse: collapse;">
   <tr>
@@ -1480,7 +1600,7 @@ Eingriffe am Acetabulum sind separat zu kodieren, sofern sie durchgeführt werde
 
 
 
-{{<article number="0029"  title="CHOP - Kodierungsbeispiel - Implantation von Stent-Grafts in die Aorta abdominalis und in die Aa. iliacae" collapsibleClass="d-inline-block" groupId="chopfaq">}}
+{{<article number="0029"  numberColor="black" title="CHOP - Kodierungsbeispiel - Implantation von Stent-Grafts in die Aorta abdominalis und in die Aa. iliacae" collapsibleClass="d-inline-block" groupId="chopfaq">}}
 
 <table border="1" style="border-collapse: collapse;">
   <tr>
@@ -1513,7 +1633,7 @@ Eingriffe am Acetabulum sind separat zu kodieren, sofern sie durchgeführt werde
 **Problem/Erläuterung:**  
 Im folgenden Schema wird das Ergebnis eines vaskulären Eingriffs mit der Implantation von Stent-Grafts in die Aorta abdominalis und die Aa. iliacae dargestellt.
 
-{{<insertImage image="FAQCHOP0029IMG.png" class="edge max-w-90">}}
+{{<insertImage image="FAQCHOP0029IMG.png" class="edge max-w-90" description="Schema der Aorta abdominalis und der Aa. iliacae mit den nummerierten Stent-Grafts 1 bis 6">}}
 <br><br>
 Die dargestellte Stent-Graft-Konfiguration wird wie folgt kodiert.
 <br><br>
@@ -1523,48 +1643,36 @@ Der Auszug vom «Beachte» unter 39.73.- und 39.71.-, der das Zählen der Öffnu
 «<i>Zu den Öffnungen zählen die Seitenarme und die Fenestrierungen.<br>
 Alle Foramina am proximalen und an den distalen Enden des Stent-Grafts [gecoverten Stents] sowie die Scallops zählen nicht zu den Öffnungen.<br>
 Die Y-Verzweigung an der Hauptprothese wird nicht als Seitenarm kodiert. […]</i>».<br>
-Gemäss diesen Angaben wird somit der 39.71.21 erfasst.
+Gemäss diesen Angaben wird somit der <ins class="neu">Kode</ins> 39.71.21 erfasst.
 <br><br>
 Der Auszug vom «Beachte» unter 39.73.- und 39.71.-, der die Y-Prothese erläutert lautet:<br>
 «<i>[…] Die Y-Verzweigung an der Hauptprothese wird nicht als Seitenarm kodiert. Nur weitere an den Schenkeln der Y-Prothese anmodellierte Stent-Grafts [gecoverte Stents] sind zusätzlich zu kodieren. Die Information, dass es sich um eine Y-Prothese handelt, wird mit dem Zusatzkode 39.78.53 «Ende der untersten Stent-Grafts [gecoverten Stents], aortobiiliakal» angegeben. […]</i>».<br>
-Gemäss diesen Angaben wird somit der 39.78.53 erfasst. Die Hauptprothese ermöglicht die bi-iliakale Versorgung über die distale Ableitung.
+Gemäss diesen Angaben wird somit der <ins class="neu">Kode</ins> 39.78.53 erfasst. Die Hauptprothese ermöglicht die bi-iliakale Versorgung über die distale Ableitung.
 <br><br>
-<body>
-    <ul>
-        <li><b><i>39.71.21</i></b><i> «Endovaskuläre Implantation in die Aorta abdominalis eines Stent-Grafts [gecoverten Stents] ohne Öffnung»</i></li>
-        <li><b><i>39.78.53</i></b><i> «Ende der untersten Stent-Grafts [gecoverten Stents], aortobiiliakal»</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.71.21</i></b><i> «Endovaskuläre Implantation in die Aorta abdominalis eines Stent-Grafts [gecoverten Stents] ohne Öffnung»</i></li>
+<li><b><i>39.78.53</i></b><i> «Ende der untersten Stent-Grafts [gecoverten Stents], aortobiiliakal»</i></li>
+</ul>
 Die rechte A. iliaca communis wird auf dem Schema durch einen Stent-Graft (mit der Nummer 2 gekennzeichnet und in Grün dargestellt) versorgt, der an die Hauptprothese anmodelliert wurde. Der Stent-Graft ist ohne Öffnung. 
-<body>
-    <ul>
-        <li><b><i>39.7B.11</i></b><i> «Endovaskuläre Implantation in Aa. iliacae communis und externa eines Stent-Grafts [gecoverten Stents] ohne Öffnung» - Rechts</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.7B.11</i></b><i> «Endovaskuläre Implantation in Aa. iliacae communis und externa eines Stent-Grafts [gecoverten Stents] ohne Öffnung» - Rechts</i></li>
+</ul>
 Die linke A. iliaca communis wird auf dem Schema durch einen Stent-Graft versorgt, der an die Hauptprothese anmodelliert wurde (mit der Nummer 3 gekennzeichnet und in Blau dargestellt). 
-<body>
-    <ul>
-        <li><b><i>39.7B.11</i></b><i> «Endovaskuläre Implantation in Aa. iliacae communis und externa eines Stent-Grafts [gecoverten Stents] ohne Öffnung» - Links</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.7B.11</i></b><i> «Endovaskuläre Implantation in Aa. iliacae communis und externa eines Stent-Grafts [gecoverten Stents] ohne Öffnung» - Links</i></li>
+</ul>
 Zusätzlich wird ein Stent-Graft mit Öffnung anmodelliert für den Übergang in die linke A. iliaca externa (mit der Nummer 4 gekennzeichnet und in Gelb dargestellt).
-<body>
-    <ul>
-        <li><b><i>39.7B.12</i></b><i> «Endovaskuläre Implantation in Aa. iliacae communis und externa eines Stent-Grafts [gecoverten Stents] mit Öffnung» - Links</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.7B.12</i></b><i> «Endovaskuläre Implantation in Aa. iliacae communis und externa eines Stent-Grafts [gecoverten Stents] mit Öffnung» - Links</i></li>
+</ul>
 Von diesem Stent-Graft aus wird die A. iliaca interna über einen Seitenarm versorgt (mit der Nummer 5 gekennzeichnet und in Dunkelgrün dargestellt).
-<body>
-    <ul>
-        <li><b><i>39.B3.C6</i></b><i> «Endovaskuläre Implantation eines Stent-Grafts [gecoverten Stents] ohne Medikamentenfreisetzung, A. iliaca interna» oder <b>39.B4.C6</b> «Endovaskuläre Implantation eines Stent-Grafts [gecoverten Stents] mit Medikamentenfreisetzung, A. iliaca interna» - Links</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.B3.C6</i></b><i> «Endovaskuläre Implantation eines Stent-Grafts [gecoverten Stents] ohne Medikamentenfreisetzung, A. iliaca interna» oder <b>39.B4.C6</b> «Endovaskuläre Implantation eines Stent-Grafts [gecoverten Stents] mit Medikamentenfreisetzung, A. iliaca interna» - Links</i></li>
+</ul>
 An diesem Seitenarm wird ein weiterer Stent-Graft in der A. iliaca interna anmodelliert (mit der Nummer 6 gekennzeichnet und in Rosa dargestellt). 
-<body>
-    <ul>
-        <li><b><i>39.B3.C6</i></b><i> «Endovaskuläre Implantation eines Stent-Grafts [gecoverten Stents] ohne Medikamentenfreisetzung, A. iliaca interna» oder <b>39.B4.C6</b> «Endovaskuläre Implantation eines Stent-Grafts [gecoverten Stents] mit Medikamentenfreisetzung, A. iliaca interna» - Links</i></li>
-    </ul>
-</body>
+<ul>
+<li><b><i>39.B3.C6</i></b><i> «Endovaskuläre Implantation eines Stent-Grafts [gecoverten Stents] ohne Medikamentenfreisetzung, A. iliaca interna» oder <b>39.B4.C6</b> «Endovaskuläre Implantation eines Stent-Grafts [gecoverten Stents] mit Medikamentenfreisetzung, A. iliaca interna» - Links</i></li>
+</ul>
 {{</markdown>}}
 <br>
 <br>

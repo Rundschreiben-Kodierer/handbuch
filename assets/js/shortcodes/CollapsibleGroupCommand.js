@@ -13,7 +13,7 @@
  *
  * @author Raphaël Capocasale
  * @creationDate 2024-04-11
- * @lastUpdated 2024-05-13
+ * @lastUpdated 2026-12-10 (Knopf «Alle erweitern» mit eigenem Pfeil)
  *
  * @notes Example Usage in a Hugo/Docsy Site:
  * ```html
@@ -53,6 +53,8 @@ export class CollapsibleGroupCommand {
   #collapsedText = null;
   // The text to display on the toggle button when the group is expanded.
   #expandedText = null;
+  // Element holding the text of the button (the button itself if there is none).
+  #textElement = null;
 
   /**
    * Initializes a new instance of the CollapsibleGroupCommand class.
@@ -76,10 +78,10 @@ export class CollapsibleGroupCommand {
       throw new Error('Root element does not have a button element.');
     }
 
+    // Eigenes Pfeil-Element nur noch bei älteren Seiten; der Knopf «Alle erweitern» trägt den Pfeil selbst
+    // (Entscheid 6.3 A vom 10.12.2026). Der Text steht dann in einem eigenen Element neben dem Pfeil.
     this.#iconElement = this.#rootElement.querySelector(CollapsibleGroupCommand.#collapsibleGroupCommandIconSelector);
-    if (this.#iconElement === null) {
-      throw new Error('Root element does not have an icon element.');
-    }
+    this.#textElement = this.#buttonElement.querySelector('.collapsible-group-command__text') || this.#buttonElement;
 
     this.#collapsedText = this.#rootElement.getAttribute(CollapsibleConstants.collapsedTextAttribute);
     if (this.#collapsedText === null) {
@@ -100,7 +102,9 @@ export class CollapsibleGroupCommand {
    */
   #initialize() {
     this.#buttonElement.addEventListener('click', () => this.toggleAll());
-    this.#iconElement.addEventListener('click', () => this.toggleAll());
+    if (this.#iconElement !== null) {
+      this.#iconElement.addEventListener('click', () => this.toggleAll());
+    }
     this.collapseAll();
   }
 
@@ -120,10 +124,13 @@ export class CollapsibleGroupCommand {
    */
   collapseAll() {
     this.#isExpanded = false;
-    this.#buttonElement.textContent  = this.#collapsedText;
+    this.#textElement.textContent = this.#collapsedText;
+    this.#buttonElement.classList.remove('bund-alle--offen');
     this.#groupBlocks.forEach(item => item.collapse());
-    this.#iconElement.classList.remove(CollapsibleConstants.expandIconClass);
-    this.#iconElement.classList.add(CollapsibleConstants.collapseIconClass);
+    if (this.#iconElement !== null) {
+      this.#iconElement.classList.remove(CollapsibleConstants.expandIconClass);
+      this.#iconElement.classList.add(CollapsibleConstants.collapseIconClass);
+    }
   }
 
   /**
@@ -131,9 +138,12 @@ export class CollapsibleGroupCommand {
    */
   expandAll() {
     this.#isExpanded = true;
-    this.#buttonElement.textContent  = this.#expandedText;
+    this.#textElement.textContent = this.#expandedText;
+    this.#buttonElement.classList.add('bund-alle--offen');
     this.#groupBlocks.forEach(item => item.expand());
-    this.#iconElement.classList.remove(CollapsibleConstants.collapseIconClass);
-    this.#iconElement.classList.add(CollapsibleConstants.expandIconClass);
+    if (this.#iconElement !== null) {
+      this.#iconElement.classList.remove(CollapsibleConstants.collapseIconClass);
+      this.#iconElement.classList.add(CollapsibleConstants.expandIconClass);
+    }
   }
 }

@@ -1,14 +1,14 @@
 ---
-title: "2026"
+title: "2026 (gültig vom 01.01.2026 bis 31.12.2026)"
 slug: 2026
 description: ""
-weight: 1
+weight: -2026
 type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
   
 <p style="text-align: left;">
-Bitte klicken Sie links das Register mit dem gewünschten Datum an. 
+Bitte wählen Sie unten das Register mit dem gewünschten Datum.
 

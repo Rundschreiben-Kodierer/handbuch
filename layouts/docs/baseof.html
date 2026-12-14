@@ -18,20 +18,28 @@
       <div class="layout-wrapper">
         <div class="td-main">
           <div class="content-wrapper">
+            {{ if not .Site.Params.ui.breadcrumb_disable }}
+              {{ partial "breadcrumb.html" . }}
+            {{ end }}
+            {{/* Keine linke Seitennavigation mehr (Hauptnavigation mit Aufklappmenü, Unterseiten als Kacheln).
+              Ausnahme: Die Webversion des Kodierungshandbuchs braucht links ihr Inhaltsverzeichnis. */ -}}
+            {{ $khb := .HasShortcode "kodierungshandbuch" -}}
             <div class="row flex-xl-nowrap">
+              {{ if $khb -}}
               <aside
-                class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none layout-sidebar"
+                class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none layout-sidebar bund-khb-aside"
+                aria-label="{{ T "khb_seitenleiste" }}"
               >
                 {{ partial "sidebar.html" . }}
               </aside>
+              {{ end -}}
               <main
-                class="col-12 col-md ps-md-5 layout-main"
+                class="col-12{{ if $khb }} col-md ps-md-5{{ end }} layout-main"
                 role="main"
+                id="main-content"
+                tabindex="-1"
               >
                 {{ partial "version-banner.html" . }}
-                {{ if not .Site.Params.ui.breadcrumb_disable }}
-                  {{ partial "breadcrumb.html" . }}
-                {{ end }}
                 {{ block "main" . }}{{ end }}
               </main>
             </div>

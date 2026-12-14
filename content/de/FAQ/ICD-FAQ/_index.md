@@ -1,17 +1,17 @@
 ---
 title: "ICD-FAQ"
 slug: ICDFAQ
-description: ""
+description: "Häufige Fragen und Klarstellungen des BFS zur Kodierung mit der ICD-10-GM, mit Schlagwort, Erstellungsdatum und Aktualisierungen."
 weight: 30
 type: docs
 keywords: []
 ---
 
-<p style="text-align: right;">{{<printButton>}}
+{{<printButton>}}
 
 <p style="text-align: left;">
 
-{{<markdown>}}Legende: <font color="green">Neuerungen in grün</font>, <font color="red">~~Löschungen in rot~~</font> {{</markdown>}}
+{{<markdown>}}{{< legende >}} {{</markdown>}}
 
 <br>  
 <br>
@@ -31,7 +31,7 @@ keywords: []
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aktualisiert</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027 – redaktionell (ICD-10-GM 2026)</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
@@ -60,7 +60,7 @@ Totalatelektase: Bei dieser Form ist der gesamte rechte und/oder linke Lungenfl�
 Eine Totalatelektase beider Lungenflügel ist über die Lokalitätsbezeichnung "beidseits" anzugeben.
   
 **Kodierempfehlung:**  
-Der alphabet. Index der ICD-10-GM 2024 verweist bei Atelektase einzelner Lappen z.B. Mittellappen oder Unterlappen auf den Kode für die Teilatelektase. Bei der Suche nach Lungenflügel, Atelektase wird auf den Kode für die Totalatelektase verwiesen.
+Der alphabet. Index der ICD-10-GM <del>2024</del> <ins class="neu">2026</ins> verweist bei Atelektase einzelner Lappen z.B. Mittellappen oder Unterlappen auf den Kode für die Teilatelektase. Bei der Suche nach Lungenflügel, Atelektase wird auf den Kode für die Totalatelektase verwiesen.
   
 Die fehlende Belüftung von Teilabschnitten der Lunge (Lungensegmenten, Lungenlappen) wird daher mit J98.11 <i>Partielle Atelektase</i>, die fehlende Belüftung eines gesamten Lungenflügels mit J98.12 <i>Totalatelektase</i> kodiert.
 {{</markdown>}}
@@ -150,7 +150,7 @@ Ein Endoleak **Typ V** wird auch als Endotension bezeichnet. In diesem Fall zeig
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aktualisiert</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027 – redaktionell (ICD-10-GM 2026)</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
@@ -171,7 +171,7 @@ Ein Endoleak **Typ V** wird auch als Endotension bezeichnet. In diesem Fall zeig
 Wie wird eine Hydatidenzyste, zystische Echinokokkose abgebildet?
   
 **Problem/Erläuterung:**  
-Im alphabetischen ICD-10-GM 2024 wird bei Echinokkose, Leber, zystisch, auf B67.0† <i>Echinococcus-granulosus-Infektion [zystische Echinokokkose] der Leber</i>, mit 
+<del>Im alphabetischen ICD-10-GM 2024</del> <ins class="neu">Im Alphabetischen Verzeichnis der ICD-10-GM 2026</ins> wird bei <del>Echinokkose</del> <ins class="neu">Echinokokkose</ins>, Leber, zystisch, auf B67.0† <i>Echinococcus-granulosus-Infektion [zystische Echinokokkose] der Leber</i>, mit
 K77.0* *Leberkrankheiten bei anderenorts klassifizierten infektiösen und parasitären Krankheiten* verwiesen.
   
 Bei Echinococcus, Zyste, durch Hydatiden, Leber, verweist der alphabetische Index auf B67.0 *Echinococcus-granulosus-Infektion [zystische Echinokokkose] der Leber*.
@@ -201,7 +201,7 @@ Finden sich auch im umliegenden Gewebe Echinokokkusbestandteile und dadurch herv
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aktualisiert</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027 – redaktionell</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
@@ -222,16 +222,14 @@ Wie wird eine Carotisstenose bds. erfasst? Wie werden ein- oder beidseitige Sten
 <br><br>
 <b>Problem/Erläuterung:</b><br>
 Grundsätzlich gilt: Es ist stets der spezifischste ICD-Kode zu wählen, der die dokumentierte Diagnose am genauesten beschreibt.  
-<body>
-    <ul>
-        <li><b>Der beidseitige Verschluss einer einzelnen präzerebralen Arterie</b> (z. B. Arteria carotis) wird mit dem spezifischen Kode <b>I65.-</b> unter Angabe der Lateralität verschlüsselt.<br>
+<ul>
+<li><b>Der beidseitige Verschluss einer einzelnen präzerebralen Arterie</b> (z. B. Arteria carotis) wird mit dem spezifischen Kode <b>I65.-</b> unter Angabe der Lateralität verschlüsselt.<br>
 <b>Beispiel</b>: Beidseitiger Verschluss/Stenose der Arteria carotis → <b>I65.2 </b><i>Verschluss und Stenose der A. carotis L bds</i>. 
 
 </li>
-        <li><b>Der Verschluss / die Stenose mehrerer unterschiedlicher präzerebraler Arterien</b> wird mit dem Kode <b>I65.3</b> verschlüsselt.<br>
-<b>Beispiel:</b> Einseitige oder beidseitige Stenose der Arteria vertebralis sowie zusätzlich eine einseitige oder beidseitige Stenose der Arteria carotis interna → <b>I65.3</b> <i>Verschluss und Stenose mehrerer und beidseitiger präzerebraler Arterie L = R, L oder B.</i></li>
-    </ul>
-</body>
+<li><b>Der Verschluss / die Stenose mehrerer unterschiedlicher präzerebraler Arterien</b> wird mit dem Kode <b>I65.3</b> verschlüsselt.<br>
+<b>Beispiel:</b> Einseitige oder beidseitige Stenose der Arteria vertebralis sowie zusätzlich eine einseitige oder beidseitige Stenose der Arteria carotis interna → <b>I65.3</b> <i>Verschluss und Stenose mehrerer und beidseitiger präzerebraler <del>Arterie</del> <ins class="neu">Arterien</ins> L = R, L oder B.</i></li>
+</ul>
 <br>
 <br>
 <br>
@@ -302,7 +300,7 @@ Durch diese Erfassung kann das Ulcus hypertonicum von anderen Ulcus cruris-Arten
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aktualisiert</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027 – redaktionell (ICD-10-GM 2026)</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
@@ -326,8 +324,8 @@ Wie wird ein Herpes zoster mit Hauterscheinungen im entsprechenden Dermatom kodi
 Es ist von Bedeutung, ob die Effloreszenzen bereits seit längerem abgeklungen sind und die Schmerzen im betroffenen Dermatom persistieren, dann handelt es sich um eine sogenannte Postzosterneuralgie, oder ob ein akuter Herpes zoster mit Hauterscheinungen vorliegt. 
    
 **Kodierempfehlung:**  
-Wenn es sich um eine akute Manifestation eines Herpes zoster und nicht um eine postherpetische Neuralgie handelt ist der Kode B02.2† <i>Zoster mit Beteiligung anderer Abschnitte des Nervensystems</i> nicht korrekt. Die Schmerzen sind beim akuten Zoster ein regelhaftes Symptom und es muss B02.9 <i>Zoster ohne Komplikation</i> kodiert werden.  
-Bei einem Herpes zoster mit Manifestation im Innervationsgebiet des 1. Trigeminusastes handelt es sich per definitionem um einen Zoster ophthalmicus. Dieser wird gemäss ICD-10-GM 2024 mit B02.3 <i>Zoster ophthalmicus</i> verschlüsselt. 
+Wenn es sich um eine akute Manifestation eines Herpes zoster und nicht um eine postherpetische Neuralgie handelt<ins class="neu">,</ins> ist der Kode B02.2† <i>Zoster mit Beteiligung anderer Abschnitte des Nervensystems</i> nicht korrekt. Die Schmerzen sind beim akuten Zoster ein regelhaftes Symptom und es muss B02.9 <i>Zoster ohne Komplikation</i> kodiert werden.  
+Bei einem Herpes zoster mit Manifestation im Innervationsgebiet des 1. Trigeminusastes handelt es sich per definitionem um einen Zoster ophthalmicus. Dieser wird gemäss ICD-10-GM <del>2024</del> mit B02.3 <i>Zoster ophthalmicus</i> verschlüsselt.
 {{</markdown>}}
 <br>  
 <br>
@@ -353,7 +351,7 @@ Bei einem Herpes zoster mit Manifestation im Innervationsgebiet des 1. Trigeminu
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aktualisiert</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027 – redaktionell</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
@@ -381,7 +379,7 @@ Symptome: Kurzatmigkeit, Müdigkeit, eingeschränkte Belastbarkeit, Schwellungen
 Die Schwere der Herzinsuffizienz mit erhaltener Ejektionsfraktion (HFpEF) wird durch die klinischen Symptome und die funktionellen Einschränkungen des Patienten bestimmt. In der Kodierung wird dies durch die Verwendung spezifischer Nebendiagnosen und Schweregradkategorien berücksichtigt.
   
 **Kodierempfehlung:**  
-Bei entsprechender Dokumentation der Beschwerden / Dyspnoe, können die Kodes I50.12- I50.14, <i>Linksherzinsuffizienz mit Beschwerden (…)</I>  bzw. die zusätzlichen Schlüsselnummern I50.02!- I50.05! <I>Rechtsherzinsuffizienz mit Beschwerden (…)</I>  auch bei erhaltener EF erfasst werden. 
+Bei entsprechender Dokumentation der Beschwerden / Dyspnoe<del>,</del> können die Kodes <del>I50.12- I50.14</del> <ins class="neu">I50.12-I50.14</ins>, <i>Linksherzinsuffizienz mit Beschwerden (…)</I>  bzw. die zusätzlichen Schlüsselnummern <del>I50.02!- I50.05!</del> <ins class="neu">I50.02!-I50.05!</ins> <I>Rechtsherzinsuffizienz mit Beschwerden (…)</I>  auch bei erhaltener EF erfasst werden.
 {{</markdown>}}
 <br>  
 <br>
@@ -407,11 +405,11 @@ Bei entsprechender Dokumentation der Beschwerden / Dyspnoe, können die Kodes I5
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aktualisiert</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027 – redaktionell (ICD-10-GM 2026)</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
-    <td style="border: 1px solid black;">Z22.- / U80.-! - U85! / B95! - B98!</td>
+    <td style="border: 1px solid black;">Z22.- / U80.-! <del>- U85!</del> <ins class="neu">– U85!</ins> / <del>B95! - B98!</del> <ins class="neu">B95.-! – B98.-!</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
@@ -419,7 +417,7 @@ Bei entsprechender Dokumentation der Beschwerden / Dyspnoe, können die Kodes I5
   </tr>
   <tr>
     <th style="border: 1px solid black;">Kodierregel</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">D04p / G54n</ins></td>
   </tr>
 </table>
 
@@ -433,7 +431,7 @@ In der Kombination mit den entsprechenden Kodes der Kategorie Z22.- <i>Keimträg
 Zudem ist bei der Angabe dieser Kodes die Kodierregel G54 zu berücksichtigen. Diese Kodes werden nur kodiert, wenn sie mit einem medizinischen Aufwand > 0 verbunden sind. D.h. es muss eine diagnostische und/oder pflegerische Massnahme getroffen worden oder ein erhöhter Betreuungs-, Pflege- und/oder Überwachungsaufwand damit verbunden sein, welche dokumentiert sind. 
     
 **Kodierempfehlung:**  
-Bei Verdacht auf eine bestehende Besiedelung durch MRE ist bei dokumentiertem Aufwand > 0, (z.B. Isolationsmassnahmen) entsprechend den Hinweisen zu Kapitel XXI der ICD-10-GM 2024, Z22.- <i>Keimträger von Infektionskrankheiten inkl. Verdachtsfälle</i> in Verbindung mit U80.-! – U85! zu kodieren.  
+Bei Verdacht auf eine bestehende Besiedelung durch MRE ist bei dokumentiertem Aufwand > 0, (z.B. Isolationsmassnahmen) entsprechend den Hinweisen zu Kapitel XXI der ICD-10-GM <del>2024</del> <ins class="neu">2026</ins>, Z22.- <i>Keimträger von Infektionskrankheiten inkl. Verdachtsfälle</i> in Verbindung mit U80.-! – U85! zu kodieren.  
   
 Bei asymptomatischen Keimträgern mit Erregernachweis ohne entsprechende Therapie, (z.B. Antibiotika) werden Kodes der Kategorie «Bakterien, Viren und sonstige Infektionserreger als Ursache von Krankheiten, die in anderen Kapiteln klassifiziert sind (B95-B98)» nicht zusätzlich erfasst.  
   
@@ -461,7 +459,7 @@ Bis zum Zeitpunkt, an dem drei hintereinander negative Abstrich-Tests pro Lokali
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aktualisiert</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027 – redaktionell (ICD-10-GM 2026)</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
@@ -484,11 +482,11 @@ Soll bei einer osteoporotischen Sinterungsfraktur der Wirbelsäule zusätzlich e
 **Erläuterung:**  
 Die Kodierung mit M80.x8 <i>Osteoporose mit pathologischer Fraktur: Sonstige Lokalisationen</i> erlaubt nur eine sehr grobe Angabe der Frakturlokalisation, insbesondere bei Wirbelkörperfrakturen. Die Kategorie „Sonstige“ umfasst mehrere anatomische Regionen wie Hals, Kopf, Rippen, Rumpf, Schädel und Wirbelsäule, ohne eine präzise Differenzierung innerhalb dieser Strukturen.
 
-Die zusätzliche Kodierung mit M49.5* <i>Wirbelkörperkompression bei anderenorts klassifizierten Krankheiten</i> ermöglicht eine spezifischere Darstellung der betroffenen Wirbelsäulenabschnitte. 
+Die zusätzliche Kodierung mit <del>M49.5*</del> <ins class="neu">M49.5-*</ins> <i>Wirbelkörperkompression bei anderenorts klassifizierten Krankheiten</i> ermöglicht eine spezifischere Darstellung der betroffenen Wirbelsäulenabschnitte.
   
 **Kodierempfehlung:**  
 Eine osteoporotische Sinterungsfraktur der Wirbelsäule wird mit M80.x8 <i>Osteoporose mit pathologischer Fraktur: Sonstige Lokalisationen [Hals, Kopf, Rippen, Rumpf, Schädel, Wirbelsäule]</i> kodiert.  
-Zusätzlich soll ein Kode der ICD-10-GM 2024 Kodegruppe M49.5-* <i>Wirbelkörperkompression bei anderenorts klassifizierten Krankheiten</i> für eine eindeutige Angabe der Lokalisation erfasst werden. 
+Zusätzlich soll ein Kode der ICD-10-GM <del>2024</del> Kodegruppe M49.5-* <i>Wirbelkörperkompression bei anderenorts klassifizierten Krankheiten</i> für eine eindeutige Angabe der Lokalisation erfasst werden.
 {{</markdown>}}
 <br>  
 <br>
@@ -511,7 +509,7 @@ Zusätzlich soll ein Kode der ICD-10-GM 2024 Kodegruppe M49.5-* <i>Wirbelkörper
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aktualisiert</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027 – redaktionell (ICD-10-GM 2026)</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
@@ -532,15 +530,15 @@ Zusätzlich soll ein Kode der ICD-10-GM 2024 Kodegruppe M49.5-* <i>Wirbelkörper
 Wie wird eine bakterielle Pneumonie im Rahmen einer Superinfektion bei viraler Pneumonie (z.B. Bakterielle COVID-Pneumonie) ohne Erregernachweis abgebildet?
   
 **Erläuterung:**  
-Die Resteklasse «Nicht näher bezeichnet» ist dann zu verwenden, wenn eine Krankheit nur mit ihrem Oberbegriff wie z.B. Katarakt, beschrieben ist und/oder eine weitere Differenzierung nach den Klassifikationskriterien der ICD-10-GM 2024 an entsprechender Stelle nicht möglich ist.  
-In der ICD-10-GM 2024 systematischer Index steht: <i>„Sonstige …“ </i> oder <i>„Sonstige näher bezeichnete …“</i> sollen nur dann verwendet werden, wenn eine spezifische Diagnose dokumentiert ist, aber keiner der spezifischen Kodes der übergeordneten</i> Kategorie passt.  
+Die Resteklasse «Nicht näher bezeichnet» ist dann zu verwenden, wenn eine Krankheit nur mit ihrem Oberbegriff wie z.B. Katarakt, beschrieben ist und/oder eine weitere Differenzierung nach den Klassifikationskriterien der ICD-10-GM <del>2024</del> <ins class="neu">2026</ins> an entsprechender Stelle nicht möglich ist.  
+<del>In der ICD-10-GM 2024 systematischer Index</del> <ins class="neu">Im Systematischen Verzeichnis der ICD-10-GM 2026 (Anleitung zur Verschlüsselung)</ins> steht: <i>„Sonstige …“ </i> oder <i>„Sonstige näher bezeichnete …“</i> sollen nur dann verwendet werden, wenn eine spezifische Diagnose dokumentiert ist, aber keiner der spezifischen Kodes der übergeordneten</i> Kategorie passt.  
   
-Die Klassifikation der Kodegruppe J15.- in der systematischen ICD-10-GM 2024 erfolgt anhand des jeweiligen Erregers.   
+Die Klassifikation der Kodegruppe J15.- in der systematischen ICD-10-GM <del>2024</del> <ins class="neu">2026</ins> erfolgt anhand des jeweiligen Erregers.  
 J15.8 setzt einen Erregernachweis voraus und dient der Verschlüsselung eines Erregers, der nicht mit den Kodes J15.0 – J15.7 spezifisch abgebildet werden kann.
     
 **Kodierempfehlung:**  
 Der alphabetische Index verweist bei bakterieller Pneumonie ohne nähere Angabe auf den Kode J15.9 <i>Bakterielle Pneumonie, nicht näher bezeichnet</i>.
-J15.8 <i>Sonstige bakterielle Pneumonie</i> kommt nur zur Anwendung, wenn eine Bakteriologie vorhanden ist, deren Ergebnis einen anderen als die unter J15- spezifisch genannten Keim ergibt.  
+J15.8 <i>Sonstige bakterielle Pneumonie</i> kommt nur zur Anwendung, wenn eine Bakteriologie vorhanden ist, deren Ergebnis einen anderen als die unter <del>J15-</del> <ins class="neu">J15.-</ins> spezifisch genannten <del>Keim</del> <ins class="neu">Keime</ins> ergibt.  
 Ohne bakteriologischen Nachweis ist J15.9 <i>Bakterielle Pneumonie, nicht näher bezeichnet</i> zu erfassen.  
   
 Die Tatsache, dass es sich um einen Infekt bakteriellen Ursprungs handelt, berechtigt nicht automatisch zur Kodierung von J15.8 <i>Sonstige bakterielle Pneumonie</i>.
@@ -552,7 +550,7 @@ Die Tatsache, dass es sich um einen Infekt bakteriellen Ursprungs handelt, berec
 
 
 
-{{<article number="0011"  numberColor="black" title="ICD - Tachyarrhythmie, Vorhofflimmern" collapsibleClass="d-inline-block" groupId="icdfaq">}}
+{{<article number="0011"  numberColor="green" title="ICD - Tachyarrhythmie, Vorhofflimmern" collapsibleClass="d-inline-block" groupId="icdfaq">}}
 
 <table border="1" style="border-collapse: collapse;">
   <tr>
@@ -565,7 +563,7 @@ Die Tatsache, dass es sich um einen Infekt bakteriellen Ursprungs handelt, berec
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aktualisiert</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027 – Ergänzung ICD-10-GM 2026</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
@@ -589,11 +587,28 @@ Kann eine Tachyarrhythmie / Tachykardie bei vorbestehendem Vorhofflimmern / Vorh
 Das tachykarde Vorhofflimmern (VHFL) ist die häufigste Form der tachykarden Herzrhythmusstörungen. Ursächlich ist eine gestörte Vorhoferregung durch Reentry-Mechanismen.
   
 **Kodierempfehlung:**  
-In der ICD-10-GM 2024 wird bei Vorhofflimmern (an der 4. Stelle) differenziert zwischen paroxysmal, persistierend und permanent und bei Vorhofflattern zwischen typisch und atypisch.  
+In der ICD-10-GM<del> 2024</del> wird bei Vorhofflimmern (an der 4. Stelle) differenziert zwischen paroxysmal, persistierend und permanent und bei Vorhofflattern zwischen typisch und atypisch.  
   
 Der Kode I48.0 <i>Vorhofflimmern, paroxysmal</i> beinhaltet normofrequente, tachykarde und/oder bradykarde Phasen. 
   
+<ins class="neu">Mit der ICD-10-GM 2026 sind unter I48.0, I48.1, I48.2 und I48.9 die Inklusiva «Tachyarrhythmia absoluta» und «Bradyarrhythmia absoluta» (paroxysmal, persistierend, permanent bzw. o.n.A.) aufgeführt. Die Tachyarrhythmie ist damit im jeweiligen Kode I48.- enthalten.</ins>
+
 Die Tachyarrhythmie / Tachykardie ist bei Vorhofflimmern nicht zusätzlich zu kodieren.
+
+<strong>Fassung gültig vom 01.01.2026 bis 31.12.2026</strong>
+
+<del>**Fragestellung:**</del>  
+<del>Kann eine Tachyarrhythmie / Tachykardie bei vorbestehendem Vorhofflimmern / Vorhofflattern und zusätzlichem Aufwand (z.B. frequenzregulierende Therapie) dazu kodiert werden?</del>
+
+<del>**Erläuterung:**</del>  
+<del>Das tachykarde Vorhofflimmern (VHFL) ist die häufigste Form der tachykarden Herzrhythmusstörungen. Ursächlich ist eine gestörte Vorhoferregung durch Reentry-Mechanismen.</del>
+
+<del>**Kodierempfehlung:**</del>  
+<del>In der ICD-10-GM 2024 wird bei Vorhofflimmern (an der 4. Stelle) differenziert zwischen paroxysmal, persistierend und permanent und bei Vorhofflattern zwischen typisch und atypisch.</del>
+
+<del>Der Kode I48.0 <i>Vorhofflimmern, paroxysmal</i> beinhaltet normofrequente, tachykarde und/oder bradykarde Phasen.</del>
+
+<del>Die Tachyarrhythmie / Tachykardie ist bei Vorhofflimmern nicht zusätzlich zu kodieren.</del>
 {{</markdown>}}
 <br>  
 <br>
@@ -614,11 +629,11 @@ Die Tachyarrhythmie / Tachykardie ist bei Vorhofflimmern nicht zusätzlich zu ko
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aktualisiert</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027 – redaktionell (ICD-10-GM 2026)</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
-    <td style="border: 1px solid black;">N13.6.- / N13.21 / N39.0</td>
+    <td style="border: 1px solid black;"><del>N13.6.-</del> <ins class="neu">N13.6-</ins> / N13.21 / N39.0</td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
@@ -632,7 +647,7 @@ Die Tachyarrhythmie / Tachykardie ist bei Vorhofflimmern nicht zusätzlich zu ko
 
 {{<markdown>}}
 **Problem/Erläuterung:**  
-Die ICD-10-GM 2024 Kodes der 4-stelligen Subkategorie N13.6- «Pyonephrose» werden nur bei einer dokumentierten Infektion der Niere verschlüsselt.
+Die <del>ICD-10-GM 2024 Kodes</del> <ins class="neu">ICD-10-GM-Kodes</ins> der 4-stelligen Subkategorie N13.6- «Pyonephrose» werden nur bei einer dokumentierten Infektion der Niere verschlüsselt.
 Dies betrifft auch den endständigen Kode N13.68 <i>Sonstige und nicht näher bezeichnete Pyonephrose</i>. Eine Hydronephrose durch Ureterstein mit Harnwegsinfektion nicht näher bezeichneter Lokalisation wird mit N13.21 <i>Hydronephrose bei Obstruktion durch Ureterstein</i> und N39.0 <i>Harnwegsinfektion, Lokalisation nicht näher bezeichnet</i> verschlüsselt.
 {{</markdown>}}
 <br>  
@@ -653,11 +668,11 @@ Dies betrifft auch den endständigen Kode N13.68 <i>Sonstige und nicht näher be
   </tr>
   <tr>
     <th style="border: 1px solid black;">Aktualisiert</th>
-    <td style="border: 1px solid black;"></td>
+    <td style="border: 1px solid black;"><ins class="neu">01.01.2027 – Ergänzung ICD-10-GM 2026</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">ICD</th>
-    <td style="border: 1px solid black;">T82.5 / T80.8 / T80.1</td>
+    <td style="border: 1px solid black;">T82.5 / T80.8 / T80.1 <ins class="neu">/ T82.7-</ins></td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
@@ -678,7 +693,21 @@ Komplikationen bei liegender **peripherer Venenverweilkanüle** / Venflon (parav
 
 Eine Kodierung mit T82.- <i>Komplikationen durch Prothesen, Implantate oder Transplantate im Herzen und in den Gefäßen</i> **ist nicht zulässig**.
 
-Eine **periphere Venenverweilkanüle**  (Venflon) ist nicht gleichzusetzen mit einem Infusionskatheter im Sinne von T82.5 und gehört nicht zur dort genannten Materialgruppe.  
+Eine **periphere Venenverweilkanüle**  (Venflon) ist nicht gleichzusetzen mit einem Infusionskatheter im Sinne von T82.5 und gehört nicht zur dort genannten Materialgruppe.
+
+<ins class="neu">Mit der ICD-10-GM 2026 wurde T82.7 in fünfstellige Schlüsselnummern unterteilt. T82.74 <i>Infektion und entzündliche Reaktion durch zentralen Gefäßkatheter und Dialysekatheter</i> (Inkl.: zentraler Venenkatheter, Pulmonaliskatheter) und T82.75 <i>Infektion und entzündliche Reaktion durch Port</i> gelten nicht für periphere Venenverweilkanülen. Eine Phlebitis bei peripherer Venenverweilkanüle wird weiterhin mit T80.1 <i>Gefäßkomplikationen nach Infusion, Transfusion oder Injektion zu therapeutischen Zwecken</i> kodiert.</ins>
+
+<strong>Fassung gültig vom 01.07.2026 bis 31.12.2026</strong>
+
+<del>**Fragestellung:**</del>  
+<del>Wie sind Komplikationen im Zusammenhang mit einer **peripheren Venenverweilkanüle (Venflon)** zu kodieren?</del>
+
+<del>**Kodierempfehlung:**</del>  
+<del>Komplikationen bei liegender **peripherer Venenverweilkanüle** / Venflon (paravasal liegende Verweilkanüle, Paravasat, Phlebitis) sind mit den ICD-10-GM Kodes der Kodegruppe T80.- <i>Komplikationen nach Infusion, Transfusion oder Injektion zu therapeutischen Zwecken</i>, zu kodieren.</del>
+
+<del>Eine Kodierung mit T82.- <i>Komplikationen durch Prothesen, Implantate oder Transplantate im Herzen und in den Gefäßen</i> **ist nicht zulässig**.</del>
+
+<del>Eine **periphere Venenverweilkanüle** (Venflon) ist nicht gleichzusetzen mit einem Infusionskatheter im Sinne von T82.5 und gehört nicht zur dort genannten Materialgruppe.</del>
 
 {{</markdown>}}
 <br>  

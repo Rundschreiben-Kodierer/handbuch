@@ -1,0 +1,42 @@
+# Aufklapptafel «Alle Schweizer Bundesbehörden» in der Top-Bar (wie www.bfs.admin.ch,
+# Design System der Schweizerischen Eidgenossenschaft). Pflege: Namen und Adressen in DE/FR/IT/EN.
+# url: eine Adresse für alle Sprachen oder je Sprache (de/fr/it/en).
+
+# «Wo befinde ich mich?»: Departement → Amt → diese Website (letzter Eintrag ohne Link)
+pfad:
+  - kurz: { de: EDI, fr: DFI, it: DFI, en: FDHA }
+    url: https://www.edi.admin.ch
+  - kurz: { de: BFS, fr: OFS, it: UST, en: FSO }
+    url: { de: https://www.bfs.admin.ch/de, fr: https://www.bfs.admin.ch/fr, it: https://www.bfs.admin.ch/it, en: https://www.bfs.admin.ch/en }
+  - kurz: { de: Medical Classifications, fr: Medical Classifications, it: Medical Classifications, en: Medical Classifications }
+
+regierung:
+  - kurz: { de: BR, fr: CF, it: CF, en: FC }
+    name: { de: Der Schweizerische Bundesrat, fr: Le Conseil fédéral suisse, it: Il Consiglio federale svizzero, en: The Swiss Federal Council }
+    url: { de: https://www.admin.ch/de, fr: https://www.admin.ch/fr, it: https://www.admin.ch/it, en: https://www.admin.ch/en }
+  - kurz: { de: BK, fr: ChF, it: CaF, en: FCh }
+    name: { de: Die Schweizerische Bundeskanzlei, fr: La Chancellerie fédérale suisse, it: La Cancelleria federale svizzera, en: The Swiss Federal Chancellery }
+    url: https://www.bk.admin.ch
+
+departemente:
+  - kurz: { de: EDA, fr: DFAE, it: DFAE, en: FDFA }
+    name: { de: Eidgenössisches Departement für auswärtige Angelegenheiten, fr: Département fédéral des affaires étrangères, it: Dipartimento federale degli affari esteri, en: Federal Department of Foreign Affairs }
+    url: https://www.eda.admin.ch
+  - kurz: { de: EDI, fr: DFI, it: DFI, en: FDHA }
+    name: { de: Eidgenössisches Departement des Innern, fr: Département fédéral de l’intérieur, it: Dipartimento federale dell’interno, en: Federal Department of Home Affairs }
+    url: https://www.edi.admin.ch
+  - kurz: { de: EJPD, fr: DFJP, it: DFGP, en: FDJP }
+    name: { de: Eidgenössisches Justiz- und Polizeidepartement, fr: Département fédéral de justice et police, it: Dipartimento federale di giustizia e polizia, en: Federal Department of Justice and Police }
+    url: https://www.ejpd.admin.ch
+  - kurz: { de: VBS, fr: DDPS, it: DDPS, en: DDPS }
+    name: { de: "Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport", fr: "Département fédéral de la défense, de la protection de la population et des sports", it: "Dipartimento federale della difesa, della protezione della popolazione e dello sport", en: "Federal Department of Defence, Civil Protection and Sport" }
+    url: https://www.vbs.admin.ch
+  - kurz: { de: EFD, fr: DFF, it: DFF, en: FDF }
+    name: { de: Eidgenössisches Finanzdepartement, fr: Département fédéral des finances, it: Dipartimento federale delle finanze, en: Federal Department of Finance }
+    url: https://www.efd.admin.ch
+  - kurz: { de: WBF, fr: DEFR, it: DEFR, en: EAER }
+    name: { de: "Eidgenössisches Departement für Wirtschaft, Bildung und Forschung", fr: "Département fédéral de l’économie, de la formation et de la recherche", it: "Dipartimento federale dell’economia, della formazione e della ricerca", en: "Federal Department of Economic Affairs, Education and Research" }
+    url: https://www.wbf.admin.ch
+  - kurz: { de: UVEK, fr: DETEC, it: DATEC, en: DETEC }
+    name: { de: "Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation", fr: "Département fédéral de l’environnement, des transports, de l’énergie et de la communication", it: "Dipartimento federale dell’ambiente, dei trasporti, dell’energia e delle comunicazioni", en: "Federal Department of the Environment, Transport, Energy and Communications" }
+    url: https://www.uvek.admin.ch

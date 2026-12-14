@@ -1,0 +1,11 @@
+{{/* Ein Eintrag der Tafel «Alle Schweizer Bundesbehörden»: Kürzel, Name, Link in neuem Fenster */ -}}
+{{ $e := .eintrag -}}
+<li>
+  <a class="bund-behoerden__link" href="{{ partial "bund-uebersetzt.html" (dict "wert" $e.url "lang" .lang) }}" target="_blank" rel="noopener">
+    <span>
+      <span class="bund-behoerden__kurz">{{ partial "bund-uebersetzt.html" (dict "wert" $e.kurz "lang" .lang) }}</span>
+      <span class="bund-behoerden__name">{{ partial "bund-uebersetzt.html" (dict "wert" $e.name "lang" .lang) }}</span>
+    </span>
+    <span class="bund-behoerden__extern"><span class="visually-hidden">({{ T "external_link" }})</span></span>
+  </a>
+</li>

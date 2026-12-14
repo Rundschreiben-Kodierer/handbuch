@@ -1,0 +1,6 @@
+{{/* Wert in der Sprache der Seite: Text für alle Sprachen oder Zuordnung de/fr/it/en (Rückfall Deutsch) */ -}}
+{{ $w := .wert -}}
+{{ if reflect.IsMap $w -}}
+  {{ $w = index $w .lang | default (index $w "de") -}}
+{{ end -}}
+{{ return $w -}}
