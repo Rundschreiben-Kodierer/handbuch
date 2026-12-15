@@ -503,7 +503,7 @@ Codifica:
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
-    <td style="border: 1px solid black;">39.79.2- / 39.79.5- / 39.E1 / 38.7X. / 00.4A.- / 00.4G.-</td>
+    <td style="border: 1px solid black;">39.79.2- / 39.79.5- / <ins class="neu">39.79.A- /</ins> 39.E1 / <del>38.7X.</del> <ins class="neu">38.7X.11 / 38.7X.21 / 39.75.13</ins> / 00.4A.- / 00.4G.-</td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Regola di codifica</th>
@@ -516,9 +516,9 @@ Codifica:
 {{</markdown>}}
 <br>
 <u>Interventi di occlusione vascolare</u><br>
-Nella CHOP esistono codici per operazioni/interventi di chiusura di vasi, le cosiddette embolizzazioni con coils, plugs, filtri ecc., p. es. 39.79.2- <i>Embolizzazione od occlusione mediante spirali di altri vasi</i>, 39.79.5- <i>Embolizzazione selettiva con filtri di altri vasi, NAS</i> o 39.79.A- <i>Embolizzazione selettiva di altri vasi con plugs</i> ecc.<br><br>
+Nella CHOP esistono codici per operazioni/interventi di chiusura di vasi, le cosiddette embolizzazioni con coils, plugs, filtri ecc., p. es. 39.79.2- <i>Embolizzazione od occlusione mediante spirali di altri vasi</i>, 39.79.5- <i><del>Embolizzazione selettiva con filtri di altri vasi, NAS</del> <ins class="neu">Embolizzazione selettiva di altri vasi con filtri</ins></i> o 39.79.A- <i>Embolizzazione selettiva di altri vasi con plugs</i> ecc.<br><br>
 Sono inoltre disponibili i codici supplementari delle sottocategorie 00.4A.- <i>Numero di coils endovascolari utilizzate</i> e 00.4G.- <i>Inserzione di dispositivi di chiusura di vasi</i>.<br><br>
-I codici supplementari dei gruppi degli elementi da 00.4G.2- a 00.4G.6- <i>Filtri vascolari inseriti […], secondo</i> il numero servono unicamente per indicare i dispositivi impiegati nel quadro di operazioni/interventi di chiusura di vasi (p. es. embolizzazioni selettive). I codici della sottocategoria 00.4G.- non vanno impiegati per i sistemi di protezione da embolia. 
+I codici supplementari dei gruppi degli elementi da 00.4G.2- a 00.4G.6- <i>Filtri vascolari inseriti […], secondo il numero</i> servono unicamente per indicare i dispositivi impiegati nel quadro di operazioni/interventi di chiusura di vasi (p. es. embolizzazioni selettive). I codici della sottocategoria 00.4G.- non vanno impiegati per i sistemi di protezione da embolia.
 <br><br>
 <u>Sistemi di protezione da embolia</u><br>
 Il codice supplementare 39.E1 <i>Impiego di sistema di protezione da embolia</i> consente di registrare l’utilizzo di sistemi di protezione da embolia perioperatori.<br><br>

@@ -500,7 +500,7 @@ Codage :
   </tr>
   <tr>
     <th style="border: 1px solid black;">CHOP</th>
-    <td style="border: 1px solid black;">39.79.2- / 39.79.5- / 39.E1 / 38.7X. / 00.4A.- / 00.4G.-</td>
+    <td style="border: 1px solid black;">39.79.2- / 39.79.5- / <ins class="neu">39.79.A- /</ins> 39.E1 / <del>38.7X.</del> <ins class="neu">38.7X.11 / 38.7X.21 / 39.75.13</ins> / 00.4A.- / 00.4G.-</td>
   </tr>
   <tr>
     <th style="border: 1px solid black;">Règle de codage</th>
@@ -516,7 +516,7 @@ Codage :
     Dans la CHOP, il existe des codes pour les opérations/interventions vaso-occlusives, appelées embolisations par coils, plugs, filtres (parapluie), etc., par exemple 39.79.2- <i>Embolisation ou occlusion par coils, autres vaisseaux</i>, 39.79.5- <i>Embolisation sélective d’autres vaisseaux par filtres [parapluie]</i> ou 39.79.A- <i>Embolisation sélective d’autres vaisseaux par plugs</i>.
 <br><br>
 Les codes supplémentaires de la catégorie 00.4A.- <i>Nombre de coils endovasculaires utilisés</i> et 00.4G.- <i>Insertion de corps d’obturation vasculaire</i> sont également disponibles.
-Les codes supplémentaires des sous-catégories 00.4G.2- à 00.4G.6- <i>Filtres [parapluie] vasculaires implantés dans des vaisseaux thoraciques, abdominaux et périphériques, selon le nombre</i> ne sont valables que pour la représentation des dispositifs utilisés dans le contexte d’opérations/interventions vaso-occlusives (par ex. embolisations sélectives). Les codes sous 00.4G.- ne doivent pas être utilisés pour les systèmes de protection contre l’embolie. 
+Les codes supplémentaires des sous-catégories 00.4G.2- à 00.4G.6- <i><del>Filtres [parapluie] vasculaires implantés dans des vaisseaux thoraciques, abdominaux et périphériques, selon le nombre</del> <ins class="neu">Filtres [parapluie] vasculaires implantés dans […], selon le nombre</ins></i> ne sont valables que pour la représentation des dispositifs utilisés dans le contexte d’opérations/interventions vaso-occlusives (par ex. embolisations sélectives). Les codes sous 00.4G.- ne doivent pas être utilisés pour les systèmes de protection contre l’embolie.
 
 <br><br>
 <u>Systèmes de protection contre l’embolie</u><br>
@@ -938,7 +938,7 @@ Selon le document de référence officiel pour la certification des unités et c
   
 Le processus mis en place par le centre de prise en charge des AVC ou l'unité de soins spécialisée dans les AVC pour le dépistage précoce de la progression de l'AVC, des récidives et d'autres complications neurologiques est évalué dans le cadre de la certification et sa validité est confirmée par une certification réussie.
   
-La sous-catégorie 99.A7 <i>Diagnostic complexe de l’AVC aigu en stroke unit ou stroke center, jusqu’à 24 heures maximum</i>, et les groupes d'éléments 99.BA.1 - <i>Traitement neurologique complexe de l’AVC aigu en stroke center [SC], selon la durée de traitement en heures</i>, et 99.BA.2- <i>Traitement neurologique complexe de l’AVC aigu en stroke unit [SU], selon la durée de traitement en heures</i> renvoient aux documents de référence mentionnés. En conséquence, la surveillance clinique pour ces codes doit être effectuée et documentée conformément aux spécifications. 
+La sous-catégorie 99.A7 <i>Diagnostic complexe de l’AVC aigu en stroke unit ou stroke center, jusqu’à 24 heures maximum</i>, et les groupes d'éléments 99.BA.1- <i>Traitement neurologique complexe de l’AVC aigu en stroke center [SC], selon la durée de traitement en heures</i>, et 99.BA.2- <i>Traitement neurologique complexe de l’AVC aigu en stroke unit [SU], selon la durée de traitement en heures</i> renvoient aux documents de référence mentionnés. En conséquence, la surveillance clinique pour ces codes doit être effectuée et documentée conformément aux spécifications.
 
 Important:<br>
 la <b>seule</b> saisie de l'échelle de Glasgow (GCS) n'est pas suffisante pour le diagnostic neurologique clinique dans le cadre de la surveillance des accidents vasculaires cérébraux dans le champ d'application des codes 99.A7, 99.BA.1- et 99.BA.2-.
@@ -1344,7 +1344,7 @@ Exemple: une spondylodèse des vertèbres L2-L4 préexistante, complétée à pr
 <br>
 Le code 7A.A2 <i>Implantation de systèmes évolutifs ou expansifs, colonne vertébrale</i> est un code supplémentaire et ne peut donc pas être codé seul. L’intervention consiste en une stabilisation dynamique de la colonne vertébrale.
 <br>
-L'intervention consiste en une <b>stabilisation dynamique de la colonne vertébrale</b>, qui est enregistrée sous <b>7A.72.1 - <i>Stabilisation dynamique de la colonne vertébrale, abord dorsal et dorsolatéral</b></i>.<br>
+L'intervention consiste en une <b>stabilisation dynamique de la colonne vertébrale</b>, qui est enregistrée sous <b>7A.72.1- <i>Stabilisation dynamique de la colonne vertébrale, abord dorsal et dorsolatéral</b></i>.<br>
 Seuls les segments auxquels le système est fixé sont pris en compte dans le décompte des segments traités.
 <br>
 <br>
